@@ -1,0 +1,1 @@
+R253: 20 independently reviewed bird originals and three named knot photos, 5 editorial corrections; 1616 photos,943 covers,292 complete galleries and 2182 domain bindings. Local7/7. No APK, no merge.

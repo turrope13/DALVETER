@@ -1,0 +1,1499 @@
+{
+  "revision": 253,
+  "photos": 1616,
+  "covers": 943,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 292,
+    "2": 89,
+    "1": 562,
+    "0": 65
+  },
+  "photoRecords": [
+    {
+      "articleId": "bird-whooper-swan",
+      "scientificName": "Cygnus cygnus",
+      "receipt": {
+        "articleId": "bird-whooper-swan",
+        "index": 0,
+        "photoId": 13096818,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1629966,
+        "originalSHA1": "518c3c40be12c77d92023dbce17cc2e0c04ee74c",
+        "originalSHA256": "9469981e0cd33924b44cfdfd55011aedd0b6f97fc3cb4abe660e98dcdf2d8d18",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 134682,
+        "derivativeSha256": "8c99b2f1c13bf14e2bc3765745356350c3a98d640cca45d23833682949359360",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "bird-whooper-swan",
+        "scientificName": "Cygnus cygnus",
+        "taxonId": 6916,
+        "photoId": 13096818,
+        "photoSource": "https://www.inaturalist.org/photos/13096818",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Austin 0201, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13096818/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/13096818/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "previewDHash": "6e2e92999cd86082",
+        "previewSha256": "52b09ee1354838d853cb92d255d22b5a385a50b4fd5116db6740aea53255151d",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8c99b2f1c13bf14e2bc3765745356350c3a98d640cca45d23833682949359360.webp",
+        "sha256": "8c99b2f1c13bf14e2bc3765745356350c3a98d640cca45d23833682949359360",
+        "author": "Austin 0201 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/13096818",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13096818/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лебедь-кликун: Птицы у воды, хорошо виден жёлто-чёрный клюв.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "bird-whooper-swan",
+      "scientificName": "Cygnus cygnus",
+      "receipt": {
+        "articleId": "bird-whooper-swan",
+        "index": 1,
+        "photoId": 485815276,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 734845,
+        "originalSHA1": "477d966bff7a23d350cb600ae0460eaba4fd2d78",
+        "originalSHA256": "db301526192d18fff3ed1494e681c77fee680308ca0564e24c13f47dcf6ac1fa",
+        "previewDHashDistance": 1,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1259
+        ],
+        "derivativeDimensions": [
+          1600,
+          984
+        ],
+        "derivativeBytes": 169776,
+        "derivativeSha256": "67fd5eb693134030e5c75824b8058b5a1e07667fd474de63f9566719f42e1096",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "bird-whooper-swan",
+        "scientificName": "Cygnus cygnus",
+        "taxonId": 6916,
+        "photoId": 485815276,
+        "photoSource": "https://www.inaturalist.org/photos/485815276",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/485815276/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/485815276/original.jpg",
+        "width": 2048,
+        "height": 1259,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "previewDHash": "f6f9f99c58d9d8c8",
+        "previewSha256": "e90abfcb22e97ba241a37be0fe940952a2587e4668964c959a98c29036540ab7",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/67fd5eb693134030e5c75824b8058b5a1e07667fd474de63f9566719f42e1096.webp",
+        "sha256": "67fd5eb693134030e5c75824b8058b5a1e07667fd474de63f9566719f42e1096",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/485815276",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/485815276/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лебедь-кликун: Одиночная птица в полёте, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30,
+        27
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-hazel-grouse",
+      "scientificName": "Tetrastes bonasia",
+      "receipt": {
+        "articleId": "birds-hazel-grouse",
+        "index": 6,
+        "photoId": 523366816,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1549651,
+        "originalSHA1": "a2c4a2b3b46cf9277c6aea3ee53b122fafc4d758",
+        "originalSHA256": "ad34f309253f5e2ad5a4fa4a32589e59a0d157b47598688ddbb3099e93ef6691",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          1700,
+          1203
+        ],
+        "derivativeDimensions": [
+          1600,
+          1132
+        ],
+        "derivativeBytes": 358064,
+        "derivativeSha256": "f0aff432971725a4ac37db56d2ae870a36433a364dd2fa60c5b63285f3f7413e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-hazel-grouse",
+        "scientificName": "Tetrastes bonasia",
+        "taxonId": 558443,
+        "photoId": 523366816,
+        "photoSource": "https://www.inaturalist.org/photos/523366816",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Griha Hasanov, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/523366816/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/523366816/original.jpg",
+        "width": 1700,
+        "height": 1203,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "previewDHash": "0faf3e6a38d8dad1",
+        "previewSha256": "5471c20f37435e543e8d63ea6a89834154f76d7b5e3069116687b254b8c1fcea",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/f0aff432971725a4ac37db56d2ae870a36433a364dd2fa60c5b63285f3f7413e.webp",
+        "sha256": "f0aff432971725a4ac37db56d2ae870a36433a364dd2fa60c5b63285f3f7413e",
+        "author": "Griha Hasanov / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/523366816",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/523366816/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рябчик: Птица на земле, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        34
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "birds-hazel-grouse",
+      "scientificName": "Tetrastes bonasia",
+      "receipt": {
+        "articleId": "birds-hazel-grouse",
+        "index": 8,
+        "photoId": 484143255,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2515097,
+        "originalSHA1": "6bd5af5d06379dcdd6b5733297c1cf59bb5a81c9",
+        "originalSHA256": "237851b29b593ed4ea02c4b62bdd23428f4f29378eedb529aa607dbd04fd1938",
+        "previewDHashDistance": 1,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 250070,
+        "derivativeSha256": "dceda0afd5d203a882254bc71c52a5805ed0902d3cef60380fef6fb42e1a422b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-hazel-grouse",
+        "scientificName": "Tetrastes bonasia",
+        "taxonId": 558443,
+        "photoId": 484143255,
+        "photoSource": "https://www.inaturalist.org/photos/484143255",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/484143255/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/484143255/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "previewDHash": "2934d8c8ac24e6e3",
+        "previewSha256": "2c49411d7fd8288593cccd273bb1e7b6d1e5a6d6a58957820149666374b92a83",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/dceda0afd5d203a882254bc71c52a5805ed0902d3cef60380fef6fb42e1a422b.webp",
+        "sha256": "dceda0afd5d203a882254bc71c52a5805ed0902d3cef60380fef6fb42e1a422b",
+        "author": "Andrew Bazdyrev / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/484143255",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/484143255/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рябчик: Птица на стволе, заметен рисунок оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27,
+        33
+      ],
+      "globalNearestDHash": 20
+    },
+    {
+      "articleId": "birds-willow-ptarmigan",
+      "scientificName": "Lagopus lagopus",
+      "receipt": {
+        "articleId": "birds-willow-ptarmigan",
+        "index": 10,
+        "photoId": 289840895,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2001671,
+        "originalSHA1": "7ef4453f028fa2ae0b82f34554788927153d42fd",
+        "originalSHA256": "451e8eaf2a7718472675e6c6b06c718e38c37472563fffc282e4e3b85d7c7e5e",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 96220,
+        "derivativeSha256": "bf10345ae222516be342fd4a1e00cd1526f67014888e808a24d20ffbb7722c24",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-willow-ptarmigan",
+        "scientificName": "Lagopus lagopus",
+        "taxonId": 931,
+        "photoId": 289840895,
+        "photoSource": "https://www.inaturalist.org/photos/289840895",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matt Muir, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289840895/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/289840895/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "previewDHash": "8fc7e2c6736393e9",
+        "previewSha256": "58d5377a93031a362d7a9bec6e4734531ae48a0cd64aad8513bae79eec5f396a",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/bf10345ae222516be342fd4a1e00cd1526f67014888e808a24d20ffbb7722c24.webp",
+        "sha256": "bf10345ae222516be342fd4a1e00cd1526f67014888e808a24d20ffbb7722c24",
+        "author": "Matt Muir / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/289840895",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289840895/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Белая куропатка: Крупный план птицы в смешанной окраске.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "birds-willow-ptarmigan",
+      "scientificName": "Lagopus lagopus",
+      "receipt": {
+        "articleId": "birds-willow-ptarmigan",
+        "index": 11,
+        "photoId": 611675957,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2890730,
+        "originalSHA1": "a4aacbb2d115664fae815457da6f18c25fb2dd98",
+        "originalSHA256": "77351242344182c7dc98df966cc3232fc0441c01697275fa3bf069162efbcb22",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 241482,
+        "derivativeSha256": "5c6c73885464934af696d071ab3cf096c3c2571484cf98766f57c310d981ef34",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-willow-ptarmigan",
+        "scientificName": "Lagopus lagopus",
+        "taxonId": 931,
+        "photoId": 611675957,
+        "photoSource": "https://www.inaturalist.org/photos/611675957",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Owen Strickland, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/611675957/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/611675957/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "previewDHash": "30c9ef66b232266e",
+        "previewSha256": "fe9f53824c2e99588428db799d1acd86a6798b736d1513bf6017515039547e5a",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5c6c73885464934af696d071ab3cf096c3c2571484cf98766f57c310d981ef34.webp",
+        "sha256": "5c6c73885464934af696d071ab3cf096c3c2571484cf98766f57c310d981ef34",
+        "author": "Owen Strickland / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/611675957",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/611675957/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Белая куропатка: Птица в белом оперении на снегу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31,
+        32
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-cormorant",
+      "scientificName": "Phalacrocorax carbo",
+      "receipt": {
+        "articleId": "birds-cormorant",
+        "index": 13,
+        "photoId": 261816598,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1002816,
+        "originalSHA1": "a3b9972b0b0510749d56329e6f97a7680be182fa",
+        "originalSHA256": "f4e7b7558a1c358f789fc120c699cde265d4d85c09ac1e021495a41881c9ab8b",
+        "previewDHashDistance": 0,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          1463,
+          2048
+        ],
+        "derivativeDimensions": [
+          1143,
+          1600
+        ],
+        "derivativeBytes": 167060,
+        "derivativeSha256": "d9d532ddbaa3475fabe92fb0a10d7d45477a4e538cd8f0af5604cdbc2b7cd3b8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-cormorant",
+        "scientificName": "Phalacrocorax carbo",
+        "taxonId": 4270,
+        "photoId": 261816598,
+        "photoSource": "https://www.inaturalist.org/photos/261816598",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/261816598/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/261816598/original.jpg",
+        "width": 1463,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "previewDHash": "32306868d2c0e4a0",
+        "previewSha256": "0670d937726cfced8acb33582adea36a4363ca230071f1145c1e7a0cc261ca46",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d9d532ddbaa3475fabe92fb0a10d7d45477a4e538cd8f0af5604cdbc2b7cd3b8.webp",
+        "sha256": "d9d532ddbaa3475fabe92fb0a10d7d45477a4e538cd8f0af5604cdbc2b7cd3b8",
+        "author": "Frank Sengpiel / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/261816598",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/261816598/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Большой баклан: Птица на ветке, вид со спины и головы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        43
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "birds-cormorant",
+      "scientificName": "Phalacrocorax carbo",
+      "receipt": {
+        "articleId": "birds-cormorant",
+        "index": 14,
+        "photoId": 114168983,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 467943,
+        "originalSHA1": "68c43341132123a6e9b90aef042394fe8e35cf29",
+        "originalSHA256": "cdd3b6a165777a429c7fa107e1ea11ed356c38dcfa8b24380d6acd2069095f10",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 125542,
+        "derivativeSha256": "2bbe4674d6899f82b9265770bcfa697d30c9538dba77dcbc157736c126be4079",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-cormorant",
+        "scientificName": "Phalacrocorax carbo",
+        "taxonId": 4270,
+        "photoId": 114168983,
+        "photoSource": "https://www.inaturalist.org/photos/114168983",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) rowan_m, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/114168983/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/114168983/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "previewDHash": "27e6cec8e8a0c0e0",
+        "previewSha256": "4dd9e41147e331b8e69c6b7a90b202435b65c47abe3fc21e557e9c62cc8c4cf9",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2bbe4674d6899f82b9265770bcfa697d30c9538dba77dcbc157736c126be4079.webp",
+        "sha256": "2bbe4674d6899f82b9265770bcfa697d30c9538dba77dcbc157736c126be4079",
+        "author": "rowan_m / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/114168983",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/114168983/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Большой баклан: Крупный план головы и шеи.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        43,
+        22
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-common-tern",
+      "scientificName": "Sterna hirundo",
+      "receipt": {
+        "articleId": "birds-common-tern",
+        "index": 16,
+        "photoId": 589049091,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 773117,
+        "originalSHA1": "fc869c9bc7c653a1ac626d73905f7acc73bf8224",
+        "originalSHA256": "0171cfad92cd738b210b1d69f9e3f2e05fc8a51acce7757b7e897f35ffe9561b",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1715,
+          1715
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 109540,
+        "derivativeSha256": "366c5632f5e84280f8984f2020d16ed8e5048ee48f03b54971bb5e96e1c912fa",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-common-tern",
+        "scientificName": "Sterna hirundo",
+        "taxonId": 4450,
+        "photoId": 589049091,
+        "photoSource": "https://www.inaturalist.org/photos/589049091",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) AnnaOLL, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/589049091/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/589049091/original.jpg",
+        "width": 1715,
+        "height": 1715,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "previewDHash": "0f181a0bcbcbcb8f",
+        "previewSha256": "055de2931981c6666ee6e6873063a6690d4f6b67d8e79d7999bd9b6eb6098396",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/366c5632f5e84280f8984f2020d16ed8e5048ee48f03b54971bb5e96e1c912fa.webp",
+        "sha256": "366c5632f5e84280f8984f2020d16ed8e5048ee48f03b54971bb5e96e1c912fa",
+        "author": "AnnaOLL / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/589049091",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/589049091/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Речная крачка: В полёте, вид крыла и хвоста.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "birds-common-tern",
+      "scientificName": "Sterna hirundo",
+      "receipt": {
+        "articleId": "birds-common-tern",
+        "index": 17,
+        "photoId": 45627261,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 514390,
+        "originalSHA1": "d0de8c401c97fdfbfc613cbf60231a6b0bfdddd4",
+        "originalSHA256": "08484f353b8a11504e96fe6b8ce2ab2b3c68b71e46b64669a36d83409a561dce",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 214762,
+        "derivativeSha256": "21e5b88ce8424d6ecdf432ff479dbd95e20da2c2e99bf6dd3ddfa86209249ef7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-common-tern",
+        "scientificName": "Sterna hirundo",
+        "taxonId": 4450,
+        "photoId": 45627261,
+        "photoSource": "https://www.inaturalist.org/photos/45627261",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Evan M. Raskin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/45627261/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/45627261/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "previewDHash": "40d4303020604000",
+        "previewSha256": "e8ec73ead45b40be3b37a1edbb70dd3b0088f0eba9ff698b9e639086711befa0",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/21e5b88ce8424d6ecdf432ff479dbd95e20da2c2e99bf6dd3ddfa86209249ef7.webp",
+        "sha256": "21e5b88ce8424d6ecdf432ff479dbd95e20da2c2e99bf6dd3ddfa86209249ef7",
+        "author": "Evan M. Raskin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/45627261",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/45627261/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Речная крачка: В полёте, вид снизу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32,
+        31
+      ],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "birds-black-headed-gull",
+      "scientificName": "Chroicocephalus ridibundus",
+      "receipt": {
+        "articleId": "birds-black-headed-gull",
+        "index": 18,
+        "photoId": 675350279,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2511183,
+        "originalSHA1": "7a4d36346aa74dd99d3b4b4239f9218d69181e59",
+        "originalSHA256": "8486f755c8a5144f898947e1465e63482609e439c899fe1e4aacf0cc10920ae0",
+        "previewDHashDistance": 1,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          2048,
+          1280
+        ],
+        "derivativeDimensions": [
+          1600,
+          1000
+        ],
+        "derivativeBytes": 264858,
+        "derivativeSha256": "1d7df201a2fec66e8d902acc562874fb9bf778f7234007e031b491090b690b76",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-black-headed-gull",
+        "scientificName": "Chroicocephalus ridibundus",
+        "taxonId": 144510,
+        "photoId": 675350279,
+        "photoSource": "https://www.inaturalist.org/photos/675350279",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/675350279/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/675350279/original.jpg",
+        "width": 2048,
+        "height": 1280,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "previewDHash": "2b5bb979f327e76c",
+        "previewSha256": "2f7a1f1285256763564ab3a992ced34aa9caa23ea4268ae01e03a230d4b5da03",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1d7df201a2fec66e8d902acc562874fb9bf778f7234007e031b491090b690b76.webp",
+        "sha256": "1d7df201a2fec66e8d902acc562874fb9bf778f7234007e031b491090b690b76",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/675350279",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/675350279/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Озёрная чайка: Птица на воде, хорошо виден клюв.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-black-headed-gull",
+      "scientificName": "Chroicocephalus ridibundus",
+      "receipt": {
+        "articleId": "birds-black-headed-gull",
+        "index": 20,
+        "photoId": 93374362,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1492635,
+        "originalSHA1": "8186b264a1b14a397cd46869d2d46b4c05aafc30",
+        "originalSHA256": "e99a55229a049dcccfcb9ef3eeafdd6e1f00b70839c1c10af0640c89b6bb206d",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          2048,
+          1280
+        ],
+        "derivativeDimensions": [
+          1600,
+          1000
+        ],
+        "derivativeBytes": 79056,
+        "derivativeSha256": "acd5844d90dde3d992c99466ad17f6679f0570a209309e7ea463db70df41f42d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-black-headed-gull",
+        "scientificName": "Chroicocephalus ridibundus",
+        "taxonId": 144510,
+        "photoId": 93374362,
+        "photoSource": "https://www.inaturalist.org/photos/93374362",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/93374362/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/93374362/original.jpeg",
+        "width": 2048,
+        "height": 1280,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "previewDHash": "3973393818352822",
+        "previewSha256": "0f543f2b474ba56d9db06a383cb53f88e23e15179071bfd715490186e72d2326",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/acd5844d90dde3d992c99466ad17f6679f0570a209309e7ea463db70df41f42d.webp",
+        "sha256": "acd5844d90dde3d992c99466ad17f6679f0570a209309e7ea463db70df41f42d",
+        "author": "Christoph Moning / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/93374362",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/93374362/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Озёрная чайка: Птица с раскрытыми крыльями у воды.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31,
+        25
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-common-gull",
+      "scientificName": "Larus canus",
+      "receipt": {
+        "articleId": "birds-common-gull",
+        "index": 21,
+        "photoId": 250071843,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 927184,
+        "originalSHA1": "d4bacf065d61e342aef898a7747b2e9349bf93d9",
+        "originalSHA256": "e8797522fb47cfaf64625132dee8835ce74fbce8dccf503986b8817fefd7b711",
+        "previewDHashDistance": 1,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          1360
+        ],
+        "derivativeDimensions": [
+          1600,
+          1063
+        ],
+        "derivativeBytes": 151140,
+        "derivativeSha256": "4667f14d03fea1ceb6b56e70841bcf7cdf910327c852c7b709a7e47668386a0a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-common-gull",
+        "scientificName": "Larus canus",
+        "taxonId": 4356,
+        "photoId": 250071843,
+        "photoSource": "https://www.inaturalist.org/photos/250071843",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/250071843/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/250071843/original.jpeg",
+        "width": 2048,
+        "height": 1360,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "previewDHash": "34040f4d8c4c2c13",
+        "previewSha256": "d4c04eca17e6803d0143b3e5afd2fb2782d530b073de983c3bf3f0ba87448b81",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/4667f14d03fea1ceb6b56e70841bcf7cdf910327c852c7b709a7e47668386a0a.webp",
+        "sha256": "4667f14d03fea1ceb6b56e70841bcf7cdf910327c852c7b709a7e47668386a0a",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/250071843",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/250071843/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Сизая чайка: Птица в профиль на льду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28
+      ],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "birds-common-gull",
+      "scientificName": "Larus canus",
+      "receipt": {
+        "articleId": "birds-common-gull",
+        "index": 22,
+        "photoId": 603660134,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2069656,
+        "originalSHA1": "26c080f5c1d74359b015ada21cabca14fd2a85be",
+        "originalSHA256": "9f6b2617f5f6666e68523e73b48956267ac4242d8b486b4d9a6bcac1867cf754",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 364828,
+        "derivativeSha256": "6210995d2e33434d54a2dea162a34b9e21f6f57bae8c1055133edc7938396cd0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-common-gull",
+        "scientificName": "Larus canus",
+        "taxonId": 4356,
+        "photoId": 603660134,
+        "photoSource": "https://www.inaturalist.org/photos/603660134",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Daniel Benák, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/603660134/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/603660134/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "previewDHash": "65cd47cb690596c6",
+        "previewSha256": "75fd242d244b68fe79cd11da1f607e10692989f3f70b390b082765168dfccc31",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6210995d2e33434d54a2dea162a34b9e21f6f57bae8c1055133edc7938396cd0.webp",
+        "sha256": "6210995d2e33434d54a2dea162a34b9e21f6f57bae8c1055133edc7938396cd0",
+        "author": "Daniel Benák / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/603660134",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/603660134/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сизая чайка: Птица на воде, заметен серо-пёстрый рисунок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        31
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-mute-swan",
+      "scientificName": "Cygnus olor",
+      "receipt": {
+        "articleId": "birds-mute-swan",
+        "index": 26,
+        "photoId": 620271335,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1256490,
+        "originalSHA1": "d616cb8d23a6d4bb2105e7cc059695023e333cbd",
+        "originalSHA256": "19d609f954f141af875a4c0a2e8a2dd0cc655909cc0b5cd30e829c337ee9744a",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 87534,
+        "derivativeSha256": "e88db6c460571dd9684edbb202ec8574f3206186c5b961883e1027872036eaaf",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-mute-swan",
+        "scientificName": "Cygnus olor",
+        "taxonId": 6921,
+        "photoId": 620271335,
+        "photoSource": "https://www.inaturalist.org/photos/620271335",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/620271335/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/620271335/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "previewDHash": "6c5c4c6c7c7878d8",
+        "previewSha256": "8067ecf7ce21c5b2a0b3537c3ce0668f5b20fa4a4f6af1daa26c1b02f1d2f352",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e88db6c460571dd9684edbb202ec8574f3206186c5b961883e1027872036eaaf.webp",
+        "sha256": "e88db6c460571dd9684edbb202ec8574f3206186c5b961883e1027872036eaaf",
+        "author": "Radu Teodoreanu / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/620271335",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/620271335/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лебедь-шипун: Крупный план головы и оранжевого клюва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        23
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-greylag",
+      "scientificName": "Anser anser",
+      "receipt": {
+        "articleId": "birds-greylag",
+        "index": 28,
+        "photoId": 618535654,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2575723,
+        "originalSHA1": "e724318ccd550e8bf47825e11060811e72b519bd",
+        "originalSHA256": "11e01af93413b5375cece9f356377430c45b2422d364c385d1c50aa2f17fc386",
+        "previewDHashDistance": 0,
+        "file": "inat-28.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 464274,
+        "derivativeSha256": "2ab5c4f6fd8fac5beb9d918ed79dc9c5148ad2e79f0a6f95148b3733bdce413c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-greylag",
+        "scientificName": "Anser anser",
+        "taxonId": 7018,
+        "photoId": 618535654,
+        "photoSource": "https://www.inaturalist.org/photos/618535654",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Rhys, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/618535654/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/618535654/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 28,
+        "previewDHash": "7575fc4c8b9399c8",
+        "previewSha256": "22eef23426f2a971d83cc4bf0436757c4f1e8edba285d828e95c3b7f73e62b71",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2ab5c4f6fd8fac5beb9d918ed79dc9c5148ad2e79f0a6f95148b3733bdce413c.webp",
+        "sha256": "2ab5c4f6fd8fac5beb9d918ed79dc9c5148ad2e79f0a6f95148b3733bdce413c",
+        "author": "Rhys / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/618535654",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/618535654/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серый гусь: Голова и шея, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "birds-dunnock",
+      "scientificName": "Prunella modularis",
+      "receipt": {
+        "articleId": "birds-dunnock",
+        "index": 33,
+        "photoId": 554009412,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1172072,
+        "originalSHA1": "41ed35f4cd69cac2a2918415e4ec2407ef4a40f0",
+        "originalSHA256": "b3000836724a6ffa72f227a884bd7b2e8b5d96b4822ca34e157e12d7cf26b4be",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          2017,
+          1345
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 366184,
+        "derivativeSha256": "2e74bb916a1b34326f25680dfc2e6ae57f8694df536607f7dfaaa1ee0f369753",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-dunnock",
+        "scientificName": "Prunella modularis",
+        "taxonId": 13988,
+        "photoId": 554009412,
+        "photoSource": "https://www.inaturalist.org/photos/554009412",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/554009412/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/554009412/original.jpg",
+        "width": 2017,
+        "height": 1345,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "previewDHash": "93d197af6e7a9226",
+        "previewSha256": "6d042cedbef4ece03477823480108c62738fd1f9b0129613f08acc1790a6750e",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2e74bb916a1b34326f25680dfc2e6ae57f8694df536607f7dfaaa1ee0f369753.webp",
+        "sha256": "2e74bb916a1b34326f25680dfc2e6ae57f8694df536607f7dfaaa1ee0f369753",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/554009412",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/554009412/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лесная завирушка: Птица на траве, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27
+      ],
+      "globalNearestDHash": 20
+    },
+    {
+      "articleId": "birds-dunnock",
+      "scientificName": "Prunella modularis",
+      "receipt": {
+        "articleId": "birds-dunnock",
+        "index": 34,
+        "photoId": 543581089,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 234205,
+        "originalSHA1": "f20e1ed2a770ae3bb51977bb95bb044edad6b706",
+        "originalSHA256": "138d2293980dc1051ecee563fbcdd878ed56b88623614f1ffed942e6ecd8bd92",
+        "previewDHashDistance": 0,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          2048,
+          1346
+        ],
+        "derivativeDimensions": [
+          1600,
+          1052
+        ],
+        "derivativeBytes": 126644,
+        "derivativeSha256": "75a940f76abcf63093ad4147f03e07b2f3543312da9379d8100203c6c81e2638",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-dunnock",
+        "scientificName": "Prunella modularis",
+        "taxonId": 13988,
+        "photoId": 543581089,
+        "photoSource": "https://www.inaturalist.org/photos/543581089",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) William Harland, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/543581089/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/543581089/original.jpg",
+        "width": 2048,
+        "height": 1346,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "previewDHash": "6cc0c2f3d3f3f0e8",
+        "previewSha256": "af6aa9e501db5a67719b74d448fe5acd6a53569689a13e71a918db0c41d4dc98",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/75a940f76abcf63093ad4147f03e07b2f3543312da9379d8100203c6c81e2638.webp",
+        "sha256": "75a940f76abcf63093ad4147f03e07b2f3543312da9379d8100203c6c81e2638",
+        "author": "William Harland / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/543581089",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/543581089/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лесная завирушка: Птица в профиль, видны грудь и ноги.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        39,
+        34
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "birds-chiffchaff",
+      "scientificName": "Phylloscopus collybita",
+      "receipt": {
+        "articleId": "birds-chiffchaff",
+        "index": 41,
+        "photoId": 278371867,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1356257,
+        "originalSHA1": "e982f6a9fc1c953b8217eb9823c5bcbafa38e2c8",
+        "originalSHA256": "2fc35224ef95561579d1537cab84eb751b09d7fd082e08674625c96c13c6c7ba",
+        "previewDHashDistance": 1,
+        "file": "inat-41.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 352670,
+        "derivativeSha256": "8097b5a379f2961d2f6410b82ab546df0ab467c479fcd37edda6dd7b7fb6ff31",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-chiffchaff",
+        "scientificName": "Phylloscopus collybita",
+        "taxonId": 117016,
+        "photoId": 278371867,
+        "photoSource": "https://www.inaturalist.org/photos/278371867",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Roy Lowry, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/278371867/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/278371867/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 41,
+        "previewDHash": "cfcf0f1319bab080",
+        "previewSha256": "7ee8e07b82d537ee2451c46b37b5e23d6087ba6991bf763e34f3c8121ad83828",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8097b5a379f2961d2f6410b82ab546df0ab467c479fcd37edda6dd7b7fb6ff31.webp",
+        "sha256": "8097b5a379f2961d2f6410b82ab546df0ab467c479fcd37edda6dd7b7fb6ff31",
+        "author": "Roy Lowry / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/278371867",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/278371867/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пеночка-теньковка: Птица на ветке, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-garden-warbler",
+      "scientificName": "Sylvia borin",
+      "receipt": {
+        "articleId": "birds-garden-warbler",
+        "index": 49,
+        "photoId": 415849718,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2009579,
+        "originalSHA1": "d003ec1f73470d7307a52148642feb8b6a14e57f",
+        "originalSHA256": "b98682f8a38c3fe169960def52a71d063a78147b3f8e10cb2beaa0240d3b4d30",
+        "previewDHashDistance": 0,
+        "file": "inat-49.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 233646,
+        "derivativeSha256": "4e0c7601980a6ea8e2e291c4d858b02ba89961de319fc18c1875622b34c99bd4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-garden-warbler",
+        "scientificName": "Sylvia borin",
+        "taxonId": 15302,
+        "photoId": 415849718,
+        "photoSource": "https://www.inaturalist.org/photos/415849718",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Евгений Маринкин, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/415849718/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/415849718/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 49,
+        "previewDHash": "e4ebc3d39785ac86",
+        "previewSha256": "cbc582b8cbe78009d9dc66e89cdee429d0bc1f2de9bd0fadeb6b8de4c47af214",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2707dc73ede2f63353b909516d2794ada73d1e2278f46706540e07fe9eaeb9a6"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/4e0c7601980a6ea8e2e291c4d858b02ba89961de319fc18c1875622b34c99bd4.webp",
+        "sha256": "4e0c7601980a6ea8e2e291c4d858b02ba89961de319fc18c1875622b34c99bd4",
+        "author": "Евгений Маринкин / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/415849718",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/415849718/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Садовая славка: Птица среди листьев, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "guide-knots-camp-basics",
+      "scientificName": null,
+      "receipt": {
+        "index": 4,
+        "articleId": "guide-knots-camp-basics",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "ea0a24f2de6cbc56cce8f9a8c784e78554a6aa72650e83844c32ff72187f3183",
+        "originalSha1": "641a866f2f29a15c8135889c9e66c13ec8748818",
+        "originalBytes": 629413,
+        "pageSha256": "d397c8d5aeb45f7ac40d2359bae565dab18e25ff0f855d0c2896239990548f1f",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1143794485",
+        "derivativeSha256": "c68da2f4a0031f9874dc37230d8fb0b2c5b3f1e19c0c9a036e836a1d63ded8f7",
+        "derivativeBytes": 178758,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-4.webp"
+      },
+      "source": {
+        "articleId": "guide-knots-camp-basics",
+        "title": "File:Palstek innen.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palstek_innen.jpg",
+        "pageid": 3684681,
+        "oldid": 1143794485,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Palstek_innen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 2048,
+        "height": 1536,
+        "size": 629413,
+        "sha1": "641a866f2f29a15c8135889c9e66c13ec8748818",
+        "mime": "image/jpeg",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "author": "Markus Bärlocher",
+        "description": "Bowline knot"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/c68da2f4a0031f9874dc37230d8fb0b2c5b3f1e19c0c9a036e836a1d63ded8f7.webp",
+        "sha256": "c68da2f4a0031f9874dc37230d8fb0b2c5b3f1e19c0c9a036e836a1d63ded8f7",
+        "author": "Markus Bärlocher / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palstek_innen.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Palstek_innen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "PUBLIC-DOMAIN",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Булинь: учебный образец петли. Не подтверждает пригодность для страховки или нагрузки на человека.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "guide-knots-camp-basics",
+      "scientificName": null,
+      "receipt": {
+        "index": 5,
+        "articleId": "guide-knots-camp-basics",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "3e1233bebf1f9adac10b78c9473ed787873c30547cb234aef67b92b0425d7e93",
+        "originalSha1": "66063ee9ee054a3093dd3ecb7a874adb3ccae9a6",
+        "originalBytes": 2511774,
+        "pageSha256": "8d5beb53e2c8a6b981a4cba8f3e4be71b69c734a65b282e7f4622eaf5f2bbad5",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1277911322",
+        "derivativeSha256": "305b48460b18b1bd3c89abd1010dbade98dd6f84478ec154a053fb4b08347356",
+        "derivativeBytes": 469772,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 87,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "guide-knots-camp-basics",
+        "title": "File:Webeleinenstek.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Webeleinenstek.jpg",
+        "pageid": 3684804,
+        "oldid": 1277911322,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Webeleinenstek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 2560,
+        "height": 1920,
+        "size": 2511774,
+        "sha1": "66063ee9ee054a3093dd3ecb7a874adb3ccae9a6",
+        "mime": "image/jpeg",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "author": "Markus Bärlocher",
+        "description": "Clove hitch"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/305b48460b18b1bd3c89abd1010dbade98dd6f84478ec154a053fb4b08347356.webp",
+        "sha256": "305b48460b18b1bd3c89abd1010dbade98dd6f84478ec154a053fb4b08347356",
+        "author": "Markus Bärlocher / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Webeleinenstek.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Webeleinenstek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "PUBLIC-DOMAIN",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Стремя: образец узла на опоре. Не подтверждает пригодность для страховки или нагрузки на человека.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ],
+      "globalNearestDHash": 12
+    },
+    {
+      "articleId": "guide-knots-camp-basics",
+      "scientificName": null,
+      "receipt": {
+        "index": 0,
+        "articleId": "guide-knots-camp-basics",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "dba612138633332b21968846a0a9b3a736eed4532c83c52f4ad7a2d89037d89e",
+        "originalSha1": "a9e7c2bcbf9c933924f4fea9ee3aa5d77a1ac7ea",
+        "originalBytes": 2599200,
+        "pageSha256": "0aea4c348c7f7025d56d143212c507a53a631afb6631f3b14b701d65f36f03bf",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1124744348",
+        "derivativeSha256": "886ad9a21a7c55fcb41b4e569a4f96415ab63e8a6621ebd68497d0b9c51a027e",
+        "derivativeBytes": 172508,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "guide-knots-camp-basics",
+        "title": "File:Barb.01.Doppelter Spierenstich (Vorderseite).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barb.01.Doppelter_Spierenstich_(Vorderseite).jpg",
+        "pageid": 140095074,
+        "oldid": 1124744348,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Barb.01.Doppelter_Spierenstich_%28Vorderseite%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 4032,
+        "height": 2268,
+        "size": 2599200,
+        "sha1": "a9e7c2bcbf9c933924f4fea9ee3aa5d77a1ac7ea",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Der Barbar",
+        "description": "Doppelter Spierenstich (symmetrisch geknüpft) Vorderseite"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/886ad9a21a7c55fcb41b4e569a4f96415ab63e8a6621ebd68497d0b9c51a027e.webp",
+        "sha256": "886ad9a21a7c55fcb41b4e569a4f96415ab63e8a6621ebd68497d0b9c51a027e",
+        "author": "Der Barbar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barb.01.Doppelter_Spierenstich_(Vorderseite).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Barb.01.Doppelter_Spierenstich_%28Vorderseite%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Грейпвайн: образец соединительного узла. Не подтверждает пригодность для страховки или нагрузки на человека.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        24,
+        33
+      ],
+      "globalNearestDHash": 16
+    }
+  ],
+  "catalogSHA256": "d172976e5aa4283767aacbb1442ccc02ceda7f38eafd05a2903a7f5238a9f102",
+  "creditSHA256": "8dce95a8e8e86a10c4622303cd0639fb5e9b470b34e75718ae9bbbd1dc721b76",
+  "bodyChanges": [
+    {
+      "articleId": "guide-mchs-return-confirmation",
+      "oldBodySha": "9ffaa3acae7660b05529926d2e75997b311bb57c82443566fe5a6b71efd8ed7a",
+      "newBodySha": "0e725615194411cc2d48cd359f3f0cbf2cdfec340e6b4381062e9e52bcc7c6b0"
+    },
+    {
+      "articleId": "guide-rescue-location-report",
+      "oldBodySha": "dd87afb35e6c862e205073277e7139f895bb71ab1cf8a43528d63035a2239674",
+      "newBodySha": "751eafb2af210911ee0130690aa822478ab1c064dc0bc568868399ee8549005a"
+    },
+    {
+      "articleId": "guide-weather-warning-timezone",
+      "oldBodySha": "dddde1e10dc76e354f5b1429eda986790ed86eec6263e86e152bf6b350882bd7",
+      "newBodySha": "bbdee33b57806f74c612cfb4fb8e2bb83a22c2e82f4b1a7f13a7f95eb1700770"
+    },
+    {
+      "articleId": "plant-korean-ginseng",
+      "oldBodySha": "c78a8c2f119c3e5677085a3842953ffec6f7cb2f8b2af4881da2def839e16875",
+      "newBodySha": "d689de5338590c7e01128924f621337d216e3ccb9401d59b422b2a7ba7a35c34"
+    },
+    {
+      "articleId": "plant-rhodiola-rosea",
+      "oldBodySha": "f07e8f5b44f4750d548e4491d74f978ed2811cd6b1fda3c7b268e142e3034662",
+      "newBodySha": "6816052446a889ebdba3af96d165f3bf4fb126f445edbdabf4c6fc21cdb42630"
+    }
+  ],
+  "scope": "20 visually reviewed licensed bird photographs for 12 taxa; three real named knot photos only (not training); 3 exact legacy brand strings corrected and 2 unsupported categorical legal assertions removed while keeping caution, no legal status upgrade. Domains exact; no location metadata."
+}
