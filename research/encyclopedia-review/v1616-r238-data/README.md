@@ -1,0 +1,1 @@
+R238: eight independently reviewed licensed equipment photographs, three new three-photo galleries; no brand endorsement. Original exact photo and source evidence preserved. Local 7/7; independent verification pending.

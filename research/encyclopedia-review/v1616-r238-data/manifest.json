@@ -1,0 +1,75 @@
+{
+  "revision": 238,
+  "baseRevision": 237,
+  "baseCommit": "9d4965f577af3184c28b86ecd801aee9cd32c84b",
+  "sha256": "a1bf83f95204c8bc122fb968e8cf28fdccbcd8301687216dd06277967554ef03",
+  "size": 2180891,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/photo-credits.json": "5107ac6c3275546e220aa4d8ce47e0e18883b738569669e4c2609baec7196ce6",
+    "app/src/main/assets/knowledge/catalog-v1.json": "a3c8763f5e86cbbae28a93e58dce7eae6883e7fa4453703f38f117377430ea50",
+    "app/src/main/assets/knowledge/photos/7d760a318cb24bc8951674b87d832941376d93ac0dc4b2acfdeecb51756fd638.webp": null,
+    "app/src/main/assets/knowledge/photos/8b9af962c4eedbd3b261c2aa44edff5dbe625a5713a0b2a6f951a158cd541048.webp": null,
+    "app/src/main/assets/knowledge/photos/567fdbf2f56341b62b29423a3b3465bc3e07fb27dd901f643a6517763b67cb37.webp": null,
+    "app/src/main/assets/knowledge/photos/6482a33539473d9ab96342ecb1cd26a67f00aa70f836b5835f375b3b24803b08.webp": null,
+    "app/src/main/assets/knowledge/photos/1037d7d7de76eb673a853c87bfae549219f5347991d8c2e20d5af5f0692510eb.webp": null,
+    "app/src/main/assets/knowledge/photos/5c50fd277b91c8f200086ad2681947a9b75a3c32538c6a37a31d30e618a41581.webp": null,
+    "app/src/main/assets/knowledge/photos/b759533c03dded707657b1aed7385c0e054c9c0d77d33cf0244103dd36ac8ccd.webp": null,
+    "app/src/main/assets/knowledge/photos/f13c3b2887d8a9c4dfc06052c81d8ca0530207e0c914b861d8460c2dd288d30a.webp": null,
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "3e0810b605ba2665528da80b0c0eb9745bbb1f5cad60633e70aae73a9cc27d2f",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "4a7eb6f8e2344d484ad072e31a509f20f9465e25bf777200e77f1ae4d241b491",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "0e78105cfcccacdd707e12f04f62f332fef1a2a1bfa7025893d03d62b57e17f9",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "81361743a35ad8ff7373acf1df2518e92d1bb2bd4c6c61fdb90e981ba3334941",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "703b20182724f6a08c47a3cae936693901eae125451338ce2a384032777cdfe1",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "f13c6dd0aff9ab152ec7db5131b6295a0b5b9b37628b7c10af8b8ef461706779",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "3262f7e6fd49c238e6c7bb63a5629933b86d60a344a9e37c80b8b4e96f3466bb",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "35b17f0609b133410c9f3ee985a4e087c11a158206f6f7fa27eb300728b94b2a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "417b911aa955a6bb7e95f60cba959014676acb47fa2cfddce79ed9a092427df3",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "52c5eb505fae18f2124381706bea0528a738510c86c20b0bd69638920137d9df",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "57b15f3103d9384d331dbe52f80a98e017a1dd2d68a851b61c04f1ce6a057d77"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/photo-credits.json": "8e6789f6fa9c05fdc25638535ab3309bf647f758e0296a23af11d7223993145f",
+    "app/src/main/assets/knowledge/catalog-v1.json": "7d3f60659c869b728509397028ed3898703cbd61f4173a8e5243cb2bbf46541b",
+    "app/src/main/assets/knowledge/photos/7d760a318cb24bc8951674b87d832941376d93ac0dc4b2acfdeecb51756fd638.webp": "7d760a318cb24bc8951674b87d832941376d93ac0dc4b2acfdeecb51756fd638",
+    "app/src/main/assets/knowledge/photos/8b9af962c4eedbd3b261c2aa44edff5dbe625a5713a0b2a6f951a158cd541048.webp": "8b9af962c4eedbd3b261c2aa44edff5dbe625a5713a0b2a6f951a158cd541048",
+    "app/src/main/assets/knowledge/photos/567fdbf2f56341b62b29423a3b3465bc3e07fb27dd901f643a6517763b67cb37.webp": "567fdbf2f56341b62b29423a3b3465bc3e07fb27dd901f643a6517763b67cb37",
+    "app/src/main/assets/knowledge/photos/6482a33539473d9ab96342ecb1cd26a67f00aa70f836b5835f375b3b24803b08.webp": "6482a33539473d9ab96342ecb1cd26a67f00aa70f836b5835f375b3b24803b08",
+    "app/src/main/assets/knowledge/photos/1037d7d7de76eb673a853c87bfae549219f5347991d8c2e20d5af5f0692510eb.webp": "1037d7d7de76eb673a853c87bfae549219f5347991d8c2e20d5af5f0692510eb",
+    "app/src/main/assets/knowledge/photos/5c50fd277b91c8f200086ad2681947a9b75a3c32538c6a37a31d30e618a41581.webp": "5c50fd277b91c8f200086ad2681947a9b75a3c32538c6a37a31d30e618a41581",
+    "app/src/main/assets/knowledge/photos/b759533c03dded707657b1aed7385c0e054c9c0d77d33cf0244103dd36ac8ccd.webp": "b759533c03dded707657b1aed7385c0e054c9c0d77d33cf0244103dd36ac8ccd",
+    "app/src/main/assets/knowledge/photos/f13c3b2887d8a9c4dfc06052c81d8ca0530207e0c914b861d8460c2dd288d30a.webp": "f13c3b2887d8a9c4dfc06052c81d8ca0530207e0c914b861d8460c2dd288d30a",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "c9bb1d0481331e9745adbc3fe64ee0b7e2ed91dbb9c4f3fe18ec1c99df6f4c01",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "3fae1e33bbb891ec9f18acf2386c7f723ed2f0054151da251d8ad8d49cdca530",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "a3982cbc98c70deccea31d78bcadfc19d11f398f34a5987e6f2807d8b5e2f814",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "4f218d51bf1fa4e46212c632e8f19b25fb16847a2f47ca25d23e923bc73a6f70",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "3f2d384c383e3c38775224db9aaccfda1d0740bffd14ea376bf0f13ca38b023a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "4d8a7e22bbc787ee31ce9e1c3caa1a52504bc92069fc6ae24c8cfe7f2eb2183c",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "79a3493f6f9353407ec732b78fb2e85f05c4642c756420b9a1b6de05ecca2fb0",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "9c8b664ac704af144cf57bcecefa7713a8711ed0323e03e964586ec8b9ac32d9",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "b193ab5321a948933a3c9a0332ea955caeead91aee3742ab1b88e908253e7932",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "49f32599b53ef571c67b94d77b350d333280fcb724935bf6b6ba4808ee0b5ba4",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "87cc84126e04b711b3b5ac78aebb4a9b9338f7e0eff33c9312205680dda5ebfa"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 680000,
+      "sha256": "a833175a88dfa37941e60870e0dcf492590ee45e7860b1477e153c2dab0c42cd"
+    },
+    {
+      "name": "part-01.bin",
+      "size": 680000,
+      "sha256": "bb617363367560ef6ed8e29c3aee4ec8dfa1d49fa693b851813b0df5ec090a6c"
+    },
+    {
+      "name": "part-02.bin",
+      "size": 680000,
+      "sha256": "6d724c7a815ac05acb999e9d253476e3bf3de79aa2fd81de395d9898a147a3cf"
+    },
+    {
+      "name": "part-03.bin",
+      "size": 140891,
+      "sha256": "df8fa6063e1b179c4320d7bc4a22784fdd20463d1914bf7ecbbfdfaf8d8042c3"
+    }
+  ]
+}

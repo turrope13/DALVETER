@@ -1,0 +1,521 @@
+{
+  "revision": 238,
+  "photos": 1529,
+  "covers": 938,
+  "domainBindings": 2105,
+  "photoCounts": {
+    "3": 255,
+    "2": 81,
+    "1": 602,
+    "0": 70
+  },
+  "photoRecords": [
+    {
+      "articleId": "gear-powerbank",
+      "receipt": {
+        "index": 0,
+        "articleId": "gear-powerbank",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "27708dbf2bf3267f11d828f91a4d4b659500cdc11b7bcb09e338a5856678bd61",
+        "originalSha1": "9340efbea6458179b72ca272f7c1cd3a439384a3",
+        "originalBytes": 280924,
+        "pageSha256": "793937206ffb471ee586efc1837f0fc8f088134baba3a9ed0ded554ff1f70537",
+        "derivativeSha256": "6482a33539473d9ab96342ecb1cd26a67f00aa70f836b5835f375b3b24803b08",
+        "derivativeBytes": 107776,
+        "dimensions": [
+          1200,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "gear-powerbank",
+        "filename": "Akupank 07.03.17.jpg",
+        "pageId": 56938473,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akupank_07.03.17.jpg",
+        "oldid": 1029678900,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Akupank_07.03.17.jpg",
+        "author": "ToomasOtsatalo",
+        "attribution": "ToomasOtsatalo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1728,
+        "height": 2304,
+        "bytes": 280924,
+        "sha1": "9340efbea6458179b72ca272f7c1cd3a439384a3",
+        "sha256": "27708dbf2bf3267f11d828f91a4d4b659500cdc11b7bcb09e338a5856678bd61",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1029678900",
+        "visible": "Синий внешний аккумулятор, крупно виден торец с двумя разъёмами.",
+        "webp": {
+          "file": "gear-powerbank-10e.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 91652,
+          "sha256": "c4e4050afff6afc258a4bf5a8e95e312eb7f96b1058b1fd928d9b5592fc8c647"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6482a33539473d9ab96342ecb1cd26a67f00aa70f836b5835f375b3b24803b08.webp",
+        "sha256": "6482a33539473d9ab96342ecb1cd26a67f00aa70f836b5835f375b3b24803b08",
+        "author": "ToomasOtsatalo / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akupank_07.03.17.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Akupank_07.03.17.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Внешний аккумулятор: Компактный аккумулятор, видны разъёмы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        21
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "gear-binoculars",
+      "receipt": {
+        "index": 1,
+        "articleId": "gear-binoculars",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "f9220a61ce4481e87e5954e4a21aae72d2365ddd3f61c4cce1d08e666a705684",
+        "originalSha1": "f23dd55b3d36c9e90437008a1f9c667b9f0e72f9",
+        "originalBytes": 2339338,
+        "pageSha256": "d5bd39b2676dd26ddf253749cc75e1353583cd8c1b4fafb40c34740127573f95",
+        "derivativeSha256": "7d760a318cb24bc8951674b87d832941376d93ac0dc4b2acfdeecb51756fd638",
+        "derivativeBytes": 165566,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "gear-binoculars",
+        "filename": "7x50 Fernglas von Seeadler Optik.JPG",
+        "pageId": 695348,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7x50_Fernglas_von_Seeadler_Optik.JPG",
+        "oldid": 991795263,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/7x50_Fernglas_von_Seeadler_Optik.JPG",
+        "author": "Sebastian Hartlaub",
+        "attribution": "Sebastian Hartlaub",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "width": 2560,
+        "height": 1920,
+        "bytes": 2339338,
+        "sha1": "f23dd55b3d36c9e90437008a1f9c667b9f0e72f9",
+        "sha256": "f9220a61ce4481e87e5954e4a21aae72d2365ddd3f61c4cce1d08e666a705684",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=991795263",
+        "visible": "Бинокль с ремнём и центральным колесом фокусировки на белом фоне.",
+        "webp": {
+          "file": "gear-binoculars-3v.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 149620,
+          "sha256": "8a23411f5541b8b8ca3be0e43ccbd9919713a92bbe17fb3968cd4688749c9042"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/7d760a318cb24bc8951674b87d832941376d93ac0dc4b2acfdeecb51756fd638.webp",
+        "sha256": "7d760a318cb24bc8951674b87d832941376d93ac0dc4b2acfdeecb51756fd638",
+        "author": "Sebastian Hartlaub / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7x50_Fernglas_von_Seeadler_Optik.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/7x50_Fernglas_von_Seeadler_Optik.JPG",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "description": "Бинокль: Бинокль, вид со стороны корпуса и регулировок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        24
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "gear-binoculars",
+      "receipt": {
+        "index": 2,
+        "articleId": "gear-binoculars",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "5855ec75145daf7b3cd125447dfae997ec84d004ef2f0703930a16cc4acb4234",
+        "originalSha1": "7c280e2f6b649dab70d17443d243c3e157eff7be",
+        "originalBytes": 88140,
+        "pageSha256": "a5c128ef2ab432e8bc05ae6845c6bfc302b11b138cab759c6144b7c3b14f260d",
+        "derivativeSha256": "f13c3b2887d8a9c4dfc06052c81d8ca0530207e0c914b861d8460c2dd288d30a",
+        "derivativeBytes": 62488,
+        "dimensions": [
+          1600,
+          1201
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-2.webp"
+      },
+      "source": {
+        "articleId": "gear-binoculars",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=36062&picture=binoculars",
+        "oldid": null,
+        "uploadDate": "2013-04-01",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/40000/velka/binoculars.jpg",
+        "author": "Charles Rondeau",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 1919,
+        "height": 1440,
+        "bytes": 88140,
+        "sha1": "7c280e2f6b649dab70d17443d243c3e157eff7be",
+        "sha256": "5855ec75145daf7b3cd125447dfae997ec84d004ef2f0703930a16cc4acb4234",
+        "version": "Public Domain Pictures, бесплатный Standard JPEG, дата публикации и SHA-256",
+        "visible": "Чёрный бинокль под углом со стороны объективов.",
+        "webp": {
+          "file": "gear-binoculars-0.webp",
+          "width": 1600,
+          "height": 1201,
+          "bytes": 58228,
+          "sha256": "fbbe37ccd71cff444cf333192b7bfc01c70ead902d97ec1f1c030b02e07c1381"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/f13c3b2887d8a9c4dfc06052c81d8ca0530207e0c914b861d8460c2dd288d30a.webp",
+        "sha256": "f13c3b2887d8a9c4dfc06052c81d8ca0530207e0c914b861d8460c2dd288d30a",
+        "author": "Charles Rondeau / PublicDomainPictures",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=36062&picture=binoculars",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/40000/velka/binoculars.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Бинокль: Бинокль, вид со стороны объективов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28,
+        28
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "gear-water-container",
+      "receipt": {
+        "index": 3,
+        "articleId": "gear-water-container",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "acfaa032a4f5c13fe9069c252a481d6cc057714292b15d5c8bfc3bae49752867",
+        "originalSha1": "c4e14375402c184ae7a7618d620348f7f8087cff",
+        "originalBytes": 489010,
+        "pageSha256": "a0bf3bd7ccbf460a6bc8cfa2b48d7252ee11135c06c50d50eb07ddb14ed7d80d",
+        "derivativeSha256": "1037d7d7de76eb673a853c87bfae549219f5347991d8c2e20d5af5f0692510eb",
+        "derivativeBytes": 106502,
+        "dimensions": [
+          1200,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-3.webp"
+      },
+      "source": {
+        "articleId": "gear-water-container",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=232761&picture=water-bottle-open",
+        "oldid": null,
+        "uploadDate": "2017-10-25",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/240000/velka/water-bottle-open.jpg",
+        "author": "Alex Borland",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 1440,
+        "height": 1920,
+        "bytes": 489010,
+        "sha1": "c4e14375402c184ae7a7618d620348f7f8087cff",
+        "sha256": "acfaa032a4f5c13fe9069c252a481d6cc057714292b15d5c8bfc3bae49752867",
+        "version": "Public Domain Pictures, бесплатный Standard JPEG, дата публикации и SHA-256",
+        "visible": "Чёрная фляга с открытой крышкой на гибком креплении.",
+        "webp": {
+          "file": "gear-water-container-3.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 97776,
+          "sha256": "a5600d1d2bc6a9a784e5059177b70a9481efdbde75fc121d3accaf768e5d6a0e"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1037d7d7de76eb673a853c87bfae549219f5347991d8c2e20d5af5f0692510eb.webp",
+        "sha256": "1037d7d7de76eb673a853c87bfae549219f5347991d8c2e20d5af5f0692510eb",
+        "author": "Alex Borland / PublicDomainPictures",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=232761&picture=water-bottle-open",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/240000/velka/water-bottle-open.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Ёмкость для питьевой воды: Фляга с открытой крышкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        24
+      ],
+      "globalNearestDHash": 13
+    },
+    {
+      "articleId": "gear-reflective",
+      "receipt": {
+        "index": 4,
+        "articleId": "gear-reflective",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "01a4891eb4487742e11d6a84ba740b6e1742203b196d26c9bcd62f93cf7e87dd",
+        "originalSha1": "5f851436ad86522105e5b4095faa6090fe6839d5",
+        "originalBytes": 2560373,
+        "pageSha256": "6c0a40b934d87194d25ab122b1ae026e0c7efe470076bc27da9f0a6274409a94",
+        "derivativeSha256": "567fdbf2f56341b62b29423a3b3465bc3e07fb27dd901f643a6517763b67cb37",
+        "derivativeBytes": 140672,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-4.webp"
+      },
+      "source": {
+        "articleId": "gear-reflective",
+        "filename": "Warnwesten.JPG",
+        "pageId": 41037449,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warnwesten.JPG",
+        "oldid": 1243648049,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Warnwesten.JPG",
+        "author": "Sally Meyer",
+        "attribution": "Sally Meyer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4320,
+        "height": 3240,
+        "bytes": 2560373,
+        "sha1": "5f851436ad86522105e5b4095faa6090fe6839d5",
+        "sha256": "01a4891eb4487742e11d6a84ba740b6e1742203b196d26c9bcd62f93cf7e87dd",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1243648049",
+        "visible": "Два разложенных сигнальных жилета с широкими световозвращающими полосами.",
+        "webp": {
+          "file": "gear-reflective-9f.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 129784,
+          "sha256": "fd5f893c7b6ea02bc2d5b95f98778010b3434f38244b3e40612d7365fdfe680e"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/567fdbf2f56341b62b29423a3b3465bc3e07fb27dd901f643a6517763b67cb37.webp",
+        "sha256": "567fdbf2f56341b62b29423a3b3465bc3e07fb27dd901f643a6517763b67cb37",
+        "author": "Sally Meyer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warnwesten.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Warnwesten.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Светоотражающие элементы: Два жилета со светоотражающими полосами разных цветов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32
+      ],
+      "globalNearestDHash": 12
+    },
+    {
+      "articleId": "gear-camera",
+      "receipt": {
+        "index": 5,
+        "articleId": "gear-camera",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "75ff110615492f6497642f0c69bd91b25ad6584e76fb46930f5075272cfaabee",
+        "originalSha1": "057ca7cb7c43fc618571495d3978a62dd28d89dd",
+        "originalBytes": 1049499,
+        "pageSha256": "26b44957951c0a706f03cdb5cb2d2498257e4be55ab65e3641b9dbcf1554d6f7",
+        "derivativeSha256": "8b9af962c4eedbd3b261c2aa44edff5dbe625a5713a0b2a6f951a158cd541048",
+        "derivativeBytes": 232716,
+        "dimensions": [
+          1600,
+          1331
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "gear-camera",
+        "filename": "Canon PowerShot A590 IS.jpg",
+        "pageId": 15481019,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canon_PowerShot_A590_IS.jpg",
+        "oldid": 1046023585,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Canon_PowerShot_A590_IS.jpg",
+        "author": "Joe Ravi",
+        "attribution": "Joe Ravi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 2115,
+        "height": 1759,
+        "bytes": 1049499,
+        "sha1": "057ca7cb7c43fc618571495d3978a62dd28d89dd",
+        "sha256": "75ff110615492f6497642f0c69bd91b25ad6584e76fb46930f5075272cfaabee",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1046023585",
+        "visible": "Компактный фотоаппарат спереди и сверху. Видны объектив, вспышка и диск режимов.",
+        "webp": {
+          "file": "gear-camera-11b.webp",
+          "width": 1600,
+          "height": 1331,
+          "bytes": 207178,
+          "sha256": "7616b8e87ae2a63d6609d97b7a9884ce7e1f9914f67e997a862492ced0ae2314"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8b9af962c4eedbd3b261c2aa44edff5dbe625a5713a0b2a6f951a158cd541048.webp",
+        "sha256": "8b9af962c4eedbd3b261c2aa44edff5dbe625a5713a0b2a6f951a158cd541048",
+        "author": "Joe Ravi / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canon_PowerShot_A590_IS.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Canon_PowerShot_A590_IS.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Камера для наблюдений: Компактная цифровая камера с выдвинутым объективом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        21
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "gear-powerbank",
+      "receipt": {
+        "index": 6,
+        "articleId": "gear-powerbank",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "f110166a49974476db360b10f258cfb4d9ebdccf4d154d24d403da1e52943064",
+        "originalSha1": "523e92ceab10beecf9efa5399d2897bbe55e385a",
+        "originalBytes": 5712091,
+        "pageSha256": "8f33bb6301e39c7dcbca60bb026af0e5cf8948f7d584460e1858b079210fd835",
+        "derivativeSha256": "b759533c03dded707657b1aed7385c0e054c9c0d77d33cf0244103dd36ac8ccd",
+        "derivativeBytes": 190180,
+        "dimensions": [
+          1600,
+          1189
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-6.webp"
+      },
+      "source": {
+        "articleId": "gear-powerbank",
+        "filename": "Charging smartphone with powerbank 20180312.jpg",
+        "pageId": 67338086,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charging_smartphone_with_powerbank_20180312.jpg",
+        "oldid": 854427575,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Charging_smartphone_with_powerbank_20180312.jpg",
+        "author": "Santeri Viinamäki",
+        "attribution": "Santeri Viinamäki",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4264,
+        "height": 3168,
+        "bytes": 5712091,
+        "sha1": "523e92ceab10beecf9efa5399d2897bbe55e385a",
+        "sha256": "f110166a49974476db360b10f258cfb4d9ebdccf4d154d24d403da1e52943064",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=854427575",
+        "visible": "Белый внешний аккумулятор и подключённый кабелем смартфон в закрытом чехле.",
+        "webp": {
+          "file": "gear-powerbank-10l.webp",
+          "width": 1600,
+          "height": 1189,
+          "bytes": 178010,
+          "sha256": "ae5db52e35183c75d4f8b6e8bec195315ea26ab2b1cebd71e84760fad75632aa"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b759533c03dded707657b1aed7385c0e054c9c0d77d33cf0244103dd36ac8ccd.webp",
+        "sha256": "b759533c03dded707657b1aed7385c0e054c9c0d77d33cf0244103dd36ac8ccd",
+        "author": "Santeri Viinamäki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charging_smartphone_with_powerbank_20180312.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Charging_smartphone_with_powerbank_20180312.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Внешний аккумулятор: Внешний аккумулятор, соединённый кабелем с телефоном.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        25
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "gear-camera",
+      "receipt": {
+        "index": 7,
+        "articleId": "gear-camera",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "c71dc7933e2d752110f94166af28f7ec34801a3c9f87433fe7325f7471006070",
+        "originalSha1": "048509c15447b94baa708c353b4c7ea3fe63d080",
+        "originalBytes": 685454,
+        "pageSha256": "5591c9950aa9b4362aa1bfa16bbc3ccb98453f7acb0222347e6d74227681d3ff",
+        "derivativeSha256": "5c50fd277b91c8f200086ad2681947a9b75a3c32538c6a37a31d30e618a41581",
+        "derivativeBytes": 289284,
+        "dimensions": [
+          1600,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-7.webp"
+      },
+      "source": {
+        "articleId": "gear-camera",
+        "filename": "My Nikon - D7000 (13539024593).jpg",
+        "pageId": 43530046,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:My_Nikon_-_D7000_(13539024593).jpg",
+        "oldid": 1047201179,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/My_Nikon_-_D7000_%2813539024593%29.jpg",
+        "author": "George Rex from London, England",
+        "attribution": "George Rex from London, England",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 1600,
+        "height": 1600,
+        "bytes": 685454,
+        "sha1": "048509c15447b94baa708c353b4c7ea3fe63d080",
+        "sha256": "c71dc7933e2d752110f94166af28f7ec34801a3c9f87433fe7325f7471006070",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1047201179",
+        "visible": "Зеркальная камера под углом, видны объектив и бленда.",
+        "webp": {
+          "file": "gear-camera-12k.webp",
+          "width": 1600,
+          "height": 1600,
+          "bytes": 279498,
+          "sha256": "975107343513e2e50d5d008c352d0c91f41ca905cfe38aa012dff0b0d97c4606"
+        }
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5c50fd277b91c8f200086ad2681947a9b75a3c32538c6a37a31d30e618a41581.webp",
+        "sha256": "5c50fd277b91c8f200086ad2681947a9b75a3c32538c6a37a31d30e618a41581",
+        "author": "George Rex from London, England / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:My_Nikon_-_D7000_(13539024593).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/My_Nikon_-_D7000_%2813539024593%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Камера для наблюдений: Зеркальная камера с объективом и блендой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        19,
+        24
+      ],
+      "globalNearestDHash": 19
+    }
+  ],
+  "sourceReceiptSha256": "9a300ef9c6744db84586a7199acba01fe10a057b39c3fc43202722419c7ee406",
+  "catalogSHA256": "7d3f60659c869b728509397028ed3898703cbd61f4173a8e5243cb2bbf46541b",
+  "creditSHA256": "8e6789f6fa9c05fdc25638535ab3309bf647f758e0296a23af11d7223993145f",
+  "scope": "Work-source real licensed gear photographs, no endorsements; visually distinct from existing photographs; rejected tent due distracting people and shoes."
+}
