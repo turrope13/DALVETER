@@ -1,0 +1,1 @@
+R258: fifteen original PC-sourced photographs, twelve exact bird/mammal taxa, three completed galleries. 1,649 photos/943 covers/300 complete galleries; 2,182 existing facts unchanged, revisions rebound. Original byte, license, author, visual and derivative checks. Local 7/7. No APK, no merge.

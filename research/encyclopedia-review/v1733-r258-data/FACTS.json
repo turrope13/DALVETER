@@ -1,0 +1,980 @@
+{
+  "revision": 258,
+  "photos": 1649,
+  "covers": 943,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 300,
+    "2": 106,
+    "1": 537,
+    "0": 65
+  },
+  "photoRecords": [
+    {
+      "articleId": "birds-skylark",
+      "scientificName": "Alauda arvensis",
+      "receipt": {
+        "articleId": "birds-skylark",
+        "index": 0,
+        "photoId": 515519778,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2667368,
+        "originalSHA1": "6d7ab3b499ee19244a2eb36b94b2aa84feb2825b",
+        "originalSHA256": "16d241208784d59fd004b246ed45a53f66492993142971b44f804fd463075be0",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1434
+        ],
+        "derivativeDimensions": [
+          1600,
+          1120
+        ],
+        "derivativeBytes": 198560,
+        "derivativeSha256": "c9f460ab6960c711e3950011fcc56843105c16baa1aa875c3d715d97b9102cea",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-skylark",
+        "scientificName": "Alauda arvensis",
+        "taxonId": 7347,
+        "photoId": 515519778,
+        "photoSource": "https://www.inaturalist.org/photos/515519778",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paul Lewis, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/515519778/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/515519778/original.jpg",
+        "width": 2048,
+        "height": 1434,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "previewDHash": "0c8c8dcdcfc9c384",
+        "previewSha256": "e28bd4c5b42a7162c388368f33dc40e5482fc0e4f12c792492cbebfe5fb7008e",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/c9f460ab6960c711e3950011fcc56843105c16baa1aa875c3d715d97b9102cea.webp",
+        "sha256": "c9f460ab6960c711e3950011fcc56843105c16baa1aa875c3d715d97b9102cea",
+        "author": "Paul Lewis / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/515519778",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/515519778/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Полевой жаворонок: Птица на столбике, ракурс сбоку и сзади.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-skylark",
+      "scientificName": "Alauda arvensis",
+      "receipt": {
+        "articleId": "birds-skylark",
+        "index": 2,
+        "photoId": 379244198,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 896848,
+        "originalSHA1": "0849dc48c621bba2030fee76eeed49358df8bc40",
+        "originalSHA256": "42d1bc94c360cbd809fb1fa739d7904c740f1ad2d904f9958c0f34d3b4d4a03d",
+        "previewDHashDistance": 1,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 494368,
+        "derivativeSha256": "d9babafe11bba5fd39a12c8158b74d2dbe31ce5619a7609d10c2b1d9351851a2",
+        "quality": 88,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-skylark",
+        "scientificName": "Alauda arvensis",
+        "taxonId": 7347,
+        "photoId": 379244198,
+        "photoSource": "https://www.inaturalist.org/photos/379244198",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Phil James, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379244198/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/379244198/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "previewDHash": "43c88ede970bca25",
+        "previewSha256": "17ad94d9bd2915ad52c577678a82762d1a817c0151f0bf3f7cbed0bc9dab195b",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d9babafe11bba5fd39a12c8158b74d2dbe31ce5619a7609d10c2b1d9351851a2.webp",
+        "sha256": "d9babafe11bba5fd39a12c8158b74d2dbe31ce5619a7609d10c2b1d9351851a2",
+        "author": "Phil James / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/379244198",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379244198/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Полевой жаворонок: Птица на песчаном грунте, видна грудь.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        25,
+        24
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "birds-barn-swallow",
+      "scientificName": "Hirundo rustica",
+      "receipt": {
+        "articleId": "birds-barn-swallow",
+        "index": 4,
+        "photoId": 8209375,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2819266,
+        "originalSHA1": "b6f9014b97101eb70dc072dbb169a3a85e1a14f3",
+        "originalSHA256": "2b20e5c0595769e45f43af37c141b280b39d3fb584e88260d45f7004cd42efb9",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          1924,
+          2048
+        ],
+        "derivativeDimensions": [
+          1503,
+          1600
+        ],
+        "derivativeBytes": 399786,
+        "derivativeSha256": "31e53a392095ed1afd0f95fb89783c82e858e185159ed967778f41abec4dc741",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-barn-swallow",
+        "scientificName": "Hirundo rustica",
+        "taxonId": 11901,
+        "photoId": 8209375,
+        "photoSource": "https://www.inaturalist.org/photos/8209375",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8209375/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/8209375/original.jpeg",
+        "width": 1924,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "previewDHash": "899ab8194d66636f",
+        "previewSha256": "952c84e30ce2ac794db44c6f3dd70d39b30b163cf3d729df426e1d6b4fee4aff",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/31e53a392095ed1afd0f95fb89783c82e858e185159ed967778f41abec4dc741.webp",
+        "sha256": "31e53a392095ed1afd0f95fb89783c82e858e185159ed967778f41abec4dc741",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/8209375",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8209375/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Деревенская ласточка: Птица на ветке, хорошо видны клюв и длинный хвост.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-sand-martin",
+      "scientificName": "Riparia riparia",
+      "receipt": {
+        "articleId": "birds-sand-martin",
+        "index": 6,
+        "photoId": 149907139,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 776195,
+        "originalSHA1": "3a27074aa33332b1c3904432ce749123cee2610e",
+        "originalSHA256": "ba595c20b0613787f4cb5272ab92fe4182c9dc22f04f41e3e19213978c802af1",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1361
+        ],
+        "derivativeDimensions": [
+          1600,
+          1063
+        ],
+        "derivativeBytes": 251032,
+        "derivativeSha256": "61d6b33d03021060f0c0b7a93456f918fb5c505d747dc5aa64a6092c4b4bf779",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-sand-martin",
+        "scientificName": "Riparia riparia",
+        "taxonId": 11941,
+        "photoId": 149907139,
+        "photoSource": "https://www.inaturalist.org/photos/149907139",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Viktor N. Chekan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/149907139/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/149907139/original.jpg",
+        "width": 2048,
+        "height": 1361,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "previewDHash": "90182f99442690c0",
+        "previewSha256": "0f7c79825674aee6ebcb90fed4693364f234fe441729b7e47bd9af585a47ff5c",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/61d6b33d03021060f0c0b7a93456f918fb5c505d747dc5aa64a6092c4b4bf779.webp",
+        "sha256": "61d6b33d03021060f0c0b7a93456f918fb5c505d747dc5aa64a6092c4b4bf779",
+        "author": "Viktor N. Chekan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/149907139",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/149907139/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Береговая ласточка: Птица на опоре, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-hooded-crow",
+      "scientificName": "Corvus cornix",
+      "receipt": {
+        "articleId": "birds-hooded-crow",
+        "index": 14,
+        "photoId": 689916301,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1606434,
+        "originalSHA1": "01c9054e730a9270c1416f9980d56748ef3b44ef",
+        "originalSHA256": "92057c98c021a8f75c661c198e086fdb55506d2122bcc2fc212ebb4b0b206bea",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2007,
+          1338
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 283964,
+        "derivativeSha256": "9ecaf6c9fc4cbf01c8dd887a7bc9adb3e0305ae51cb0373b607e7ed437592ce7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-hooded-crow",
+        "scientificName": "Corvus cornix",
+        "taxonId": 144757,
+        "photoId": 689916301,
+        "photoSource": "https://www.inaturalist.org/photos/689916301",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Олеся, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/689916301/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/689916301/original.jpg",
+        "width": 2007,
+        "height": 1338,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "previewDHash": "515a1396ac286674",
+        "previewSha256": "3bd4e10b06339d2bc7db185d9634db998ca3764610027b676619b66f5a318735",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/9ecaf6c9fc4cbf01c8dd887a7bc9adb3e0305ae51cb0373b607e7ed437592ce7.webp",
+        "sha256": "9ecaf6c9fc4cbf01c8dd887a7bc9adb3e0305ae51cb0373b607e7ed437592ce7",
+        "author": "Олеся / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/689916301",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/689916301/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серая ворона: Две птицы на ветке, передний ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-rook",
+      "scientificName": "Corvus frugilegus",
+      "receipt": {
+        "articleId": "birds-rook",
+        "index": 16,
+        "photoId": 110638949,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 515967,
+        "originalSHA1": "1c51ea5b31bf1b7d9d438af2f61a00df10e73694",
+        "originalSHA256": "12bbc0c51d611179117acff40eb23ef752210d27e7eaf5339b6ada0a59f62dc1",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1535,
+          2048
+        ],
+        "derivativeDimensions": [
+          1199,
+          1600
+        ],
+        "derivativeBytes": 234764,
+        "derivativeSha256": "d1e5a2410c535f0802e95c80aa6d31779ba6627afd94ed9ea6f2f3af0884b2d9",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-rook",
+        "scientificName": "Corvus frugilegus",
+        "taxonId": 8029,
+        "photoId": 110638949,
+        "photoSource": "https://www.inaturalist.org/photos/110638949",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Bex Goreham, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/110638949/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/110638949/original.jpg",
+        "width": 1535,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "previewDHash": "70c48e1f1f0e068c",
+        "previewSha256": "ad54b8a898a9b96082c35ff49e8de4a64c421f8949eedd32d7327cf26d1ecad4",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d1e5a2410c535f0802e95c80aa6d31779ba6627afd94ed9ea6f2f3af0884b2d9.webp",
+        "sha256": "d1e5a2410c535f0802e95c80aa6d31779ba6627afd94ed9ea6f2f3af0884b2d9",
+        "author": "Bex Goreham / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/110638949",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/110638949/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Грач: Птица стоит на опоре, видны форма клюва и лоб.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27
+      ],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "birds-nutcracker",
+      "scientificName": "Nucifraga caryocatactes",
+      "receipt": {
+        "articleId": "birds-nutcracker",
+        "index": 19,
+        "photoId": 94966688,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1694928,
+        "originalSHA1": "9d56e25a4a261440058e9039a6247eb409b403f6",
+        "originalSHA256": "2949975766c6e7518ab136067a7b3e1b5d4f1c5e96ee83e330ab6ff6234d4dea",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 217060,
+        "derivativeSha256": "707c962170bbb67471704f489331f803ccfad3074b6be60889ea2db14e760444",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-nutcracker",
+        "scientificName": "Nucifraga caryocatactes",
+        "taxonId": 204552,
+        "photoId": 94966688,
+        "photoSource": "https://www.inaturalist.org/photos/94966688",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Gergely Nigg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94966688/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/94966688/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "previewDHash": "4f47cf8c5c153282",
+        "previewSha256": "60c2a4042d3188829d2099c6c243cde485aafa5795a1b66f282f0c2b0ef725d0",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/707c962170bbb67471704f489331f803ccfad3074b6be60889ea2db14e760444.webp",
+        "sha256": "707c962170bbb67471704f489331f803ccfad3074b6be60889ea2db14e760444",
+        "author": "Gergely Nigg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/94966688",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94966688/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кедровка: Крупный план птицы среди листвы, виден рисунок груди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "birds-crossbill",
+      "scientificName": "Loxia curvirostra",
+      "receipt": {
+        "articleId": "birds-crossbill",
+        "index": 22,
+        "photoId": 257080568,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 765664,
+        "originalSHA1": "721fc8e3ad56956264f699efed5c93ef077f5de4",
+        "originalSHA256": "d20c8aaa2883729adec01db71c218ca0f134386c84d8e0d9b9faab51c0d8f581",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 200112,
+        "derivativeSha256": "637e82710d9568686648364689ef526171f759f6c71dbe0dc1f04022f040678c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-crossbill",
+        "scientificName": "Loxia curvirostra",
+        "taxonId": 10411,
+        "photoId": 257080568,
+        "photoSource": "https://www.inaturalist.org/photos/257080568",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jason Alexander, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/257080568/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/257080568/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "previewDHash": "a59e8f8586868490",
+        "previewSha256": "dc766964caa501ae4285a7230216e7a360a52e0ab7f0826da9c29e3afd3ac191",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/637e82710d9568686648364689ef526171f759f6c71dbe0dc1f04022f040678c.webp",
+        "sha256": "637e82710d9568686648364689ef526171f759f6c71dbe0dc1f04022f040678c",
+        "author": "Jason Alexander / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/257080568",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/257080568/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клёст-еловик: Птица на ветке, видны перекрещенные кончики клюва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37
+      ],
+      "globalNearestDHash": 13
+    },
+    {
+      "articleId": "birds-house-sparrow",
+      "scientificName": "Passer domesticus",
+      "receipt": {
+        "articleId": "birds-house-sparrow",
+        "index": 30,
+        "photoId": 136543105,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1197075,
+        "originalSHA1": "8a3e76b42c94b39a8beb7938ef93dee3d5517874",
+        "originalSHA256": "79effc0efccf3819932494b7c1cc6c88c7dc0db0683e448531da5ffb2baa2749",
+        "previewDHashDistance": 0,
+        "file": "inat-30.webp",
+        "originalDimensions": [
+          2048,
+          1537
+        ],
+        "derivativeDimensions": [
+          1600,
+          1201
+        ],
+        "derivativeBytes": 134046,
+        "derivativeSha256": "84c5d4a749b7d46a1d37deb69ff54c37a2c41c022553f32f456886988859103f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-house-sparrow",
+        "scientificName": "Passer domesticus",
+        "taxonId": 13858,
+        "photoId": 136543105,
+        "photoSource": "https://www.inaturalist.org/photos/136543105",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Esteban Poveda, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136543105/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/136543105/original.jpeg",
+        "width": 2048,
+        "height": 1537,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 30,
+        "previewDHash": "8f9bf0f0b634333b",
+        "previewSha256": "d9a065d35360d6f67f924ccec3f6a788021746f49721e934a0409e6009091456",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/84c5d4a749b7d46a1d37deb69ff54c37a2c41c022553f32f456886988859103f.webp",
+        "sha256": "84c5d4a749b7d46a1d37deb69ff54c37a2c41c022553f32f456886988859103f",
+        "author": "Esteban Poveda / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/136543105",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136543105/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Домовый воробей: Птица спереди на проволоке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-tree-sparrow",
+      "scientificName": "Passer montanus",
+      "receipt": {
+        "articleId": "birds-tree-sparrow",
+        "index": 31,
+        "photoId": 608112754,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1675806,
+        "originalSHA1": "12cf48a8536a5d94863d2d6d3059039d14a656fc",
+        "originalSHA256": "7299940eba3229b0de074a868030960a01ad29b10ed0b4e2f83f040870b4d636",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 143980,
+        "derivativeSha256": "6f1e53cf49a375ec3f76b621d58a5c49fbfc19f8511746e34db6e05b41798821",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-tree-sparrow",
+        "scientificName": "Passer montanus",
+        "taxonId": 13851,
+        "photoId": 608112754,
+        "photoSource": "https://www.inaturalist.org/photos/608112754",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608112754/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/608112754/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "previewDHash": "1b27674fad91938b",
+        "previewSha256": "6a21dca66f60a7a3ef9911bfd8f7509a15ab995f9b2780d89f888a3d0b2b4029",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6f1e53cf49a375ec3f76b621d58a5c49fbfc19f8511746e34db6e05b41798821.webp",
+        "sha256": "6f1e53cf49a375ec3f76b621d58a5c49fbfc19f8511746e34db6e05b41798821",
+        "author": "Radu Teodoreanu / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/608112754",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608112754/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Полевой воробей: Птица на ветке с раскрытым клювом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        42
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-tree-sparrow",
+      "scientificName": "Passer montanus",
+      "receipt": {
+        "articleId": "birds-tree-sparrow",
+        "index": 33,
+        "photoId": 128165545,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2252596,
+        "originalSHA1": "74079f627bbe23842603183bff6e4e94969c71c6",
+        "originalSHA256": "8df22008ddab45dd19d5567a3c28f6bd7e0755eb5cc15cbd6f6fd43d99805060",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          1920,
+          1920
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 437094,
+        "derivativeSha256": "4f16b700ecb76db463d22cd6c6b4da43f15974fb91a4c57c5a2fa1167d57d7d8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-tree-sparrow",
+        "scientificName": "Passer montanus",
+        "taxonId": 13851,
+        "photoId": 128165545,
+        "photoSource": "https://www.inaturalist.org/photos/128165545",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Валерия Ковалева, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/128165545/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/128165545/original.jpeg",
+        "width": 1920,
+        "height": 1920,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "previewDHash": "b3fb676e2b279efe",
+        "previewSha256": "5493d046555151284276e57166b52c573f502276225cea5652887c4c5f88dd5f",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/4f16b700ecb76db463d22cd6c6b4da43f15974fb91a4c57c5a2fa1167d57d7d8.webp",
+        "sha256": "4f16b700ecb76db463d22cd6c6b4da43f15974fb91a4c57c5a2fa1167d57d7d8",
+        "author": "Валерия Ковалева / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/128165545",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/128165545/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Полевой воробей: Крупный план головы, хорошо виден рисунок щеки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31,
+        25
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "mammals-stoat",
+      "scientificName": "Mustela erminea",
+      "receipt": {
+        "articleId": "mammals-stoat",
+        "index": 35,
+        "photoId": 489011064,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2388548,
+        "originalSHA1": "7249792a3ef5c04ac0880897b4eec81bda8e708c",
+        "originalSHA256": "627c0b84eec65703556cab13c92e82e47c3c2f62e15e940f966df5330e93e252",
+        "previewDHashDistance": 0,
+        "file": "inat-35.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 349552,
+        "derivativeSha256": "def4c43b693df481eeb08dc237a353bcf8e0706bac0c453d84c2662f9a188ec4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-stoat",
+        "scientificName": "Mustela erminea",
+        "taxonId": 41808,
+        "photoId": 489011064,
+        "photoSource": "https://www.inaturalist.org/photos/489011064",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/489011064/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/489011064/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 35,
+        "previewDHash": "3838d5e2f6329186",
+        "previewSha256": "befabd5d703458663555fa59985d6bc4a69ad16115088d93535bbed9986d2038",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/def4c43b693df481eeb08dc237a353bcf8e0706bac0c453d84c2662f9a188ec4.webp",
+        "sha256": "def4c43b693df481eeb08dc237a353bcf8e0706bac0c453d84c2662f9a188ec4",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/489011064",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/489011064/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Горностай: Животное с белой шерстью, вид спереди и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "mammals-hedgehog",
+      "scientificName": "Erinaceus europaeus",
+      "receipt": {
+        "articleId": "mammals-hedgehog",
+        "index": 39,
+        "photoId": 79670738,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 544586,
+        "originalSHA1": "93abe10224aef27a4a4474d8425ea8fe9dd2478d",
+        "originalSHA256": "757d0f8e9cca2493f6683eda472c81eb667d961a359b559d0600d0b313e2b34d",
+        "previewDHashDistance": 0,
+        "file": "inat-39.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 385650,
+        "derivativeSha256": "30e82fb6bce07106c90842f0edc90ab0b1bf36bf0704a08fee139437f0eb5e35",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-hedgehog",
+        "scientificName": "Erinaceus europaeus",
+        "taxonId": 43042,
+        "photoId": 79670738,
+        "photoSource": "https://www.inaturalist.org/photos/79670738",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Esteban Stefano Pavan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/79670738/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/79670738/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 39,
+        "previewDHash": "92950f870366e2b0",
+        "previewSha256": "f8c16a671f572f0545e30dc7bb99d0af23a17d22103e6ff582ac0fd4b01faa8a",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/30e82fb6bce07106c90842f0edc90ab0b1bf36bf0704a08fee139437f0eb5e35.webp",
+        "sha256": "30e82fb6bce07106c90842f0edc90ab0b1bf36bf0704a08fee139437f0eb5e35",
+        "author": "Esteban Stefano Pavan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/79670738",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/79670738/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Европейский ёж: Крупный план морды и игл.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "mammals-bank-vole",
+      "scientificName": "Clethrionomys glareolus",
+      "receipt": {
+        "articleId": "mammals-bank-vole",
+        "index": 43,
+        "photoId": 133594007,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2596091,
+        "originalSHA1": "b2a7ed6533dcaac1d1ac67161c5d63e8fb35789c",
+        "originalSHA256": "9a2fff85eeb6149d22643361959524c98290da166a159e6fb0ea93f42d589ebb",
+        "previewDHashDistance": 0,
+        "file": "inat-43.webp",
+        "originalDimensions": [
+          2048,
+          1280
+        ],
+        "derivativeDimensions": [
+          1600,
+          1000
+        ],
+        "derivativeBytes": 386846,
+        "derivativeSha256": "2a565993fcf6935217428530d51bb22d65f9fbf9bb30a62746b038ef0591d543",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-bank-vole",
+        "scientificName": "Clethrionomys glareolus",
+        "taxonId": 1431273,
+        "photoId": 133594007,
+        "photoSource": "https://www.inaturalist.org/photos/133594007",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/133594007/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/133594007/original.jpg",
+        "width": 2048,
+        "height": 1280,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 43,
+        "previewDHash": "0b6186533b12f1a0",
+        "previewSha256": "7e49292561eb6c41df01f84f3cd3d19c20d6939a64540a7b0f8e20704e4c2664",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2a565993fcf6935217428530d51bb22d65f9fbf9bb30a62746b038ef0591d543.webp",
+        "sha256": "2a565993fcf6935217428530d51bb22d65f9fbf9bb30a62746b038ef0591d543",
+        "author": "Frank Sengpiel / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/133594007",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/133594007/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рыжая полёвка: Животное на лесной подстилке, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "mammals-bank-vole",
+      "scientificName": "Clethrionomys glareolus",
+      "receipt": {
+        "articleId": "mammals-bank-vole",
+        "index": 44,
+        "photoId": 483008490,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 235720,
+        "originalSHA1": "ab965766b1464b94e38269b2af2e39d4b21a22d0",
+        "originalSHA256": "f5bcad981a40a57a6f27361b54ae217b42350d8aac46e28f174962ceae39efe1",
+        "previewDHashDistance": 0,
+        "file": "inat-44.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 265240,
+        "derivativeSha256": "64f857f164c51dec4cc2a6cb068a7b32e851bbab3df0de165b26245a7483e882",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-bank-vole",
+        "scientificName": "Clethrionomys glareolus",
+        "taxonId": 1431273,
+        "photoId": 483008490,
+        "photoSource": "https://www.inaturalist.org/photos/483008490",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Peter Crowcroft, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/483008490/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/483008490/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 44,
+        "previewDHash": "cab65bb0b8b01cc6",
+        "previewSha256": "acfd5f881646b55da24ff1dadc218f04a43c1ea28bee7907659995fbce29ba14",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "1abcfd040b0d2f1565d5afa98429706fe18c4ac91ffbb8f4c7ba2f98e24c5905"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/64f857f164c51dec4cc2a6cb068a7b32e851bbab3df0de165b26245a7483e882.webp",
+        "sha256": "64f857f164c51dec4cc2a6cb068a7b32e851bbab3df0de165b26245a7483e882",
+        "author": "Peter Crowcroft / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/483008490",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/483008490/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рыжая полёвка: Животное среди листьев, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        36
+      ],
+      "globalNearestDHash": 17
+    }
+  ],
+  "catalogSHA256": "750b94fa0b60cf232b123844ea0deabf5584dd6373e255b09bec4a63aa610ccc",
+  "creditSHA256": "5ef3426a2226966d0c707e961de42b6f938afea60b31e740bcf8564704a3c113",
+  "scope": "Fifteen original PC-sourced iNaturalist photographs; twelve bird and mammal taxa, exact preview and original identity. One hash distance 13 visually compared to unrelated raccoon dog. No geographic inferences."
+}
