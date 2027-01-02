@@ -1,0 +1,535 @@
+{
+  "revision": 215,
+  "photos": 1457,
+  "covers": 933,
+  "factsTotal": 1910,
+  "photoCounts": {
+    "3": 207,
+    "2": 110,
+    "1": 616,
+    "0": 75
+  },
+  "photoRecords": [
+    {
+      "index": 8,
+      "articleId": "birds-wagtail",
+      "photoId": 601453555,
+      "exactPhotoMetadata": {
+        "articleId": "birds-wagtail",
+        "scientificName": "Motacilla alba",
+        "taxonId": 13695,
+        "photoId": 601453555,
+        "photoSource": "https://www.inaturalist.org/photos/601453555",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Марат Адиев, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/601453555/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/601453555/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "previewDHash": "ecf9be27cd983014",
+        "previewSha256": "9b82b65d96321cafd523a72da30698635cb107ba1bd5c23b501355143ef8257c",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "birds-wagtail",
+        "index": 8,
+        "photoId": 601453555,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 853401,
+        "originalSHA1": "2661998a596f5e9b7aa3d46afd41854104080b8c",
+        "originalSHA256": "6931f7192c5fa89f69a69914abb0174cfe3379bc1d8638937118b210cf9925b2",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 370786,
+        "derivativeSha256": "c3ce2ac5169238de96ac7600b2560562f3abdc9e6bbbee87eb51dfbac99ef517",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c3ce2ac5169238de96ac7600b2560562f3abdc9e6bbbee87eb51dfbac99ef517",
+      "dHashDistances": [
+        36,
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c3ce2ac5169238de96ac7600b2560562f3abdc9e6bbbee87eb51dfbac99ef517.webp",
+        "sha256": "c3ce2ac5169238de96ac7600b2560562f3abdc9e6bbbee87eb51dfbac99ef517",
+        "author": "Марат Адиев / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/601453555",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/601453555/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Белая трясогузка: Общий вид птицы на грунте",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 17,
+      "articleId": "plants-pine",
+      "photoId": 66534708,
+      "exactPhotoMetadata": {
+        "articleId": "plants-pine",
+        "scientificName": "Pinus sylvestris",
+        "taxonId": 58722,
+        "photoId": 66534708,
+        "photoSource": "https://www.inaturalist.org/photos/66534708",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Patrick Cox, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66534708/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/66534708/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "previewDHash": "49070a0e0e8ccc80",
+        "previewSha256": "a51840797f989a988f0575b3d7f0ef14fc6abb5eed99e8c9f2ddf3ae547485b0",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-pine",
+        "index": 17,
+        "photoId": 66534708,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1153908,
+        "originalSHA1": "ed23b070a7d8ced52fb32542aac5ed76363bfb38",
+        "originalSHA256": "954a70966ccdbe9034ec869b25d55c75cab0a5066b5bd435d04da816fdfa4464",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 416426,
+        "derivativeSha256": "f3c2b5663a792420d8096dd014c56876834ecd7016c55686a0db9090757e184c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f3c2b5663a792420d8096dd014c56876834ecd7016c55686a0db9090757e184c",
+      "dHashDistances": [
+        30,
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f3c2b5663a792420d8096dd014c56876834ecd7016c55686a0db9090757e184c.webp",
+        "sha256": "f3c2b5663a792420d8096dd014c56876834ecd7016c55686a0db9090757e184c",
+        "author": "Patrick Cox / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/66534708",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66534708/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сосна обыкновенная: Общий вид кроны и ствола",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "plants-bilberry",
+      "photoId": 291198285,
+      "exactPhotoMetadata": {
+        "articleId": "plants-bilberry",
+        "scientificName": "Vaccinium myrtillus",
+        "taxonId": 127029,
+        "photoId": 291198285,
+        "photoSource": "https://www.inaturalist.org/photos/291198285",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Filipi Miranda Soares, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/291198285/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/291198285/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "previewDHash": "3b1a5e0da53a8924",
+        "previewSha256": "74937e86d4a9e6bc57f6510ce5ff1e3beb6baadacfc3f76cb841036188130906",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-bilberry",
+        "index": 21,
+        "photoId": 291198285,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1967098,
+        "originalSHA1": "e70ab212a8047a19232077a286183d6179dcdb50",
+        "originalSHA256": "0bd4375c82e2ecef72956364185b68c3c989d1ad4ba7e1bd4a21819301b2ed44",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 262094,
+        "derivativeSha256": "9b3b061718c10eaae0b7f1b1e01c17bcac35b27152c8f329b563fe8cc0f78c2d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9b3b061718c10eaae0b7f1b1e01c17bcac35b27152c8f329b563fe8cc0f78c2d",
+      "dHashDistances": [
+        26,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9b3b061718c10eaae0b7f1b1e01c17bcac35b27152c8f329b563fe8cc0f78c2d.webp",
+        "sha256": "9b3b061718c10eaae0b7f1b1e01c17bcac35b27152c8f329b563fe8cc0f78c2d",
+        "author": "Filipi Miranda Soares / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/291198285",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/291198285/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Черника: Листья и плоды",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 23,
+      "articleId": "plants-heather",
+      "photoId": 347704603,
+      "exactPhotoMetadata": {
+        "articleId": "plants-heather",
+        "scientificName": "Calluna vulgaris",
+        "taxonId": 119450,
+        "photoId": 347704603,
+        "photoSource": "https://www.inaturalist.org/photos/347704603",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sylvain Montagner, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/347704603/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/347704603/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "previewDHash": "ad951617a3e2e324",
+        "previewSha256": "c8277988a4897d6395fcc3a4b47b2dd3f3cd3003362491a20393fd09933b3f0f",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-heather",
+        "index": 23,
+        "photoId": 347704603,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1694888,
+        "originalSHA1": "6a100c67439a6326d224d354d7beadc5a354a389",
+        "originalSHA256": "e9c06f243fad97bbaca4524d16d2dd25e25bcca3d24359cc13baad4ca7f65dbf",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 109664,
+        "derivativeSha256": "117883dc653468b12746fdc62739d14819a8ab0f0b1a859f0a446c7ed58f74af",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "117883dc653468b12746fdc62739d14819a8ab0f0b1a859f0a446c7ed58f74af",
+      "dHashDistances": [
+        37,
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/117883dc653468b12746fdc62739d14819a8ab0f0b1a859f0a446c7ed58f74af.webp",
+        "sha256": "117883dc653468b12746fdc62739d14819a8ab0f0b1a859f0a446c7ed58f74af",
+        "author": "Sylvain Montagner / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/347704603",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/347704603/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вереск обыкновенный: Крупный план соцветия",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "plants-hazel",
+      "photoId": 202451959,
+      "exactPhotoMetadata": {
+        "articleId": "plants-hazel",
+        "scientificName": "Corylus avellana",
+        "taxonId": 54491,
+        "photoId": 202451959,
+        "photoSource": "https://www.inaturalist.org/photos/202451959",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/202451959/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/202451959/original.jpeg",
+        "width": 1365,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "previewDHash": "6162c3c978f0641e",
+        "previewSha256": "9fd998c9f3468f78b835c762f5082f4ad8c9e60349f9c2a3e8f68cbdeeb73dc7",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-hazel",
+        "index": 26,
+        "photoId": 202451959,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1839698,
+        "originalSHA1": "b8526c4d92bb9d2506cce43ec3def1d36ab8e53a",
+        "originalSHA256": "bf2fd88d8dcd43aaea68d080f065db00083ddd145a0fa53085b915405e78bc74",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          1365,
+          2048
+        ],
+        "derivativeDimensions": [
+          1066,
+          1600
+        ],
+        "derivativeBytes": 450542,
+        "derivativeSha256": "133e871343475409850655b1511f77e2c50af21b138a24612a6ddd894e529814",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "133e871343475409850655b1511f77e2c50af21b138a24612a6ddd894e529814",
+      "dHashDistances": [
+        38,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/133e871343475409850655b1511f77e2c50af21b138a24612a6ddd894e529814.webp",
+        "sha256": "133e871343475409850655b1511f77e2c50af21b138a24612a6ddd894e529814",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/202451959",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/202451959/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лещина обыкновенная: Листовые пластинки",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 37,
+      "articleId": "plants-wild-strawberry",
+      "photoId": 40463994,
+      "exactPhotoMetadata": {
+        "articleId": "plants-wild-strawberry",
+        "scientificName": "Fragaria vesca",
+        "taxonId": 50298,
+        "photoId": 40463994,
+        "photoSource": "https://www.inaturalist.org/photos/40463994",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Owen Strickland, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40463994/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/40463994/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "previewDHash": "aca8601c9692f1f1",
+        "previewSha256": "43b230e5473b3bc745ba451fa3610c9a090ad9b3e6abc2b2e55d1752bc5d2f4d",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-wild-strawberry",
+        "index": 37,
+        "photoId": 40463994,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1440885,
+        "originalSHA1": "ac03bf5b2722a54314b667fa0a3738a884d6ac75",
+        "originalSHA256": "eeee53b90b62e1d6edd533eef50bf50eec4b204660ad1703e6195df1a22cc2da",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 473642,
+        "derivativeSha256": "fefb78dacf2ec04c580a3b193d1256ef4aa46a1ea0f2ba280805830448d7f9cb",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "fefb78dacf2ec04c580a3b193d1256ef4aa46a1ea0f2ba280805830448d7f9cb",
+      "dHashDistances": [
+        28,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fefb78dacf2ec04c580a3b193d1256ef4aa46a1ea0f2ba280805830448d7f9cb.webp",
+        "sha256": "fefb78dacf2ec04c580a3b193d1256ef4aa46a1ea0f2ba280805830448d7f9cb",
+        "author": "Owen Strickland / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/40463994",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40463994/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Земляника лесная: Цветки и листья",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 42,
+      "articleId": "plants-baneberry",
+      "photoId": 317316349,
+      "exactPhotoMetadata": {
+        "articleId": "plants-baneberry",
+        "scientificName": "Actaea spicata",
+        "taxonId": 133005,
+        "photoId": 317316349,
+        "photoSource": "https://www.inaturalist.org/photos/317316349",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) captainclover, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/317316349/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/317316349/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 42,
+        "previewDHash": "0e363433c3e25a4c",
+        "previewSha256": "92c05f237548e14c18c8380d530b723f3854f56059028d9e5c6f21ed8f99bc6f",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-baneberry",
+        "index": 42,
+        "photoId": 317316349,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2098034,
+        "originalSHA1": "653fab408494dc25bbe38f6509b0858e336bb67a",
+        "originalSHA256": "7fe83ad5e30b919326960459f448cc342f8846243ad044d797102d438696c5de",
+        "previewDHashDistance": 0,
+        "file": "inat-42.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 310676,
+        "derivativeSha256": "fd9cf9f68e81e62adeff9e37c9de7a362ae93580c0ebc1f0cb8220a4eac063b7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fd9cf9f68e81e62adeff9e37c9de7a362ae93580c0ebc1f0cb8220a4eac063b7",
+      "dHashDistances": [
+        31,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fd9cf9f68e81e62adeff9e37c9de7a362ae93580c0ebc1f0cb8220a4eac063b7.webp",
+        "sha256": "fd9cf9f68e81e62adeff9e37c9de7a362ae93580c0ebc1f0cb8220a4eac063b7",
+        "author": "captainclover / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/317316349",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/317316349/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Воронец колосистый: Плоды и листья",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 44,
+      "articleId": "plants-nettle",
+      "photoId": 651305869,
+      "exactPhotoMetadata": {
+        "articleId": "plants-nettle",
+        "scientificName": "Urtica dioica",
+        "taxonId": 51884,
+        "photoId": 651305869,
+        "photoSource": "https://www.inaturalist.org/photos/651305869",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Nathan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/651305869/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/651305869/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 44,
+        "previewDHash": "2d4c4cdc8cfc5e4f",
+        "previewSha256": "ac7e749d8b320e998a9fe17dd836a61ba2533221059ef392f55f69b7f3885d70",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761"
+      },
+      "receipt": {
+        "articleId": "plants-nettle",
+        "index": 44,
+        "photoId": 651305869,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1155651,
+        "originalSHA1": "99bf98a8ad14c4ffab44869a9ff121c1f9d135c6",
+        "originalSHA256": "93bee5425df82e7a0d1df1d1fc4ee29429b158f0eaa89ca75c2c4b736cf196b1",
+        "previewDHashDistance": 0,
+        "file": "inat-44.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 283160,
+        "derivativeSha256": "d49ac393df561813505f1d3f35591aa7cb8ec298d4a7ad1f2d1c3603654f6ce9",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d49ac393df561813505f1d3f35591aa7cb8ec298d4a7ad1f2d1c3603654f6ce9",
+      "dHashDistances": [
+        35,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d49ac393df561813505f1d3f35591aa7cb8ec298d4a7ad1f2d1c3603654f6ce9.webp",
+        "sha256": "d49ac393df561813505f1d3f35591aa7cb8ec298d4a7ad1f2d1c3603654f6ce9",
+        "author": "Nathan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/651305869",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/651305869/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Крапива двудомная: Соплодия и листья",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Eight independently reviewed third-gallery images with exact source photo-level iNaturalist API metadata, original byte hash and dimensions, preview identity, visual review and existing exact cover byte/dHash comparison. Aspen bark-only image held for ambiguous identity. No location data or capture guidance. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
