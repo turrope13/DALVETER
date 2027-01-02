@@ -1,0 +1,1834 @@
+{
+  "revision": 195,
+  "photos": 1362,
+  "covers": 926,
+  "factsTotal": 1668,
+  "photoCounts": {
+    "3": 170,
+    "2": 96,
+    "1": 660,
+    "0": 82
+  },
+  "photoRecords": [
+    {
+      "index": 2,
+      "articleId": "birds-blue-tit",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-blue-tit",
+        "scientificName": "Cyanistes caeruleus",
+        "taxonId": 144849,
+        "photoId": 30476040,
+        "photoSource": "https://www.inaturalist.org/photos/30476040",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/30476040/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/30476040/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Лазоревка в ракурсе спереди.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "71fff062ae8d47eb05b64b79370f726602be59caaee0724122eb9a23f9757ac9",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "40e0ceccd094a2b2",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-blue-tit",
+        "index": 2,
+        "photoId": 30476040,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1808936,
+        "originalSHA1": "84065ad554af02ce41c5ce3815ec8d4ff0a35ec9",
+        "originalSHA256": "57be378c94dcd4c3edd841e3021051192d2fd348f397081ca83794332382d326",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 184730,
+        "derivativeSha256": "a707072f500f83f59db0a58675b99dff5120a5e9eacf90db7eef0eb0feebc728",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a707072f500f83f59db0a58675b99dff5120a5e9eacf90db7eef0eb0feebc728",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a707072f500f83f59db0a58675b99dff5120a5e9eacf90db7eef0eb0feebc728.webp",
+        "sha256": "a707072f500f83f59db0a58675b99dff5120a5e9eacf90db7eef0eb0feebc728",
+        "author": "Alexis Tinker-Tsavalas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/30476040",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/30476040/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лазоревка: Лазоревка в ракурсе спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "birds-blue-tit",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-blue-tit",
+        "scientificName": "Cyanistes caeruleus",
+        "taxonId": 144849,
+        "photoId": 13710842,
+        "photoSource": "https://www.inaturalist.org/photos/13710842",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paolo Zucca, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13710842/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/13710842/original.jpg",
+        "width": 1500,
+        "height": 1000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Лазоревка на ветке, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "5b57cb56297576808e3de7c948493b9e066ce04122fab6679a758633eadfc194",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "c852e1e160c2c597",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-blue-tit",
+        "index": 3,
+        "photoId": 13710842,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1443219,
+        "originalSHA1": "2bd6855f908a5d31ee84765f413f58e3d82c9344",
+        "originalSHA256": "383744273cd91d792c428eba5e417c2e0164e028dd0701f25282eac3c9ab9ec1",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 450988,
+        "derivativeSha256": "66743f4bf50b9b0e7a2741e6fc883c05702ed90cc39ac2882838deea8aef8b9c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "66743f4bf50b9b0e7a2741e6fc883c05702ed90cc39ac2882838deea8aef8b9c",
+      "dHashDistances": [
+        28,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/66743f4bf50b9b0e7a2741e6fc883c05702ed90cc39ac2882838deea8aef8b9c.webp",
+        "sha256": "66743f4bf50b9b0e7a2741e6fc883c05702ed90cc39ac2882838deea8aef8b9c",
+        "author": "Paolo Zucca / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/13710842",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13710842/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лазоревка: Лазоревка на ветке, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "birds-bullfinch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-bullfinch",
+        "scientificName": "Pyrrhula pyrrhula",
+        "taxonId": 9462,
+        "photoId": 237673876,
+        "photoSource": "https://www.inaturalist.org/photos/237673876",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Михаил Голомысов, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/237673876/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/237673876/original.jpg",
+        "width": 1920,
+        "height": 1280,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Снегирь с яркой грудью, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "79c6fe45d558af33519e4135261828f66a3fd52a662b929f51e9c227ca21b7b2",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "9c8d0d8d9b9f0d78",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-bullfinch",
+        "index": 5,
+        "photoId": 237673876,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 643222,
+        "originalSHA1": "55ef3038d2844d02d03c17f58521628efbfdaf7f",
+        "originalSHA256": "5bd8a588f2ad03ee76e51c572f3531224bad83ba39b46b9adeb5c1e57ae2338a",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          1920,
+          1280
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 191344,
+        "derivativeSha256": "1c0f7216f46a9d0de2daf66cb8108379d14c641fe991bd2ef86738b6341d3a5a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1c0f7216f46a9d0de2daf66cb8108379d14c641fe991bd2ef86738b6341d3a5a",
+      "dHashDistances": [
+        42
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1c0f7216f46a9d0de2daf66cb8108379d14c641fe991bd2ef86738b6341d3a5a.webp",
+        "sha256": "1c0f7216f46a9d0de2daf66cb8108379d14c641fe991bd2ef86738b6341d3a5a",
+        "author": "Михаил Голомысов / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/237673876",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/237673876/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Снегирь: Снегирь с яркой грудью, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "birds-jay",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-jay",
+        "scientificName": "Garrulus glandarius",
+        "taxonId": 8088,
+        "photoId": 626375216,
+        "photoSource": "https://www.inaturalist.org/photos/626375216",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Rhys, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/626375216/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/626375216/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Две сойки на ветвях, заметны голубые участки крыльев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "73e37670ec6e39e5e32bcf482b2fa13a458707619e6a4f8447f9110cef2936d1",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "88e462c0c8d88b0b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-jay",
+        "index": 9,
+        "photoId": 626375216,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2851006,
+        "originalSHA1": "416b86b591411fab7f5f0f21ae634f31fcdb4366",
+        "originalSHA256": "46b2fe701af136abbe200ab7372de0bc0f494afc5d1f571e7fc582b6117e50d4",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 480284,
+        "derivativeSha256": "f1cdf9dc7d0450770f6afffdf60ff011102c75b484e3a554433c54d1e9c47313",
+        "quality": 86,
+        "edge": 1600
+      },
+      "newSHA256": "f1cdf9dc7d0450770f6afffdf60ff011102c75b484e3a554433c54d1e9c47313",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f1cdf9dc7d0450770f6afffdf60ff011102c75b484e3a554433c54d1e9c47313.webp",
+        "sha256": "f1cdf9dc7d0450770f6afffdf60ff011102c75b484e3a554433c54d1e9c47313",
+        "author": "Rhys / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/626375216",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/626375216/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сойка: Две сойки на ветвях, заметны голубые участки крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "birds-jay",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-jay",
+        "scientificName": "Garrulus glandarius",
+        "taxonId": 8088,
+        "photoId": 62237800,
+        "photoSource": "https://www.inaturalist.org/photos/62237800",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Yavuz Korkmaz, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/62237800/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/62237800/original.jpg",
+        "width": 1458,
+        "height": 2041,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Сойка у ствола, вид со спины.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c6e279230542f01ca0d3d388f1db23bd2b2bcd1ac2692de69483431da7ebc85c",
+        "previewDimensions": [
+          357,
+          500
+        ],
+        "previewDHash": "3239b92259646478",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-jay",
+        "index": 11,
+        "photoId": 62237800,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 608975,
+        "originalSHA1": "c16832687490ca8e11cfedb0ba25b3443b1e8ca3",
+        "originalSHA256": "79e71ed86201ee0ab0547c652698c3a6a94411b32176f8f050629fecb5f69cff",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          1458,
+          2041
+        ],
+        "derivativeDimensions": [
+          1143,
+          1600
+        ],
+        "derivativeBytes": 482058,
+        "derivativeSha256": "8cd487a192908bb74099d5631289085bc2a64ec5992c2e3872f4f8f9a5d8694d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8cd487a192908bb74099d5631289085bc2a64ec5992c2e3872f4f8f9a5d8694d",
+      "dHashDistances": [
+        30,
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8cd487a192908bb74099d5631289085bc2a64ec5992c2e3872f4f8f9a5d8694d.webp",
+        "sha256": "8cd487a192908bb74099d5631289085bc2a64ec5992c2e3872f4f8f9a5d8694d",
+        "author": "Yavuz Korkmaz / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/62237800",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/62237800/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сойка: Сойка у ствола, вид со спины.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 13,
+      "articleId": "birds-chaffinch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-chaffinch",
+        "scientificName": "Fringilla coelebs",
+        "taxonId": 10070,
+        "photoId": 136408520,
+        "photoSource": "https://www.inaturalist.org/photos/136408520",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136408520/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/136408520/original.jpg",
+        "width": 2048,
+        "height": 1362,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "description": "Зяблик на деревянной поверхности, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a05c3f4af480e7dcdd488aa8ba041c0915833a43888d53069901c25a4183d760",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "ce838e9b4d4d4b35",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-chaffinch",
+        "index": 13,
+        "photoId": 136408520,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 627716,
+        "originalSHA1": "708a361533537f294532a78da4a3b1590f1a7360",
+        "originalSHA256": "0a4b8e206b395d0b403f6f3d80de4d0e2a282a057e3b82c022bdea4ed24e7d96",
+        "previewDHashDistance": 0,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          2048,
+          1362
+        ],
+        "derivativeDimensions": [
+          1600,
+          1064
+        ],
+        "derivativeBytes": 255208,
+        "derivativeSha256": "05041f11e69dac30c763cf04174712d74acf961f8bdf5b27caf9d52793d8fea8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "05041f11e69dac30c763cf04174712d74acf961f8bdf5b27caf9d52793d8fea8",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/05041f11e69dac30c763cf04174712d74acf961f8bdf5b27caf9d52793d8fea8.webp",
+        "sha256": "05041f11e69dac30c763cf04174712d74acf961f8bdf5b27caf9d52793d8fea8",
+        "author": "Donald Davesne / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/136408520",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136408520/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зяблик: Зяблик на деревянной поверхности, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "birds-chaffinch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-chaffinch",
+        "scientificName": "Fringilla coelebs",
+        "taxonId": 10070,
+        "photoId": 224437058,
+        "photoSource": "https://www.inaturalist.org/photos/224437058",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/224437058/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/224437058/original.jpeg",
+        "width": 2000,
+        "height": 1500,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Крупный план головы зяблика.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "6c9eec3287b1c874f2bde9a7b815eb5de600836097a47a6fe0556e4c5445dff1",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f9f1b9e1188ce0e2",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-chaffinch",
+        "index": 14,
+        "photoId": 224437058,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1145920,
+        "originalSHA1": "c0412d3ce579151b4fec0ce2e96073dc711622e3",
+        "originalSHA256": "7c50e8c6cc86b84a1fb445d13aa2e0cfd409b2a9008c4bc81b9289ad437fb6e9",
+        "previewDHashDistance": 1,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2000,
+          1500
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 461444,
+        "derivativeSha256": "958c2e146312755e29d252c46ea1f0d2e0dfec53896439113f63106088f9694f",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "958c2e146312755e29d252c46ea1f0d2e0dfec53896439113f63106088f9694f",
+      "dHashDistances": [
+        37,
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/958c2e146312755e29d252c46ea1f0d2e0dfec53896439113f63106088f9694f.webp",
+        "sha256": "958c2e146312755e29d252c46ea1f0d2e0dfec53896439113f63106088f9694f",
+        "author": "Tom / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/224437058",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/224437058/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зяблик: Крупный план головы зяблика.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 18,
+      "articleId": "birds-brambling",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-brambling",
+        "scientificName": "Fringilla montifringilla",
+        "taxonId": 10069,
+        "photoId": 177573223,
+        "photoSource": "https://www.inaturalist.org/photos/177573223",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paul Lewis, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/177573223/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/177573223/original.jpg",
+        "width": 2048,
+        "height": 1257,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "description": "Юрок, вид спереди и сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "306e140798f84b2883d9d7845d87ad3564fc3385136917826d4d3ba09019a0aa",
+        "previewDimensions": [
+          500,
+          307
+        ],
+        "previewDHash": "ca662e5211614999",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-brambling",
+        "index": 18,
+        "photoId": 177573223,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1891323,
+        "originalSHA1": "01682dfb152445e7413c8f7a236e91ea2a94dc79",
+        "originalSHA256": "1f522e5b4338c2717e3e283a5dd1f98466c4027ed9c605d8896e3a225457ea25",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          2048,
+          1257
+        ],
+        "derivativeDimensions": [
+          1600,
+          982
+        ],
+        "derivativeBytes": 152256,
+        "derivativeSha256": "d1357c133ba004c489a753bab3bc2682503c7059280816060558ce2b2ca3a374",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d1357c133ba004c489a753bab3bc2682503c7059280816060558ce2b2ca3a374",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d1357c133ba004c489a753bab3bc2682503c7059280816060558ce2b2ca3a374.webp",
+        "sha256": "d1357c133ba004c489a753bab3bc2682503c7059280816060558ce2b2ca3a374",
+        "author": "Paul Lewis / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/177573223",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/177573223/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вьюрок: Юрок, вид спереди и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "birds-greenfinch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-greenfinch",
+        "scientificName": "Chloris chloris",
+        "taxonId": 145360,
+        "photoId": 91990840,
+        "photoSource": "https://www.inaturalist.org/photos/91990840",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/91990840/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/91990840/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Зеленушка, боковой ракурс.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "72b202d4c11c09adcaeadab2baf01c6fd35c852625764126db4084e8524ae675",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "5f0bcf0f8f1b6365",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-greenfinch",
+        "index": 20,
+        "photoId": 91990840,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1814360,
+        "originalSHA1": "db6fa5bb425dae49f0c322064882393c2c058c67",
+        "originalSHA256": "88f7dd2e9c1c16377b808ad21df332141812de0b3d566ecbc74ecd97f9ee615a",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 135882,
+        "derivativeSha256": "2e4f8fefd67d54926c4a906b64ce3d973c4aec63e95871007bf80200e767770f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2e4f8fefd67d54926c4a906b64ce3d973c4aec63e95871007bf80200e767770f",
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2e4f8fefd67d54926c4a906b64ce3d973c4aec63e95871007bf80200e767770f.webp",
+        "sha256": "2e4f8fefd67d54926c4a906b64ce3d973c4aec63e95871007bf80200e767770f",
+        "author": "Christoph Moning / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/91990840",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/91990840/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зеленушка: Зеленушка, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "birds-greenfinch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-greenfinch",
+        "scientificName": "Chloris chloris",
+        "taxonId": 145360,
+        "photoId": 13711001,
+        "photoSource": "https://www.inaturalist.org/photos/13711001",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paolo Zucca, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13711001/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/13711001/original.jpg",
+        "width": 1500,
+        "height": 1000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "description": "Зеленушка, вид спереди.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b71d55a6bd7ef23c480a2e249d5b19601871cf5b51327623f641948542678a15",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "c9c9cb8f8eccccfc",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-greenfinch",
+        "index": 21,
+        "photoId": 13711001,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 991073,
+        "originalSHA1": "a0abb5b76f7073681009bbde59659a993a1814a2",
+        "originalSHA256": "bbfcd36c95ef77ecb8cc080be9db7d11755552a0584765c9299a4d25d7935556",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 321062,
+        "derivativeSha256": "4c8ac3f2b2a5f3735d879914c461ea3b2f5f5e69cb697035546ab6e6a07f9a1b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4c8ac3f2b2a5f3735d879914c461ea3b2f5f5e69cb697035546ab6e6a07f9a1b",
+      "dHashDistances": [
+        35,
+        26
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4c8ac3f2b2a5f3735d879914c461ea3b2f5f5e69cb697035546ab6e6a07f9a1b.webp",
+        "sha256": "4c8ac3f2b2a5f3735d879914c461ea3b2f5f5e69cb697035546ab6e6a07f9a1b",
+        "author": "Paolo Zucca / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/13711001",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13711001/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зеленушка: Зеленушка, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 22,
+      "articleId": "birds-goldfinch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-goldfinch",
+        "scientificName": "Carduelis carduelis",
+        "taxonId": 9398,
+        "photoId": 178913176,
+        "photoSource": "https://www.inaturalist.org/photos/178913176",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Susan Marley, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/178913176/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/178913176/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "description": "Щегол, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "69f9600a3c1986f5ecb2fed4d16d03fda830e97f75231ac7f221402a46356576",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "ae6e5d7b6a6567f7",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-goldfinch",
+        "index": 22,
+        "photoId": 178913176,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1331858,
+        "originalSHA1": "fc95a976fc9d7cc904a2adc0905aa4370237cac0",
+        "originalSHA256": "3a8cdb2bc024170418a04f445a4e50b9ff90961163fc247bb0bbc0dba23b3989",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 235906,
+        "derivativeSha256": "1fc63641139a6f8988a2676888981bcc867b9a1ad0324a342f23fb4ae49d84a6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1fc63641139a6f8988a2676888981bcc867b9a1ad0324a342f23fb4ae49d84a6",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1fc63641139a6f8988a2676888981bcc867b9a1ad0324a342f23fb4ae49d84a6.webp",
+        "sha256": "1fc63641139a6f8988a2676888981bcc867b9a1ad0324a342f23fb4ae49d84a6",
+        "author": "Susan Marley / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/178913176",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/178913176/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Щегол: Щегол, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "birds-waxwing",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-waxwing",
+        "scientificName": "Bombycilla garrulus",
+        "taxonId": 7429,
+        "photoId": 359093127,
+        "photoSource": "https://www.inaturalist.org/photos/359093127",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Christian Back, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/359093127/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/359093127/original.jpg",
+        "width": 2048,
+        "height": 1325,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Свиристель с раскрытыми крыльями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d18a26a13cb54ca2aff400fe2e3b2675acf149870ad10af192b8c0b07c4fadde",
+        "previewDimensions": [
+          500,
+          323
+        ],
+        "previewDHash": "36660e1e88acc5d9",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-waxwing",
+        "index": 26,
+        "photoId": 359093127,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1628249,
+        "originalSHA1": "1dd2434c98c1a9e728e57a8600dcb203dacbc881",
+        "originalSHA256": "5f382f862612d01be7c9defa7bfdd44360fee883edd11f9824fb73542c488d3e",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          2048,
+          1325
+        ],
+        "derivativeDimensions": [
+          1600,
+          1035
+        ],
+        "derivativeBytes": 87160,
+        "derivativeSha256": "d98d986ffcbb25f44d09bb420a56875396a73a687dea86e0c8a7360a3237118e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d98d986ffcbb25f44d09bb420a56875396a73a687dea86e0c8a7360a3237118e",
+      "dHashDistances": [
+        20
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d98d986ffcbb25f44d09bb420a56875396a73a687dea86e0c8a7360a3237118e.webp",
+        "sha256": "d98d986ffcbb25f44d09bb420a56875396a73a687dea86e0c8a7360a3237118e",
+        "author": "Christian Back / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/359093127",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/359093127/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Свиристель: Свиристель с раскрытыми крыльями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 27,
+      "articleId": "birds-waxwing",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-waxwing",
+        "scientificName": "Bombycilla garrulus",
+        "taxonId": 7429,
+        "photoId": 177970829,
+        "photoSource": "https://www.inaturalist.org/photos/177970829",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) er-birds, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/177970829/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/177970829/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 27,
+        "description": "Свиристель крупным планом, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1a75a26050db03bae88704a1001df6ebb57862339a3dd7b9ba1ee64507714a4a",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "d73930747cecb4d0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-waxwing",
+        "index": 27,
+        "photoId": 177970829,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 478469,
+        "originalSHA1": "9318d86abb2d5b0191d5a55f6fc2d79043bd4c65",
+        "originalSHA256": "e678e6c205cb670a6480967e55a72f7341e51efe5c83cf135a632ca6a7554111",
+        "previewDHashDistance": 0,
+        "file": "inat-27.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 134856,
+        "derivativeSha256": "6d426503fbf980e91179a9001bd518161a1616e524c8fa7c73eed69eecd49d92",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6d426503fbf980e91179a9001bd518161a1616e524c8fa7c73eed69eecd49d92",
+      "dHashDistances": [
+        23,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6d426503fbf980e91179a9001bd518161a1616e524c8fa7c73eed69eecd49d92.webp",
+        "sha256": "6d426503fbf980e91179a9001bd518161a1616e524c8fa7c73eed69eecd49d92",
+        "author": "er-birds / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/177970829",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/177970829/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Свиристель: Портрет головы и груди свиристеля, часть туловища скрыта деревом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 31,
+      "articleId": "birds-nuthatch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-nuthatch",
+        "scientificName": "Sitta europaea",
+        "taxonId": 14824,
+        "photoId": 452861221,
+        "photoSource": "https://www.inaturalist.org/photos/452861221",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/452861221/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/452861221/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "description": "Поползень, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1ca441f53d923c151f9b8bfd0c5828b26180a764fd3979f3acb698cb741e3b34",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "97171d1b10b0b131",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-nuthatch",
+        "index": 31,
+        "photoId": 452861221,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2015296,
+        "originalSHA1": "c714575e73b332098453477077572181d73c5e33",
+        "originalSHA256": "d97697ecaca8403243e92d4d076ccdad159724281f8e8743553073ce8eb96b7c",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 155166,
+        "derivativeSha256": "3589defc797e27e04b593fbfc020ead9232887a687e89f9c16682a083b0a042b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3589defc797e27e04b593fbfc020ead9232887a687e89f9c16682a083b0a042b",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3589defc797e27e04b593fbfc020ead9232887a687e89f9c16682a083b0a042b.webp",
+        "sha256": "3589defc797e27e04b593fbfc020ead9232887a687e89f9c16682a083b0a042b",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/452861221",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/452861221/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Поползень: Поползень, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 32,
+      "articleId": "birds-nuthatch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-nuthatch",
+        "scientificName": "Sitta europaea",
+        "taxonId": 14824,
+        "photoId": 51631161,
+        "photoSource": "https://www.inaturalist.org/photos/51631161",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51631161/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/51631161/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "description": "Поползень, вид спереди.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d604f26b2db88d90c650c035a42f8665f1063396cc72462780472c5eae683b16",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "d2dae626b9b9ca4a",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-nuthatch",
+        "index": 32,
+        "photoId": 51631161,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 424817,
+        "originalSHA1": "97c9fd842395b0b6a29f88c5d438f4a841012292",
+        "originalSHA256": "09771b1d62b07ec3800339c9c38257531a77ae0f2c743da9cff170de9eea2d0b",
+        "previewDHashDistance": 0,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 133432,
+        "derivativeSha256": "78d7d55767650fd0d66aa251f537a6e83edbcc4602babacd63f12aee4317dd1b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "78d7d55767650fd0d66aa251f537a6e83edbcc4602babacd63f12aee4317dd1b",
+      "dHashDistances": [
+        38,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/78d7d55767650fd0d66aa251f537a6e83edbcc4602babacd63f12aee4317dd1b.webp",
+        "sha256": "78d7d55767650fd0d66aa251f537a6e83edbcc4602babacd63f12aee4317dd1b",
+        "author": "Alexis Tinker-Tsavalas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/51631161",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51631161/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Поползень: Поползень, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 33,
+      "articleId": "birds-robin",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-robin",
+        "scientificName": "Erithacus rubecula",
+        "taxonId": 13094,
+        "photoId": 30476100,
+        "photoSource": "https://www.inaturalist.org/photos/30476100",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/30476100/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/30476100/original.jpeg",
+        "width": 2048,
+        "height": 1538,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "description": "Зарянка крупным планом, вид спереди.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "4e54f66f53c9bc81b75cd20a1f240126bc5336cf94d0ae7a143d2f7975ce96a2",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f3e2f2e0b020e0e0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-robin",
+        "index": 33,
+        "photoId": 30476100,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 345145,
+        "originalSHA1": "111fe02855bde646a0d0036628583356ffde3ece",
+        "originalSHA256": "5eebf2d44ee77232acd9da19b2fb08efd3f89eb0c0fac89f9e86448e8375f7e1",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          2048,
+          1538
+        ],
+        "derivativeDimensions": [
+          1600,
+          1202
+        ],
+        "derivativeBytes": 108356,
+        "derivativeSha256": "f5a45d7d2632dad12debb8a265258846b264824160c52a33494abd6124dc418f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f5a45d7d2632dad12debb8a265258846b264824160c52a33494abd6124dc418f",
+      "dHashDistances": [
+        26
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f5a45d7d2632dad12debb8a265258846b264824160c52a33494abd6124dc418f.webp",
+        "sha256": "f5a45d7d2632dad12debb8a265258846b264824160c52a33494abd6124dc418f",
+        "author": "Alexis Tinker-Tsavalas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/30476100",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/30476100/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зарянка: Зарянка крупным планом, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 35,
+      "articleId": "birds-robin",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-robin",
+        "scientificName": "Erithacus rubecula",
+        "taxonId": 13094,
+        "photoId": 644053496,
+        "photoSource": "https://www.inaturalist.org/photos/644053496",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) richyfourtytwo, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/644053496/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/644053496/original.jpg",
+        "width": 1745,
+        "height": 1608,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 35,
+        "description": "Зарянка, вид со спины и сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2261dccef1a205bc0d75e3dce3b8e539afd7fd88ff046d528116291ec4b789d0",
+        "previewDimensions": [
+          500,
+          461
+        ],
+        "previewDHash": "8df95c9cbbb3e7cf",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-robin",
+        "index": 35,
+        "photoId": 644053496,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 714897,
+        "originalSHA1": "00d13cc678a2b0b5da85e89f2106dda3a3e83d81",
+        "originalSHA256": "b11bafb48443b55e81aa932ec0c427c929497061dcd7811414e73880bae37925",
+        "previewDHashDistance": 0,
+        "file": "inat-35.webp",
+        "originalDimensions": [
+          1745,
+          1608
+        ],
+        "derivativeDimensions": [
+          1600,
+          1474
+        ],
+        "derivativeBytes": 133978,
+        "derivativeSha256": "d1e43ff24483b72b2ca341c09b861bc1e025f0bb3feb27e6fe443cbcd7a302fd",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d1e43ff24483b72b2ca341c09b861bc1e025f0bb3feb27e6fe443cbcd7a302fd",
+      "dHashDistances": [
+        32,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d1e43ff24483b72b2ca341c09b861bc1e025f0bb3feb27e6fe443cbcd7a302fd.webp",
+        "sha256": "d1e43ff24483b72b2ca341c09b861bc1e025f0bb3feb27e6fe443cbcd7a302fd",
+        "author": "richyfourtytwo / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/644053496",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/644053496/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зарянка: Зарянка, вид со спины и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 38,
+      "articleId": "birds-wagtail",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "birds-wagtail",
+        "scientificName": "Motacilla alba",
+        "taxonId": 13695,
+        "photoId": 122039984,
+        "photoSource": "https://www.inaturalist.org/photos/122039984",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Вячеслав Юсупов, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/122039984/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/122039984/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 38,
+        "description": "Белая трясогузка, вид со спины и сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "5f9cde7c3762d09d761589a80032c4b1cf8d755594916f86e74cacc1440b735f",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "4746733135377767",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "fd02aa2633ccc56543292ab48cfbb42b9572fc24734dd64e2978c25d082f94cf"
+      },
+      "receipt": {
+        "articleId": "birds-wagtail",
+        "index": 38,
+        "photoId": 122039984,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 603935,
+        "originalSHA1": "fcbb26aa81d7def6477d01341f4f4c0abe3eabaf",
+        "originalSHA256": "549ca2de868985808df221d57c20804d1d9b8faf8342f6db571fe2bb8de838a9",
+        "previewDHashDistance": 3,
+        "file": "inat-38.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 155822,
+        "derivativeSha256": "90f00c579eec304206a95ae3cc367d0bf31a826edbf34bc686484968dde3b020",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "90f00c579eec304206a95ae3cc367d0bf31a826edbf34bc686484968dde3b020",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/90f00c579eec304206a95ae3cc367d0bf31a826edbf34bc686484968dde3b020.webp",
+        "sha256": "90f00c579eec304206a95ae3cc367d0bf31a826edbf34bc686484968dde3b020",
+        "author": "Вячеслав Юсупов / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/122039984",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/122039984/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Белая трясогузка: Белая трясогузка, вид со спины и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "fungi-porcini",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-porcini",
+        "fileName": "Boletus edulis 2.jpg",
+        "scientificName": "Boletus edulis",
+        "pageId": 18248126,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boletus_edulis_2.jpg",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1279755499",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Boletus_edulis_2.jpg",
+        "author": "Sergio Bobbio",
+        "attribution": "Sergio Bobbio",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3264,
+        "height": 2448,
+        "bytes": 1920015,
+        "sha1": "4827a93fb7db1d8daf0d2aa64428d4cb1b28bed7",
+        "visual": "Низкий боковой ракурс, видна жёлтая пористая поверхность над массивной ножкой.",
+        "evidence": "Boletus edulis указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-porcini",
+        "scientificName": "Boletus edulis",
+        "sourceTaxon": "Boletus edulis",
+        "fileName": "Boletus edulis 2.jpg",
+        "index": 1,
+        "description": "Низкий боковой ракурс, видна жёлтая пористая поверхность над массивной ножкой.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Sergio Bobbio",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boletus_edulis_2.jpg",
+        "oldid": 1279755499,
+        "author": "Sergio Bobbio",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Boletus_edulis_2.jpg",
+        "sourceSHA1": "4827a93fb7db1d8daf0d2aa64428d4cb1b28bed7",
+        "originalBytes": 1920015,
+        "originalDimensions": [
+          3264,
+          2448
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-01.webp",
+        "originalSHA256": "57f40695c7cbdd52f5194364882581793976dfcd7b33d7a7bc6b22769e5b99b5",
+        "derivativeSha256": "043f456bdb9c9dc76fe96e8e9f811f0280cfa97e008ba20f14a517e173c99b3c",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 298042,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "043f456bdb9c9dc76fe96e8e9f811f0280cfa97e008ba20f14a517e173c99b3c",
+      "dHashDistances": [
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/043f456bdb9c9dc76fe96e8e9f811f0280cfa97e008ba20f14a517e173c99b3c.webp",
+        "sha256": "043f456bdb9c9dc76fe96e8e9f811f0280cfa97e008ba20f14a517e173c99b3c",
+        "author": "Sergio Bobbio / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boletus_edulis_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Boletus_edulis_2.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Белый гриб: Боковой ракурс, видны шляпка, ножка и часть трубчатой поверхности.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "fungi-birch-bolete",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-birch-bolete",
+        "fileName": "Leccinum scabrum G2.JPG",
+        "scientificName": "Leccinum scabrum",
+        "pageId": 22075954,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_scabrum_G2.JPG",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1150960398",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Leccinum_scabrum_G2.JPG",
+        "author": "Jerzy Opioła",
+        "attribution": "Jerzy Opioła",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 2445,
+        "height": 1834,
+        "bytes": 1766068,
+        "sha1": "120c70a9a2c55f72adc63093b5bb108c9f3e944b",
+        "visual": "Две бурые шляпки в траве, хорошо виден выпуклый профиль передней.",
+        "evidence": "Leccinum scabrum указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-birch-bolete",
+        "scientificName": "Leccinum scabrum",
+        "sourceTaxon": "Leccinum scabrum",
+        "fileName": "Leccinum scabrum G2.JPG",
+        "index": 2,
+        "description": "Две бурые шляпки в траве, хорошо виден выпуклый профиль передней.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Jerzy Opioła",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_scabrum_G2.JPG",
+        "oldid": 1150960398,
+        "author": "Jerzy Opioła",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Leccinum_scabrum_G2.JPG",
+        "sourceSHA1": "120c70a9a2c55f72adc63093b5bb108c9f3e944b",
+        "originalBytes": 1766068,
+        "originalDimensions": [
+          2445,
+          1834
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-02.webp",
+        "originalSHA256": "feaca6933e245147a8bc396d81b3b4d41af82329c608a70b6b95f6d316b6194a",
+        "derivativeSha256": "5227b18e478942ab7b53a532f657c426074f102a5cd93f88533bc18ec14156de",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 490086,
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "5227b18e478942ab7b53a532f657c426074f102a5cd93f88533bc18ec14156de",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5227b18e478942ab7b53a532f657c426074f102a5cd93f88533bc18ec14156de.webp",
+        "sha256": "5227b18e478942ab7b53a532f657c426074f102a5cd93f88533bc18ec14156de",
+        "author": "Jerzy Opioła / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_scabrum_G2.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Leccinum_scabrum_G2.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Подберёзовик обыкновенный: Два плодовых тела: округлые шляпки и ножки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "fungi-orange-bolete",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-orange-bolete",
+        "fileName": "Leccinum aurantiacum4.JPG",
+        "scientificName": "Leccinum aurantiacum",
+        "pageId": 22918634,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum4.JPG",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1285223156",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Leccinum_aurantiacum4.JPG",
+        "author": "Szabi237",
+        "attribution": "Szabi237",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3264,
+        "height": 2448,
+        "bytes": 1595615,
+        "sha1": "225e9df3b6e12ea7440b29bdc6d6feff3d0daf3f",
+        "visual": "Оранжевая округлая шляпка среди травы, вид сверху.",
+        "evidence": "Leccinum aurantiacum указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-orange-bolete",
+        "scientificName": "Leccinum aurantiacum",
+        "sourceTaxon": "Leccinum aurantiacum",
+        "fileName": "Leccinum aurantiacum4.JPG",
+        "index": 4,
+        "description": "Оранжевая округлая шляпка среди травы, вид сверху.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Szabi237",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum4.JPG",
+        "oldid": 1285223156,
+        "author": "Szabi237",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Leccinum_aurantiacum4.JPG",
+        "sourceSHA1": "225e9df3b6e12ea7440b29bdc6d6feff3d0daf3f",
+        "originalBytes": 1595615,
+        "originalDimensions": [
+          3264,
+          2448
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-04.webp",
+        "originalSHA256": "a6742166de0d2e4fb9b95dc6b5efa04ded976219751a9436f7d0b58eccc49966",
+        "derivativeSha256": "7d3c7149d74e956114a02ff859dbb55bdbd8d474a28af2a8fc9df91aef288be9",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 483446,
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "7d3c7149d74e956114a02ff859dbb55bdbd8d474a28af2a8fc9df91aef288be9",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7d3c7149d74e956114a02ff859dbb55bdbd8d474a28af2a8fc9df91aef288be9.webp",
+        "sha256": "7d3c7149d74e956114a02ff859dbb55bdbd8d474a28af2a8fc9df91aef288be9",
+        "author": "Szabi237 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum4.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Leccinum_aurantiacum4.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Подосиновик красный: Крупный план оранжевой шляпки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "fungi-orange-bolete",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-orange-bolete",
+        "fileName": "Leccinum aurantiacum 2.jpg",
+        "scientificName": "Leccinum aurantiacum",
+        "pageId": 137793455,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum_2.jpg",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1141571681",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Leccinum_aurantiacum_2.jpg",
+        "author": "Jose Angel Urquia Goitia",
+        "attribution": "Jose Angel Urquia Goitia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2953,
+        "height": 3948,
+        "bytes": 3127729,
+        "sha1": "5e628418699438d894c8d5658827d1ad1f182008",
+        "visual": "Боковой ракурс, рыжеватый край шляпки и тёмные чешуйки на длинной ножке.",
+        "evidence": "Leccinum aurantiacum указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-orange-bolete",
+        "scientificName": "Leccinum aurantiacum",
+        "sourceTaxon": "Leccinum aurantiacum",
+        "fileName": "Leccinum aurantiacum 2.jpg",
+        "index": 5,
+        "description": "Боковой ракурс, рыжеватый край шляпки и тёмные чешуйки на длинной ножке.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Jose Angel Urquia Goitia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum_2.jpg",
+        "oldid": 1141571681,
+        "author": "Jose Angel Urquia Goitia",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Leccinum_aurantiacum_2.jpg",
+        "sourceSHA1": "5e628418699438d894c8d5658827d1ad1f182008",
+        "originalBytes": 3127729,
+        "originalDimensions": [
+          2953,
+          3948
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-05.webp",
+        "originalSHA256": "a583e80cc8044933048936c2e7cdcfebfdfdb44702e20aa97ba509e89f089b8a",
+        "derivativeSha256": "2319fba50b85961930a2983027226a0118bde7c85fda4832640418532268dacf",
+        "derivativeDimensions": [
+          1197,
+          1600
+        ],
+        "derivativeBytes": 475852,
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "2319fba50b85961930a2983027226a0118bde7c85fda4832640418532268dacf",
+      "dHashDistances": [
+        29,
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2319fba50b85961930a2983027226a0118bde7c85fda4832640418532268dacf.webp",
+        "sha256": "2319fba50b85961930a2983027226a0118bde7c85fda4832640418532268dacf",
+        "author": "Jose Angel Urquia Goitia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Leccinum_aurantiacum_2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Подосиновик красный: Боковой вид плодового тела с оранжевой шляпкой и чешуйчатой ножкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "fungi-bay-bolete",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-bay-bolete",
+        "fileName": "Imleria badia 1.jpg",
+        "scientificName": "Imleria badia",
+        "pageId": 141330336,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Imleria_badia_1.jpg",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1311348778",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Imleria_badia_1.jpg",
+        "author": "Jose Angel Urquia Goitia",
+        "attribution": "Jose Angel Urquia Goitia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2856,
+        "height": 2140,
+        "bytes": 1175937,
+        "sha1": "bc4a48762404c5aa96001879c2f3d0a52c8ae381",
+        "visual": "Блестящая каштановая шляпка с хвоинками, вид сверху.",
+        "evidence": "Imleria badia указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-bay-bolete",
+        "scientificName": "Imleria badia",
+        "sourceTaxon": "Imleria badia",
+        "fileName": "Imleria badia 1.jpg",
+        "index": 6,
+        "description": "Блестящая каштановая шляпка с хвоинками, вид сверху.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Jose Angel Urquia Goitia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Imleria_badia_1.jpg",
+        "oldid": 1311348778,
+        "author": "Jose Angel Urquia Goitia",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Imleria_badia_1.jpg",
+        "sourceSHA1": "bc4a48762404c5aa96001879c2f3d0a52c8ae381",
+        "originalBytes": 1175937,
+        "originalDimensions": [
+          2856,
+          2140
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-06.webp",
+        "originalSHA256": "dd661323e7fc385eff208ca26a8efdacb8bfe78f7e77f86201a412ae999a34b0",
+        "derivativeSha256": "b6baca37f254a52efc7c4de127d0ff82deff2913a258fb11f48c0bf275b05fe3",
+        "derivativeDimensions": [
+          1600,
+          1199
+        ],
+        "derivativeBytes": 337942,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b6baca37f254a52efc7c4de127d0ff82deff2913a258fb11f48c0bf275b05fe3",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b6baca37f254a52efc7c4de127d0ff82deff2913a258fb11f48c0bf275b05fe3.webp",
+        "sha256": "b6baca37f254a52efc7c4de127d0ff82deff2913a258fb11f48c0bf275b05fe3",
+        "author": "Jose Angel Urquia Goitia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Imleria_badia_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Imleria_badia_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Польский гриб: Шляпка сверху крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "fungi-granulated-bolete",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-granulated-bolete",
+        "fileName": "Suillus granulatus 7.jpg",
+        "scientificName": "Suillus granulatus",
+        "pageId": 146734503,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suillus_granulatus_7.jpg",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1259029152",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Suillus_granulatus_7.jpg",
+        "author": "squirrely",
+        "attribution": "squirrely",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2048,
+        "height": 1537,
+        "bytes": 2326789,
+        "sha1": "72af1e33a9e2f9052bfa57f4f3ad2b91db1a0850",
+        "visual": "Группа охристых шляпок, передний гриб показан снизу.",
+        "evidence": "Suillus granulatus указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-granulated-bolete",
+        "scientificName": "Suillus granulatus",
+        "sourceTaxon": "Suillus granulatus",
+        "fileName": "Suillus granulatus 7.jpg",
+        "index": 10,
+        "description": "Группа охристых шляпок, передний гриб показан снизу.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "squirrely",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suillus_granulatus_7.jpg",
+        "oldid": 1259029152,
+        "author": "squirrely",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Suillus_granulatus_7.jpg",
+        "sourceSHA1": "72af1e33a9e2f9052bfa57f4f3ad2b91db1a0850",
+        "originalBytes": 2326789,
+        "originalDimensions": [
+          2048,
+          1537
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-10.webp",
+        "originalSHA256": "a1a6ba0aaff854e9822b1964463d3622cc571da60c03f58cb3a651fb62a63bfa",
+        "derivativeSha256": "52086a2d20f804780775e07a37c11d7e26bee8ea0ea6c855f02a13230906f84c",
+        "derivativeDimensions": [
+          1600,
+          1201
+        ],
+        "derivativeBytes": 411232,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "52086a2d20f804780775e07a37c11d7e26bee8ea0ea6c855f02a13230906f84c",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/52086a2d20f804780775e07a37c11d7e26bee8ea0ea6c855f02a13230906f84c.webp",
+        "sha256": "52086a2d20f804780775e07a37c11d7e26bee8ea0ea6c855f02a13230906f84c",
+        "author": "squirrely / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suillus_granulatus_7.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Suillus_granulatus_7.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Маслёнок зернистый: Несколько плодовых тел, видны шляпки и нижняя поверхность.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "fungi-larch-bolete",
+      "sourceType": "Wikimedia Commons",
+      "exactPhotoMetadata": {
+        "articleId": "fungi-larch-bolete",
+        "fileName": "Suillus grevillei2.JPG",
+        "scientificName": "Suillus grevillei",
+        "pageId": 7801096,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suillus_grevillei2.JPG",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1255811747",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Suillus_grevillei2.JPG",
+        "author": "Szabi237",
+        "attribution": "Szabi237",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 3264,
+        "height": 2448,
+        "bytes": 1515670,
+        "sha1": "ccefae690ba42ed1d08039e4dbcdb80fe10ac2eb",
+        "visual": "Яркая жёлто-оранжевая шляпка в профиль, на ножке видно кольцо.",
+        "evidence": "Suillus grevillei указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.",
+        "status": "CANDIDATE",
+        "sha1Source": "Commons imageinfo"
+      },
+      "receipt": {
+        "articleId": "fungi-larch-bolete",
+        "scientificName": "Suillus grevillei",
+        "sourceTaxon": "Suillus grevillei",
+        "fileName": "Suillus grevillei2.JPG",
+        "index": 12,
+        "description": "Яркая жёлто-оранжевая шляпка в профиль, на ножке видно кольцо.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Szabi237",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suillus_grevillei2.JPG",
+        "oldid": 1255811747,
+        "author": "Szabi237",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Suillus_grevillei2.JPG",
+        "sourceSHA1": "ccefae690ba42ed1d08039e4dbcdb80fe10ac2eb",
+        "originalBytes": 1515670,
+        "originalDimensions": [
+          3264,
+          2448
+        ],
+        "sourceReview": "Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.",
+        "file": "commons-12.webp",
+        "originalSHA256": "94c3cb40a48399a16b68afc0f62a54286445ad224e4aded9d262123c5b85a183",
+        "derivativeSha256": "251de9ec9bd0765572c77421d7a81c83115cfa1df016f49fdc967d2173267379",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 438824,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "251de9ec9bd0765572c77421d7a81c83115cfa1df016f49fdc967d2173267379",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/251de9ec9bd0765572c77421d7a81c83115cfa1df016f49fdc967d2173267379.webp",
+        "sha256": "251de9ec9bd0765572c77421d7a81c83115cfa1df016f49fdc967d2173267379",
+        "author": "Szabi237 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suillus_grevillei2.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Suillus_grevillei2.JPG",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Маслёнок лиственничный: Жёлто-оранжевая шляпка и ножка с кольцом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "held": {
+    "birds": [
+      7
+    ],
+    "fungi": [
+      15
+    ]
+  },
+  "note": "Independent normalized original contact-sheet review of 19 bird and 8 fungi candidates, 25 accepted, 2 held for visual quality and uncertainty. All earlier images, facts, statuses, and attribution preserved; no geography or identification for consumption."
+}
