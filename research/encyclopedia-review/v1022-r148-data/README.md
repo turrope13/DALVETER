@@ -1,0 +1,1 @@
+R148 candidate: eleven visually and byte-reviewed historical park photographs; seven first covers. Original metadata, license and independent photo evidence; no current access claims. All 1264 source bindings locally exact. No APK.

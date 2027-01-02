@@ -1,0 +1,401 @@
+{
+  "revision": 148,
+  "photos": 1139,
+  "covers": 885,
+  "factsTotal": 1264,
+  "photoCounts": {
+    "3": 92,
+    "2": 70,
+    "1": 723,
+    "0": 123
+  },
+  "photoRecords": [
+    {
+      "key": "park-00",
+      "articleId": "guide-park-kronotsky",
+      "subjectTerm": "Долина Гейзеров",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1237420080,
+      "sourceWikitextSha256": "b84aedde8533f0066961e68a171f74be31a3e07c092491c0c516364e7033bf2b",
+      "originalSHA1": "d5b05162ec546c3bad1ed399f1eca432d9cc8d8f",
+      "originalSHA256VerifiedOnPC": "6dbd1a3bf3d6db9cf818e965c6123af123c3fecf58ac52208855590dc62b9d7e",
+      "originalBytesVerifiedOnPC": 3179886,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "bf40ae04443024d55df56671a08b212fcf66752566bafcc6a9f908f35db5fa25",
+      "bytes": 493740,
+      "dimensions": [
+        1440,
+        954
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/bf40ae04443024d55df56671a08b212fcf66752566bafcc6a9f908f35db5fa25.webp",
+        "sha256": "bf40ae04443024d55df56671a08b212fcf66752566bafcc6a9f908f35db5fa25",
+        "author": "Ushakovm83 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0_%D0%93%D0%B5%D0%B9%D0%B7%D0%B5%D1%80%D0%BE%D0%B2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/%D0%94%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0_%D0%93%D0%B5%D0%B9%D0%B7%D0%B5%D1%80%D0%BE%D0%B2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический вид долины гейзеров в Кроноцком заповеднике. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-01",
+      "articleId": "guide-park-kivach",
+      "subjectTerm": "Kivach waterfall",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1240589722,
+      "sourceWikitextSha256": "030b7d12a7fe68ea9e24bcf797734b24c63a8d6083059ff6f199486017b4a3b7",
+      "originalSHA1": "90083d78e826501adae43fde800e37a606ca9261",
+      "originalSHA256VerifiedOnPC": "d996e7433c4de791cb2d873e7f76b654cbec41af70767628349c0c9e11b55135",
+      "originalBytesVerifiedOnPC": 3612802,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "2cc44a9ceaf644cbae3292c8cb7eaae264980196abcf5e89f4fdf8ce18eea385",
+      "bytes": 484998,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2cc44a9ceaf644cbae3292c8cb7eaae264980196abcf5e89f4fdf8ce18eea385.webp",
+        "sha256": "2cc44a9ceaf644cbae3292c8cb7eaae264980196abcf5e89f4fdf8ce18eea385",
+        "author": "Baka9k / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kivach_waterfall_1.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kivach_waterfall_1.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический вид водопада Кивач и леса. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/ea9b24f36999e06d3b5437f7dd28adad7f15cc5b8b2800bae350e18cdd5cea58.webp",
+            "sha256": "ea9b24f36999e06d3b5437f7dd28adad7f15cc5b8b2800bae350e18cdd5cea58",
+            "author": "Александровы АГ / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:0331Ga._Kivach_Nature_Reserve_in_Karelia.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/0331Ga._Kivach_Nature_Reserve_in_Karelia.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Исторический вид ограждения в заповеднике Кивач; не подтверждает текущий режим доступа. Снимок прежних лет, не подтверждение текущего режима посещения.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "park-02",
+      "articleId": "guide-park-kivach",
+      "subjectTerm": "Kivach Nature Reserve",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1064264376,
+      "sourceWikitextSha256": "3864f0cddc7067e9145401b2e5e116313213a28f8d5b0e15b5c9cd8ee1f977d5",
+      "originalSHA1": "09271824ada7e78ad8f4fcee7782f3c93e64ea0d",
+      "originalSHA256VerifiedOnPC": "8fe48bfd41f096a5b38316556e484ee9c0d1d735e569cc517316a9f9c9a2266f",
+      "originalBytesVerifiedOnPC": 7037657,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ea9b24f36999e06d3b5437f7dd28adad7f15cc5b8b2800bae350e18cdd5cea58",
+      "bytes": 491212,
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ea9b24f36999e06d3b5437f7dd28adad7f15cc5b8b2800bae350e18cdd5cea58.webp",
+        "sha256": "ea9b24f36999e06d3b5437f7dd28adad7f15cc5b8b2800bae350e18cdd5cea58",
+        "author": "Александровы АГ / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0331Ga._Kivach_Nature_Reserve_in_Karelia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/0331Ga._Kivach_Nature_Reserve_in_Karelia.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический вид ограждения в заповеднике Кивач; не подтверждает текущий режим доступа. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-03",
+      "articleId": "guide-reserve-baikalo-lensky",
+      "subjectTerm": "Байкало-Ленский заповедник",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1228776384,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "359ea3469c894f050c9359e3db635d321065addc",
+      "originalSHA256VerifiedOnPC": "92f0d35dd9adc84993ee4b023d40009b19305b2c8def3e30c41e2d8722f6bfaf",
+      "originalBytesVerifiedOnPC": 3834139,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ebac4f6dc9602fa1594b57e27cec546b3b08f125c0b7957ae982bc72b95429ab",
+      "bytes": 237140,
+      "dimensions": [
+        1600,
+        1060
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ebac4f6dc9602fa1594b57e27cec546b3b08f125c0b7957ae982bc72b95429ab.webp",
+        "sha256": "ebac4f6dc9602fa1594b57e27cec546b3b08f125c0b7957ae982bc72b95429ab",
+        "author": "Alphatetia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%BE-%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%BE-%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Берег Байкала и одинокое дерево. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/e24fc83a5e09cba0467142e838e191e4e1b9a0f097d454231e02249199b4fd28.webp",
+            "sha256": "e24fc83a5e09cba0467142e838e191e4e1b9a0f097d454231e02249199b4fd28",
+            "author": "Яхин Василий / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%BE_-_%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%BE_-_%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Исторический снимок: Заболоченная долина у леса. Снимок прежних лет, не подтверждение текущего режима посещения.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "park-04",
+      "articleId": "guide-reserve-baikalo-lensky",
+      "subjectTerm": "Байкало-Ленский заповедник",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1237343250,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "2b40961bfa269d163959cf68af3882c406ed54df",
+      "originalSHA256VerifiedOnPC": "81440d2ac8de0451cd58264c522af53342dae34549c82a8c24ff69b6e2afb667",
+      "originalBytesVerifiedOnPC": 1852138,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e24fc83a5e09cba0467142e838e191e4e1b9a0f097d454231e02249199b4fd28",
+      "bytes": 476608,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e24fc83a5e09cba0467142e838e191e4e1b9a0f097d454231e02249199b4fd28.webp",
+        "sha256": "e24fc83a5e09cba0467142e838e191e4e1b9a0f097d454231e02249199b4fd28",
+        "author": "Яхин Василий / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%BE_-_%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%BE_-_%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Заболоченная долина у леса. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-05",
+      "articleId": "guide-park-zabaikalsky",
+      "subjectTerm": "Забайкальский национальный парк",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 922896995,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "a4d4ac920e0b5d9c47e889ee39b1ad725385dad1",
+      "originalSHA256VerifiedOnPC": "569b7268667cd4061997f1a5b672ee92c9ce53a97ddc11c40a7875c0ee076b7e",
+      "originalBytesVerifiedOnPC": 1470937,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1f6ee9abbc301eeb960d85131e5e6be5a25d9fca2bc7eb9bee33a94d41dcf3f0",
+      "bytes": 337950,
+      "dimensions": [
+        1600,
+        1063
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1f6ee9abbc301eeb960d85131e5e6be5a25d9fca2bc7eb9bee33a94d41dcf3f0.webp",
+        "sha256": "1f6ee9abbc301eeb960d85131e5e6be5a25d9fca2bc7eb9bee33a94d41dcf3f0",
+        "author": "Наталия Тугутхонова / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA,_%D0%BF%D0%BB%D0%B0%D1%82%D0%BE_%D0%BF%D0%BE%D0%BB%D1%83%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%9D%D0%BE%D1%81.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/%D0%97%D0%B0%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA%2C_%D0%BF%D0%BB%D0%B0%D1%82%D0%BE_%D0%BF%D0%BE%D0%BB%D1%83%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%9D%D0%BE%D1%81.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Открытое плато под облаками. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/ca0fbd4eab1f87153b0d71f2958daba08a234f4c21e19d8d4c87d185332f15ef.webp",
+            "sha256": "ca0fbd4eab1f87153b0d71f2958daba08a234f4c21e19d8d4c87d185332f15ef",
+            "author": "Noweremon / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/%D0%97%D0%B0%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Исторический снимок: Лесистые склоны над озером в дымке. Снимок прежних лет, не подтверждение текущего режима посещения.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "park-06",
+      "articleId": "guide-park-zabaikalsky",
+      "subjectTerm": "Забайкальский национальный парк",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1290498750,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "de1148f5d65efbf135cb24519f83b6afaf45ae6c",
+      "originalSHA256VerifiedOnPC": "9ad7271bc2a24a494990a227574cb6bf98810dc9aa22439eb64ae343e61a2194",
+      "originalBytesVerifiedOnPC": 575276,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ca0fbd4eab1f87153b0d71f2958daba08a234f4c21e19d8d4c87d185332f15ef",
+      "bytes": 330872,
+      "dimensions": [
+        1600,
+        1024
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ca0fbd4eab1f87153b0d71f2958daba08a234f4c21e19d8d4c87d185332f15ef.webp",
+        "sha256": "ca0fbd4eab1f87153b0d71f2958daba08a234f4c21e19d8d4c87d185332f15ef",
+        "author": "Noweremon / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/%D0%97%D0%B0%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Лесистые склоны над озером в дымке. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-07",
+      "articleId": "guide-park-sochi",
+      "subjectTerm": "Сочинский национальный парк",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 847555813,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "f0d72eeb82191c0e5c1ff039716adba72f5b11f6",
+      "originalSHA256VerifiedOnPC": "c7c6fe72f3216acdae2b43ed6a5ba167102cf9c95450f936f8ec9fe7a4d2db1b",
+      "originalBytesVerifiedOnPC": 10162603,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "be4c4c8977cd3ddd54e7764ee7aa9971b75703b51a246e16023ce8ec19cb2fab",
+      "bytes": 317572,
+      "dimensions": [
+        1600,
+        1061
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/be4c4c8977cd3ddd54e7764ee7aa9971b75703b51a246e16023ce8ec19cb2fab.webp",
+        "sha256": "be4c4c8977cd3ddd54e7764ee7aa9971b75703b51a246e16023ce8ec19cb2fab",
+        "author": "Victor Gleim / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aibga_Ridge_-_Sochi_National_Park_-_2021.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Aibga_Ridge_-_Sochi_National_Park_-_2021.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Солнечный гребень на фоне облаков. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/7cb46e104b25cc00bb6a4e7f5f3072cc44adfd26b1b2a3f48fe5f918bbc5258f.webp",
+            "sha256": "7cb46e104b25cc00bb6a4e7f5f3072cc44adfd26b1b2a3f48fe5f918bbc5258f",
+            "author": "SKas / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autumn_in_the_Sochi_National_Park_near_Krasnaya_Polyana.JPG",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Autumn_in_the_Sochi_National_Park_near_Krasnaya_Polyana.JPG",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Исторический снимок: Осенний лес на фоне горных хребтов. Снимок прежних лет, не подтверждение текущего режима посещения.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "park-08",
+      "articleId": "guide-park-sochi",
+      "subjectTerm": "Сочинский национальный парк",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 808841784,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "41cec5cb9a94c522791b099f1585cc0febc1510e",
+      "originalSHA256VerifiedOnPC": "58c0453d92167a411447c3bbd448e7fb17d34ba745bc2d0a486931863f52abb0",
+      "originalBytesVerifiedOnPC": 7910489,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7cb46e104b25cc00bb6a4e7f5f3072cc44adfd26b1b2a3f48fe5f918bbc5258f",
+      "bytes": 375672,
+      "dimensions": [
+        1600,
+        1009
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7cb46e104b25cc00bb6a4e7f5f3072cc44adfd26b1b2a3f48fe5f918bbc5258f.webp",
+        "sha256": "7cb46e104b25cc00bb6a4e7f5f3072cc44adfd26b1b2a3f48fe5f918bbc5258f",
+        "author": "SKas / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autumn_in_the_Sochi_National_Park_near_Krasnaya_Polyana.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Autumn_in_the_Sochi_National_Park_near_Krasnaya_Polyana.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Осенний лес на фоне горных хребтов. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-09",
+      "articleId": "guide-park-kislovodsky",
+      "subjectTerm": "Кисловодский национальный парк",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1060234388,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "dc9da0ded6538fbca4879b4b5f2becf0d5406370",
+      "originalSHA256VerifiedOnPC": "079f1090579a40613a9aee83106f54caaa51e3ab079e679c30c2b14999e5834b",
+      "originalBytesVerifiedOnPC": 15683577,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e5daddfa2cbe414c984bfd7ca77845b7838480853790a6d340b4e45b04b6d483",
+      "bytes": 481586,
+      "dimensions": [
+        1600,
+        628
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e5daddfa2cbe414c984bfd7ca77845b7838480853790a6d340b4e45b04b6d483.webp",
+        "sha256": "e5daddfa2cbe414c984bfd7ca77845b7838480853790a6d340b4e45b04b6d483",
+        "author": "AlixSaz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kislovodsk_national_Park_%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%9F%D0%B0%D1%80%D0%BA.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Kislovodsk_national_Park_%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%9F%D0%B0%D1%80%D0%BA.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Светлая скальная стена с деревьями. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-10",
+      "articleId": "guide-park-bashkiria",
+      "subjectTerm": "Национальный парк Башкирия",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 676696179,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "70fe489e9f787480c1b673a7619016770705cb0d",
+      "originalSHA256VerifiedOnPC": "0dc022ff3312cf42c1d267f094723e108d4a322d6a2f6ae40303a41a5ca8df8d",
+      "originalBytesVerifiedOnPC": 4564768,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ce175d52db54ff047455de29c827dfa5a18f2d4b5b00251302181bfe55ac5010",
+      "bytes": 485174,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ce175d52db54ff047455de29c827dfa5a18f2d4b5b00251302181bfe55ac5010.webp",
+        "sha256": "ce175d52db54ff047455de29c827dfa5a18f2d4b5b00251302181bfe55ac5010",
+        "author": "SoloveiYegor / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_cliffs_in_Bashkiriya_National_Park.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/The_cliffs_in_Bashkiriya_National_Park.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Исторический снимок: Отвесные скалы у леса. Снимок прежних лет, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
