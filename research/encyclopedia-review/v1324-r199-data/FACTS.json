@@ -1,0 +1,36 @@
+{
+  "revision": 199,
+  "photoCounts": {
+    "3": 178,
+    "2": 98,
+    "1": 651,
+    "0": 81
+  },
+  "photos": 1381,
+  "covers": 927,
+  "factsTotal": 1716,
+  "credit": {
+    "assetPath": "knowledge/photos/2ddf749219f565918105ddd197cc9aeb1f05f1aee5017a9001b003a9331ddeee.webp",
+    "sha256": "2ddf749219f565918105ddd197cc9aeb1f05f1aee5017a9001b003a9331ddeee",
+    "author": "Sergey I. Didorenko / Voronin et al., Membranes (2026), Figure 1",
+    "sourceUrl": "https://www.mdpi.com/2077-0375/16/8/269",
+    "originalUrl": "https://mdpi-res.com/membranes/membranes-16-00269/article_deploy/html/images/membranes-16-00269-g001.png",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Малая голомянка (Comephorus dybowskii): тело взрослой рыбы сбоку, грудные плавники хорошо видны.",
+    "transformations": "Уменьшение длинной стороны до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+    "identityReviewed": true
+  },
+  "originalSha256": "5c74b69cb80f0007fd58565cc8dad0dabc4ca85a705d900e00b5bc20d1e6e554",
+  "originalSha1": "b2eecc24cc6057cfcc85a3d1241dbb001d11cc73",
+  "originalDimensions": [
+    3592,
+    2409
+  ],
+  "derivativeDimensions": [
+    1600,
+    1073
+  ],
+  "derivativeBytes": 90216,
+  "sourceEvidence": "Figure 1 author explicitly credited; publication copyright statement links direct CC BY 4.0; visual review of full fish; no location metadata or map reused. Two historical revision expectations updated strictly, V1301 was 44/45."
+}
