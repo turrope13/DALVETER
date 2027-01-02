@@ -1,0 +1,407 @@
+{
+  "revision": 267,
+  "photos": 1691,
+  "covers": 949,
+  "domainBindings": 2192,
+  "photoCounts": {
+    "3": 317,
+    "2": 108,
+    "1": 524,
+    "0": 59
+  },
+  "photoRecords": [
+    {
+      "articleId": "plants-hepatica",
+      "scientificName": "Hepatica nobilis",
+      "receipt": {
+        "articleId": "plants-hepatica",
+        "index": 13,
+        "photoId": 128819913,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2903976,
+        "originalSHA1": "c7b306cff90b510d6b1bb3d590f6dc2eec150c92",
+        "originalSHA256": "f63126837c0a0dfdcd197004df31f7efd8facb88bc6c268d55b2e80872c56ba0",
+        "previewDHashDistance": 0,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          2048,
+          1894
+        ],
+        "derivativeDimensions": [
+          1600,
+          1480
+        ],
+        "derivativeBytes": 201000,
+        "derivativeSha256": "71f7029bbce06803a07419cc04dde3b62df3f2401d694704a31fa5a3f5d5823d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-hepatica",
+        "scientificName": "Hepatica nobilis",
+        "taxonId": 639660,
+        "photoId": 128819913,
+        "photoSource": "https://www.inaturalist.org/photos/128819913",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Patrick Hacker, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/128819913/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/128819913/original.jpeg",
+        "width": 2048,
+        "height": 1894,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "previewDHash": "7dc9e9ec8ee86464",
+        "previewSha256": "088b754ccea49d1029c4f433bdf6195a4e9a4116f0b85d6d6188489378f7573d",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2c4535956c68e7ca478f36f212aed56925d5c6eca2fcc0462629e18c94fdffac"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/71f7029bbce06803a07419cc04dde3b62df3f2401d694704a31fa5a3f5d5823d.webp",
+        "sha256": "71f7029bbce06803a07419cc04dde3b62df3f2401d694704a31fa5a3f5d5823d",
+        "author": "Patrick Hacker / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/128819913",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/128819913/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Печёночница благородная: Крупный план цветка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28,
+        25
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "ru-gbif-2926557",
+      "scientificName": "Glechoma hederacea",
+      "receipt": {
+        "articleId": "ru-gbif-2926557",
+        "index": 32,
+        "photoId": 638827280,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 651421,
+        "originalSHA1": "663a912e42f47bb48f29e8022f3ba0e468580eb4",
+        "originalSHA256": "8ea013d6c2392c903273c087f2dd555dfba52bd21bf52bddab5cd44c33e92929",
+        "previewDHashDistance": 0,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 172958,
+        "derivativeSha256": "d5e5a8fdab0a7186c4a2b1ccc37748018a4ab8e877e267489f9bba29338af2ac",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2926557",
+        "scientificName": "Glechoma hederacea",
+        "taxonId": 55830,
+        "photoId": 638827280,
+        "photoSource": "https://www.inaturalist.org/photos/638827280",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alex Abair, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/638827280/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/638827280/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "previewDHash": "1cbbb9a099d9fc8c",
+        "previewSha256": "15b9e6d06e7bf2b050bb0edb0b7bbd9853d16f2f9a0d1e3ee0120ea3b0206a6e",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2c4535956c68e7ca478f36f212aed56925d5c6eca2fcc0462629e18c94fdffac"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d5e5a8fdab0a7186c4a2b1ccc37748018a4ab8e877e267489f9bba29338af2ac.webp",
+        "sha256": "d5e5a8fdab0a7186c4a2b1ccc37748018a4ab8e877e267489f9bba29338af2ac",
+        "author": "Alex Abair / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/638827280",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/638827280/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Будра плющевидная: Крупный план отдельного цветка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26,
+        33
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "ru-gbif-2888310",
+      "scientificName": "Orthilia secunda",
+      "receipt": {
+        "articleId": "ru-gbif-2888310",
+        "index": 38,
+        "photoId": 86762677,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1942929,
+        "originalSHA1": "8f6ac784b74732fdea0c10cbffb7fd3257ee7f04",
+        "originalSHA256": "cab20660ab49ccc65b11c38c0b9805f6c2add839bf5b1b37c0e578bae711a884",
+        "previewDHashDistance": 0,
+        "file": "inat-38.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 295386,
+        "derivativeSha256": "a589592d5ad1d3459790455933c615474c00d363d07d01532a75d5a6a1eca430",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2888310",
+        "scientificName": "Orthilia secunda",
+        "taxonId": 78288,
+        "photoId": 86762677,
+        "photoSource": "https://www.inaturalist.org/photos/86762677",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) David Anderson, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/86762677/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/86762677/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 38,
+        "previewDHash": "92a6f677f1301c1b",
+        "previewSha256": "d2897f2103656df37601a10014a1db37de3f77b22c4bacc9fe4fff4a92a32217",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2c4535956c68e7ca478f36f212aed56925d5c6eca2fcc0462629e18c94fdffac"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/a589592d5ad1d3459790455933c615474c00d363d07d01532a75d5a6a1eca430.webp",
+        "sha256": "a589592d5ad1d3459790455933c615474c00d363d07d01532a75d5a6a1eca430",
+        "author": "David Anderson / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/86762677",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/86762677/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ортилия однобокая: Листья и соцветие на фоне мха.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        23,
+        30
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "ru-gbif-2965201",
+      "scientificName": "Medicago lupulina",
+      "receipt": {
+        "articleId": "ru-gbif-2965201",
+        "index": 41,
+        "photoId": 356998058,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1015470,
+        "originalSHA1": "8e1d63dc4cc941835ee2e26e520a77f6208d77af",
+        "originalSHA256": "a15be7816c36cf078bd8ce7a57408a201be13fdae9de3e9ad4b58588838e6b03",
+        "previewDHashDistance": 1,
+        "file": "inat-41.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 166188,
+        "derivativeSha256": "ea4b79fd5140295a4a975c25aa463b839300d7376ac5a36811753c260258591f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2965201",
+        "scientificName": "Medicago lupulina",
+        "taxonId": 57056,
+        "photoId": 356998058,
+        "photoSource": "https://www.inaturalist.org/photos/356998058",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Turner Brockman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/356998058/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/356998058/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 41,
+        "previewDHash": "4eb2328a7a310d4d",
+        "previewSha256": "4005fb70713169a799fd7b2248e59d227a10bd73f85721eb9b70126aab1eafea",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2c4535956c68e7ca478f36f212aed56925d5c6eca2fcc0462629e18c94fdffac"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/ea4b79fd5140295a4a975c25aa463b839300d7376ac5a36811753c260258591f.webp",
+        "sha256": "ea4b79fd5140295a4a975c25aa463b839300d7376ac5a36811753c260258591f",
+        "author": "Turner Brockman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/356998058",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/356998058/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Люцерна хмелевидная: Соцветия и лист крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        24
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "ru-gbif-3001244",
+      "scientificName": "Malus domestica",
+      "receipt": {
+        "articleId": "ru-gbif-3001244",
+        "index": 44,
+        "photoId": 17547625,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 975744,
+        "originalSHA1": "9e1e6f6c0846f9e0d85daddaae9d12830f89158c",
+        "originalSHA256": "3f1a1f606fdd15e3ebbc3a84b4dc98f5e65a81b178571c7169cb6c3beedcf2d2",
+        "previewDHashDistance": 1,
+        "file": "inat-44.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 265708,
+        "derivativeSha256": "a67083cdca1f688e4f42d9ec7d3425aa83679788b18997a08329edbe6b4c2da1",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-3001244",
+        "scientificName": "Malus domestica",
+        "taxonId": 469472,
+        "photoId": 17547625,
+        "photoSource": "https://www.inaturalist.org/photos/17547625",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Fluff Berger, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/17547625/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/17547625/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 44,
+        "previewDHash": "6232ea6a2b6cfe96",
+        "previewSha256": "41b8709f11482e25f338e999ece7ef783a182b93fcfb3a9885ea7ba31406e6cd",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2c4535956c68e7ca478f36f212aed56925d5c6eca2fcc0462629e18c94fdffac"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/a67083cdca1f688e4f42d9ec7d3425aa83679788b18997a08329edbe6b4c2da1.webp",
+        "sha256": "a67083cdca1f688e4f42d9ec7d3425aa83679788b18997a08329edbe6b4c2da1",
+        "author": "Fluff Berger / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/17547625",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/17547625/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Яблоня домашняя: Цветущая ветвь с несколькими цветками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32,
+        35
+      ],
+      "globalNearestDHash": 20
+    },
+    {
+      "articleId": "ru-gbif-7339315",
+      "scientificName": "Chrysosplenium alternifolium",
+      "receipt": {
+        "articleId": "ru-gbif-7339315",
+        "index": 53,
+        "photoId": 266554612,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1278105,
+        "originalSHA1": "ad6bc2980858716b5a5f563de70f7f98e0517a78",
+        "originalSHA256": "d9f291414b829a7701d6d2e9547bd8f2af634555128f552766af8eb65acc13cc",
+        "previewDHashDistance": 0,
+        "file": "inat-53.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 492966,
+        "derivativeSha256": "89ab38b81914d079e5cc03b40287eb48a48e51c4c7a63e65f0218ba230cd9546",
+        "quality": 87,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-7339315",
+        "scientificName": "Chrysosplenium alternifolium",
+        "taxonId": 133031,
+        "photoId": 266554612,
+        "photoSource": "https://www.inaturalist.org/photos/266554612",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jason Grant, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/266554612/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/266554612/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 53,
+        "previewDHash": "1a7c60684839b385",
+        "previewSha256": "9ba59d11564be94f58daff0c7a7eeb68f03e1a5bfda6a07275610e2b1ea65694",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2c4535956c68e7ca478f36f212aed56925d5c6eca2fcc0462629e18c94fdffac"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/89ab38b81914d079e5cc03b40287eb48a48e51c4c7a63e65f0218ba230cd9546.webp",
+        "sha256": "89ab38b81914d079e5cc03b40287eb48a48e51c4c7a63e65f0218ba230cd9546",
+        "author": "Jason Grant / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/266554612",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/266554612/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Селезеночник очереднолистный: Группа растений на лесной подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27,
+        30
+      ],
+      "globalNearestDHash": 19
+    }
+  ],
+  "catalogSHA256": "4238a525e47965adbc9d620c10d2e74e4ac3ee6ea14c0edc9f535db71484387d",
+  "creditSHA256": "12be786928429b3c51220b32ea558471c62bf40563848fc25796fbec4669d87b",
+  "scope": "Six PC-sourced genuine third plant photos across six exact taxa. Other candidates held for quality, minor subject, redundant or ambiguous views. No edibility, collection, location or legal claims."
+}
