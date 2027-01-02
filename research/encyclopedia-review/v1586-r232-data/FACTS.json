@@ -1,0 +1,340 @@
+{
+  "revision": 232,
+  "bodies": [
+    {
+      "articleId": "gear-camera",
+      "oldBodySha": "b231bbd3ca69e96e0e4ec3dec8680dca3627734094516d81f541444397326cef",
+      "newBodySha": "12d2c2f6febadf4a992b21c087e9525d95ce363b7eaeae99c22b474dd049636f",
+      "newSource": {
+        "articleId": "gear-camera",
+        "proposedBody": "## Серия для растения\nСнимите растение целиком, затем отдельно листья и цветки с разных ракурсов.\n\n## Свет и резкость\nПроверьте, не скрывают ли блики или глубокая тень важную деталь и попала ли она в фокус.\n\n## Проверка увеличением\nУвеличьте снимок на экране. Если контуры распадаются на квадраты, переснимите с более высоким разрешением.",
+        "sourceUrl": "https://blogs.ifas.ufl.edu/duvalco/2025/07/03/a-picture-is-worth-a-thousand-words-help-with-landscape-problem-identification/",
+        "evidence": [
+          "several images from different angles",
+          "in focus",
+          "not obscured by glaring sunlight or shade",
+          "zoom in and see details"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "UF/IFAS рассматривает фотографии растений и насекомых для консультаций."
+      },
+      "receipt": {
+        "articleId": "gear-camera",
+        "url": "https://blogs.ifas.ufl.edu/duvalco/2025/07/03/a-picture-is-worth-a-thousand-words-help-with-landscape-problem-identification/",
+        "final": "https://blogs.ifas.ufl.edu/duvalco/2025/07/03/a-picture-is-worth-a-thousand-words-help-with-landscape-problem-identification/",
+        "status": 200,
+        "sha256": "c516c7ca66ac66e991caac36ea1a12613b11431a573a530487f5f1e79d51196e",
+        "file": "gear-camera.html",
+        "checks": [
+          [
+            "several images from different angles",
+            true
+          ],
+          [
+            "in focus",
+            true
+          ],
+          [
+            "not obscured by glaring sunlight or shade",
+            true
+          ],
+          [
+            "zoom in and see details",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "gear-map-case",
+      "oldBodySha": "b4195a673579b039a503bf7c25907fa9c2c6080d1a431c7cc88e5d71eb57a964",
+      "newBodySha": "b53f9a0e9566e7bc54ac28ae4ce2e2c837952a595da90d557c94fc5de0724d07",
+      "newSource": {
+        "articleId": "gear-map-case",
+        "proposedBody": "## Сгибы\nСложите карту так, чтобы нужный участок был виден без полного разворачивания листа.\n\n## Вкладыш\nЗаранее запишите расстояния для ключевых отрезков на влагостойкой бумаге и держите её вместе с картой.\n\n## Чехол и карман\nПоместите карту в водонепроницаемый чехол. Проверьте, помещается ли свёрток в карман и легко ли его достать.",
+        "sourceUrl": "https://www.mountaineering.scot/news/practical-winter-navigation-tips",
+        "evidence": [
+          "fold, or print just the section you need",
+          "measuring the distances at home",
+          "waterproof paper and keep them with your map",
+          "keep in a waterproof cover"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Mountaineering Scotland описывает зимнюю навигацию. Источник не оценивает конкретные чехлы."
+      },
+      "receipt": {
+        "articleId": "gear-map-case",
+        "url": "https://www.mountaineering.scot/news/practical-winter-navigation-tips",
+        "final": "https://www.mountaineering.scot/news/practical-winter-navigation-tips",
+        "status": 200,
+        "sha256": "2af6ca334926a46b96d23d95480312d02e0742bd232df4ec3f0ed3dea841dba5",
+        "file": "gear-map-case.html",
+        "checks": [
+          [
+            "fold, or print just the section you need",
+            true
+          ],
+          [
+            "measuring the distances at home",
+            true
+          ],
+          [
+            "waterproof paper and keep them with your map",
+            true
+          ],
+          [
+            "keep in a waterproof cover",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "guide-field-notes",
+      "oldBodySha": "5fd43ef0276d7d8421ef4f846657db15f8d2f3449e4c8ad66c21dc6aa27cc4c6",
+      "newBodySha": "576922ba74de4bd284aeac7a2805a65ca6a0337560dc81bd25f24ad91bad9084",
+      "newSource": {
+        "articleId": "guide-field-notes",
+        "proposedBody": "## Черновик\nЗапишите событие сразу или при первой возможности, пока помните последовательность деталей.\n\n## Место для дополнений\nОставьте под записью несколько строк для последующих пояснений.\n\n## Исправление\nНа бумаге зачеркните ошибку одной чертой, чтобы исходное слово осталось читаемым.",
+        "sourceUrl": "https://biology.kenyon.edu/courses/biol229/FieldNotebook2010.pdf#page=1",
+        "evidence": [
+          "Write at the time you make observations",
+          "leave space or add pages",
+          "Just cross through words once"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Рекомендации Kenyon College для бумажного полевого журнала."
+      },
+      "receipt": {
+        "articleId": "guide-field-notes",
+        "url": "https://biology.kenyon.edu/courses/biol229/FieldNotebook2010.pdf#page=1",
+        "final": "https://biology.kenyon.edu/courses/biol229/FieldNotebook2010.pdf#page=1",
+        "status": 200,
+        "sha256": "322ee2d3936c0de8b9bf78bd1c16f06c54a90a0ddac922cdb1210d236bae00ff",
+        "file": "guide-field-notes.pdf",
+        "checks": [
+          [
+            "Write at the time you make observations",
+            true
+          ],
+          [
+            "leave space or add pages",
+            true
+          ],
+          [
+            "Just cross through words once",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "guide-nature-observation",
+      "oldBodySha": "7ff17762a1661031060553f9547217782b34daa524c1a6e8c1d42f01dce1852c",
+      "newBodySha": "182a5af15ba5568f4e2fc48e6effd64d256074331644a49e6c54d9e2c4986a4c",
+      "newSource": {
+        "articleId": "guide-nature-observation",
+        "proposedBody": "## Что замечаю\nВыберите одну деталь и опишите её цвет, форму или повторяющийся узор.\n\n## Что хочу узнать\nЗапишите вопрос об этой детали. Например, одинаков ли узор на всех листьях?\n\n## Что напоминает\nПодберите сравнение, которое поможет вспомнить форму. Например, край листа похож на зубцы пилы.",
+        "sourceUrl": "https://www.nps.gov/kefj/learn/education/classrooms/upload/1-Nature-Journal-Tips-and-Tricks_508.pdf#page=1",
+        "evidence": [
+          "notice colors, how things are arranged, patterns",
+          "questions they have about what they are observing",
+          "It Reminds Me Of"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Учебное упражнение NPS. Сравнения помогают описанию, но не подтверждают вид."
+      },
+      "receipt": {
+        "articleId": "guide-nature-observation",
+        "url": "https://www.nps.gov/kefj/learn/education/classrooms/upload/1-Nature-Journal-Tips-and-Tricks_508.pdf#page=1",
+        "final": "https://www.nps.gov/kefj/learn/education/classrooms/upload/1-Nature-Journal-Tips-and-Tricks_508.pdf#page=1",
+        "status": 200,
+        "sha256": "ab987ec5a40ddf76e6c9823d01cbd643834152a4de72f608a832d9d2892ed820",
+        "file": "guide-nature-observation.pdf",
+        "checks": [
+          [
+            "notice colors, how things are arranged, patterns",
+            true
+          ],
+          [
+            "questions they have about what they are observing",
+            true
+          ],
+          [
+            "It Reminds Me Of",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "guides-privacy-nature",
+      "oldBodySha": "88a4554822937fc630f7699322065096c144c05ade5023192a0ffb57779a4519",
+      "newBodySha": "2959920935353decec05fc8771a3b9347fdb51c555120ef2f4045b7643ddf6ab",
+      "newSource": {
+        "articleId": "guides-privacy-nature",
+        "proposedBody": "## Фон кадра\nПеред публикацией проверьте, не выдаёт ли место узнаваемый ориентир на заднем плане.\n\n## Подпись\nПеречитайте описание и уберите подсказки, по которым можно восстановить точку наблюдения.\n\n## Соседние записи\nПроверьте всю серию. Не публикуйте открытые отметки, сделанные рядом примерно в то же время.",
+        "sourceUrl": "https://help.inaturalist.org/en/support/solutions/articles/151000169938-what-is-geoprivacy-what-does-it-mean-for-an-observation-to-be-obscured-",
+        "evidence": [
+          "Landmarks visible in an observation’s photo",
+          "text in its description",
+          "not posting any open observations nearby in space and time"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Риски описаны для iNaturalist. Скрытие точки не гарантирует анонимности."
+      },
+      "receipt": {
+        "articleId": "guides-privacy-nature",
+        "url": "https://help.inaturalist.org/en/support/solutions/articles/151000169938-what-is-geoprivacy-what-does-it-mean-for-an-observation-to-be-obscured-",
+        "final": "https://help.inaturalist.org/en/support/solutions/articles/151000169938-what-is-geoprivacy-what-does-it-mean-for-an-observation-to-be-obscured-",
+        "status": 200,
+        "sha256": "45a11653de6a5fa95d9237dc0aa4d18b3093fe03a3d4bbf08fd1dc0122019df1",
+        "file": "guides-privacy-nature.html",
+        "checks": [
+          [
+            "Landmarks visible in an observation’s photo",
+            true
+          ],
+          [
+            "text in its description",
+            true
+          ],
+          [
+            "not posting any open observations nearby in space and time",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "guides-repeat-observation",
+      "oldBodySha": "0c6bb182d32eb9d7c10f198bd0ef41456320563f11502bacedea16a613389ae9",
+      "newBodySha": "280049116b2c1918afe55880fac87a9f4f7ff246c11755bd7e90129bdce37517",
+      "newSource": {
+        "articleId": "guides-repeat-observation",
+        "proposedBody": "## Исходный кадр\nВыберите старый снимок, на котором хорошо видны границы растительности.\n\n## Пара снимков\nВоспроизведите прежний ракурс и поставьте новый кадр рядом со старым в порядке дат.\n\n## Два списка\nОтметьте, что осталось прежним и что изменилось. Например, сравните очертания зарослей у воды.",
+        "sourceUrl": "https://www.nps.gov/klgo/learn/nature/repeatphotography.htm",
+        "evidence": [
+          "same vantage point",
+          "Compare some of the photo pairs",
+          "similarities and differences",
+          "plant growth along rivers"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Метод NPS для сравнения пейзажей. По двум кадрам нельзя установить причину изменений."
+      },
+      "receipt": {
+        "articleId": "guides-repeat-observation",
+        "url": "https://www.nps.gov/klgo/learn/nature/repeatphotography.htm",
+        "final": "https://www.nps.gov/klgo/learn/nature/repeatphotography.htm",
+        "status": 200,
+        "sha256": "e0dae07be82c064ad33d245a0f20de2b03b505a9701c1c9e4b7eb265cda2e456",
+        "file": "guides-repeat-observation.html",
+        "checks": [
+          [
+            "same vantage point",
+            true
+          ],
+          [
+            "Compare some of the photo pairs",
+            true
+          ],
+          [
+            "similarities and differences",
+            true
+          ],
+          [
+            "plant growth along rivers",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "guides-shore-observation",
+      "oldBodySha": "faf33207ea2b28b3447b33ea6a9e34ea4a432578ac0382858d4d22f10f06b068",
+      "newBodySha": "d11413be35976a019da76dced7d754b56c51d563ec54915a362689cd3583217b",
+      "newSource": {
+        "articleId": "guides-shore-observation",
+        "proposedBody": "## Пауза\nПостойте тихо и понаблюдайте, что движется в воде без вашего вмешательства.\n\n## Поверхность под ногами\nПеред шагом проверьте, нет ли под ногами водорослей или мелких животных.\n\n## Естественный фон\nОставьте камни и раковины на месте, даже если они закрывают часть обзора.",
+        "sourceUrl": "https://montereybay.noaa.gov/visitor/TidePool/",
+        "evidence": [
+          "Quietly observe",
+          "Avoid crushing the animals and algae",
+          "Leave the animals, algae, rocks, and shells where you find them."
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "NOAA описывает каменистый морской берег в приливной зоне."
+      },
+      "receipt": {
+        "articleId": "guides-shore-observation",
+        "url": "https://montereybay.noaa.gov/visitor/TidePool/",
+        "final": "https://montereybay.noaa.gov/visitor/TidePool/",
+        "status": 200,
+        "sha256": "76a383fe220a8041dd0936c536669a670557a460a837bd6a8da4b3c9e1e2fe07",
+        "file": "guides-shore-observation.html",
+        "checks": [
+          [
+            "Quietly observe",
+            true
+          ],
+          [
+            "Avoid crushing the animals and algae",
+            true
+          ],
+          [
+            "Leave the animals, algae, rocks, and shells where you find them.",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "guides-uncertain-id",
+      "oldBodySha": "0e7496008414910dcad79cb36698c2f236c352acb835b2ff2c50247c43bbce9b",
+      "newBodySha": "32de2dcc512e2a4701ddcb313ec28ed653d825dc17d9d0703e2ac2a9d65925f3",
+      "newSource": {
+        "articleId": "guides-uncertain-id",
+        "proposedBody": "## Уровень уверенности\nЕсли подходят два вида одного рода, укажите род, когда уверены в нём.\n\n## Основание\nПодпишите под снимком, какая видимая деталь подтверждает выбранную группу.\n\n## Проверка подсказки\nПопробуйте обосновать название без автоматической подсказки. Если не получается, оставьте более широкую группу.",
+        "sourceUrl": "https://help.inaturalist.org/en/support/solutions/articles/151000170241-what-is-an-identification-",
+        "evidence": [
+          "a taxonomic level that you are confident of",
+          "citing evidence if asked",
+          "Please do not rely solely on AI tools"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Принципы iNaturalist. Запись на уровне рода не подтверждает вид."
+      },
+      "receipt": {
+        "articleId": "guides-uncertain-id",
+        "url": "https://help.inaturalist.org/en/support/solutions/articles/151000170241-what-is-an-identification-",
+        "final": "https://help.inaturalist.org/en/support/solutions/articles/151000170241-what-is-an-identification-",
+        "status": 200,
+        "sha256": "60254053643bccca7cde8783df8bd4897e051f67551c4c05b6c76d1ab84180bd",
+        "file": "guides-uncertain-id.html",
+        "checks": [
+          [
+            "a taxonomic level that you are confident of",
+            true
+          ],
+          [
+            "citing evidence if asked",
+            true
+          ],
+          [
+            "Please do not rely solely on AI tools",
+            true
+          ]
+        ]
+      }
+    }
+  ],
+  "sourceBindingRebase": [
+    "gear-headlamp",
+    "gear-rainwear"
+  ],
+  "domainBindings": 2093,
+  "photoRecords": 1504,
+  "catalogSHA256": "f6c1c777ac2c9d04bb994b251123cc947c46f4fb44ab40d5333fde001424d727",
+  "scope": "8 practical guide/gear bodies structured with original safety meaning preserved. No new legal, species-identification, safety guarantee, or collection instructions."
+}

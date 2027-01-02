@@ -1,0 +1,1 @@
+R232 candidate: eight source-reviewed practical guide bodies with useful structure, original safety scope retained; rebind two previously reviewed practical source registries after photo-only revision; no taxonomy, legal or safety status uplift. 2093 bindings, 1504 photos. Local 7/7. No APK.
