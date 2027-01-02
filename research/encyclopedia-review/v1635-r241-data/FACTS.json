@@ -1,0 +1,65 @@
+{
+  "revision": 241,
+  "facts": [
+    {
+      "articleId": "arachnids-marbled-orb",
+      "scientificName": "Araneus marmoreus",
+      "category": "ARACHNIDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Брюшко беловато-жёлтое, жёлтое или красновато-бурое; на нём встречаются разные варианты тёмного рисунка.",
+      "sourceUrl": "https://araneae.nmbe.ch/data/734/Araneus_marmoreus",
+      "sourceSha256": "5442e01a766d41876292667ff06897031bde24e6e9ef0abd8b3faf54f2e4f1bf",
+      "evidenceMarker": "Opisthosoma yellowish white, yellow to reddish brown",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-marbled-orb",
+      "scientificName": "Araneus marmoreus",
+      "category": "ARACHNIDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела самцов 5–9,5 мм, самок 5–20,6 мм (данные европейского определителя музея Берна).",
+      "sourceUrl": "https://araneae.nmbe.ch/data/734/Araneus_marmoreus",
+      "sourceSha256": "5442e01a766d41876292667ff06897031bde24e6e9ef0abd8b3faf54f2e4f1bf",
+      "evidenceMarker": "Body length male: 5.0-9.5 mm Body length female: 5.0-20.6 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-raft-spider",
+      "scientificName": "Dolomedes fimbriatus",
+      "category": "ARACHNIDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела самцов 9–15 мм, самок 9–22 мм (данные европейского определителя музея Берна).",
+      "sourceUrl": "https://araneae.nmbe.ch/data/411",
+      "sourceSha256": "7291a5ad41ccc61524f1ffeb1c76771ad64d528900b5a56c77b2897927aaf568",
+      "evidenceMarker": "Body length male: 9-15 mm Body length female: 9-22 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-shepherd-harvestman",
+      "scientificName": "Phalangium opilio",
+      "category": "ARACHNIDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Тело короткое и округлое, ноги длинные и тонкие; верхняя сторона тела с изменчивым серым или бурым рисунком.",
+      "sourceUrl": "https://biocontrol.entomology.cornell.edu/predators/Phalangium.php",
+      "sourceSha256": "3aae58d13c220958ad0490e5fca0d8feeecc14127fb2b1cd13999c0234d85b91",
+      "evidenceMarker": "long, slender legs and short, globular body",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-shepherd-harvestman",
+      "scientificName": "Phalangium opilio",
+      "category": "ARACHNIDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела взрослого сенокосца около 3,5–9 мм, самцы обычно меньше самок (описание Cornell).",
+      "sourceUrl": "https://biocontrol.entomology.cornell.edu/predators/Phalangium.php",
+      "sourceSha256": "3aae58d13c220958ad0490e5fca0d8feeecc14127fb2b1cd13999c0234d85b91",
+      "evidenceMarker": "Adult body length is approximately 3.5–9 mm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2122,
+  "photoRecords": 1536,
+  "sourceReceiptSha256": "439f22e23363fecac3c4c485cb9cc5786efc67711c8bf3a7f8417b51873bc490",
+  "catalogSHA256": "d8ba3c37814ddf6abdd87a7442d287809397747e91de851308da8e88ef6d38f5",
+  "scope": "Natural morphology and documented dimensions only, no handling, risk, medical or geographic claims. Larinioides source 503 hold, Dolomedes morphology PDF unavailable so only size admitted."
+}
