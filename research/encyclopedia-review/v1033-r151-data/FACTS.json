@@ -1,0 +1,1007 @@
+{
+  "revision": 151,
+  "photos": 1152,
+  "covers": 892,
+  "factsTotal": 1312,
+  "photoCounts": {
+    "3": 93,
+    "2": 74,
+    "1": 725,
+    "0": 116
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "ru-gbif-2705290",
+      "photoId": 331836696,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2705290",
+        "scientificName": "Avena sativa",
+        "taxonId": 57156,
+        "photoId": 331836696,
+        "photoSource": "https://www.inaturalist.org/photos/331836696",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/331836696/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/331836696/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Зрелые колоски крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "9e800d8177029c50dbece633bfc694bd03c738ff0ef2fa5a2ded7a326669e699",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "4840200817335a4c",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2705290",
+        "index": 0,
+        "photoId": 331836696,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 641953,
+        "originalSHA1": "46fad910e5c3263803eeb25e47e0226ca8707a3b",
+        "originalSHA256": "67cfd9fd00c1e02f4f1e8b0130255a9a7a2de6bee8fc7811fe17a408f845dfbf",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 115862,
+        "derivativeSha256": "e5446c1f7f5ee8e7a32c809f05b126dab86b8e963dd0f9b8a6d589bcd8a0ffab",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e5446c1f7f5ee8e7a32c809f05b126dab86b8e963dd0f9b8a6d589bcd8a0ffab",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/e5446c1f7f5ee8e7a32c809f05b126dab86b8e963dd0f9b8a6d589bcd8a0ffab.webp",
+        "sha256": "e5446c1f7f5ee8e7a32c809f05b126dab86b8e963dd0f9b8a6d589bcd8a0ffab",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/331836696",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/331836696/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Овёс посевной: Зрелые колоски крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/43db7909967c38ab3417c61136d4a45b43392f5dcafe8244e67f72be31bedd86.webp",
+            "sha256": "43db7909967c38ab3417c61136d4a45b43392f5dcafe8244e67f72be31bedd86",
+            "author": "Марина Давлетшина / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/318551050",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/318551050/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Овёс посевной: Зелёные колоски и листья.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "ru-gbif-2705290",
+      "photoId": 318551050,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2705290",
+        "scientificName": "Avena sativa",
+        "taxonId": 57156,
+        "photoId": 318551050,
+        "photoSource": "https://www.inaturalist.org/photos/318551050",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Марина Давлетшина, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/318551050/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/318551050/original.jpeg",
+        "width": 1537,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Зелёные колоски и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "7ad70eae0a00845c62359396914b3b8b9d8075927dbf016a3c68b37259a3b6fd",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "2ffde3efc50492c3",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2705290",
+        "index": 1,
+        "photoId": 318551050,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1506617,
+        "originalSHA1": "d9c426690217e99708170b3c4c5b8dc64a177b7c",
+        "originalSHA256": "26478151b8ca18c9cb1edaa18e0f97fb70a212555a33302d21c62536c6b7bde4",
+        "previewDHashDistance": 1,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          1537,
+          2048
+        ],
+        "derivativeDimensions": [
+          1201,
+          1600
+        ],
+        "derivativeBytes": 138354,
+        "derivativeSha256": "43db7909967c38ab3417c61136d4a45b43392f5dcafe8244e67f72be31bedd86",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "43db7909967c38ab3417c61136d4a45b43392f5dcafe8244e67f72be31bedd86",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/43db7909967c38ab3417c61136d4a45b43392f5dcafe8244e67f72be31bedd86.webp",
+        "sha256": "43db7909967c38ab3417c61136d4a45b43392f5dcafe8244e67f72be31bedd86",
+        "author": "Марина Давлетшина / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/318551050",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/318551050/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Овёс посевной: Зелёные колоски и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "ru-gbif-2768885",
+      "photoId": 68164712,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2768885",
+        "scientificName": "Asparagus officinalis",
+        "taxonId": 60265,
+        "photoId": 68164712,
+        "photoSource": "https://www.inaturalist.org/photos/68164712",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) CK2AZ, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/68164712/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/68164712/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Молодой растущий побег.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "217c2e2a1a01203432523cc08a72dfd53d2fbd5c3fa2d8543c9db0ffdc1f0959",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "c9e2c9a5c4c4cca0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2768885",
+        "index": 2,
+        "photoId": 68164712,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2228964,
+        "originalSHA1": "6d24dea1e744abb7a12d52b186e0560e36ab5680",
+        "originalSHA256": "6d8e83ee6dfca6b161a1dc89c130c570cf8609659bf8fcac3c0e5b51042495df",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          864,
+          1152
+        ],
+        "derivativeBytes": 488872,
+        "derivativeSha256": "5130786f6be48570ef4eca68deed52e56d9f1e1203b590b15e818a552db82b71",
+        "quality": 86,
+        "edge": 1152
+      },
+      "newSHA256": "5130786f6be48570ef4eca68deed52e56d9f1e1203b590b15e818a552db82b71",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/5130786f6be48570ef4eca68deed52e56d9f1e1203b590b15e818a552db82b71.webp",
+        "sha256": "5130786f6be48570ef4eca68deed52e56d9f1e1203b590b15e818a552db82b71",
+        "author": "CK2AZ / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/68164712",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/68164712/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Спаржа лекарственная: Молодой растущий побег.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "ru-gbif-2704178",
+      "photoId": 250829762,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2704178",
+        "scientificName": "Poa pratensis",
+        "taxonId": 60307,
+        "photoId": 250829762,
+        "photoSource": "https://www.inaturalist.org/photos/250829762",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/250829762/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/250829762/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Цветущие колоски крупным планом.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "f61869425bb2bfd348141da541c72f74e748f7e6f9ad5c1faeffbb777b5e2e7d",
+        "previewDimensions": [
+          500,
+          335
+        ],
+        "previewDHash": "00f442496978cc80",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2704178",
+        "index": 3,
+        "photoId": 250829762,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 671739,
+        "originalSHA1": "f6491997d1510a81d17ccf5bbdb9bb93b766eeb3",
+        "originalSHA256": "a57c5a4f493e23038e9afe59b616bb66eb6f09a2ee406dfc13716ff8ffc06329",
+        "previewDHashDistance": 1,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 86104,
+        "derivativeSha256": "b334e8491243be4e2526620d39467dae3ba578bd0134922cb92aba264c3a9a8b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b334e8491243be4e2526620d39467dae3ba578bd0134922cb92aba264c3a9a8b",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/b334e8491243be4e2526620d39467dae3ba578bd0134922cb92aba264c3a9a8b.webp",
+        "sha256": "b334e8491243be4e2526620d39467dae3ba578bd0134922cb92aba264c3a9a8b",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/250829762",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/250829762/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Мятлик луговой: Цветущие колоски крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/a082b7a16ce217b4515e7097d72ca4131b52a2242aeb990a20e361d78f015b57.webp",
+            "sha256": "a082b7a16ce217b4515e7097d72ca4131b52a2242aeb990a20e361d78f015b57",
+            "author": "Jacy Chen / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/174114952",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/174114952/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Мятлик луговой: Зелёное соцветие.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/0ceb12c7b984e6f171dc26bf45bec9edca73829fe227c4079d422370389abac1.webp",
+            "sha256": "0ceb12c7b984e6f171dc26bf45bec9edca73829fe227c4079d422370389abac1",
+            "author": "Автор не указан в метаданных CC0 / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/71995193",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/71995193/original.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Мятлик луговой: Разветвлённое соцветие.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "ru-gbif-2704178",
+      "photoId": 174114952,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2704178",
+        "scientificName": "Poa pratensis",
+        "taxonId": 60307,
+        "photoId": 174114952,
+        "photoSource": "https://www.inaturalist.org/photos/174114952",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jacy Chen, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/174114952/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/174114952/original.jpeg",
+        "width": 2048,
+        "height": 1538,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "description": "Зелёное соцветие.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "4badfebf96d25e54f107437728d68d2b2bb43776095791734ef1df2df247c230",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f9b6fce9f1c5e5cd",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2704178",
+        "index": 4,
+        "photoId": 174114952,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1187435,
+        "originalSHA1": "33518ed9e608c5e2f4519fcb03c94d6f1633751b",
+        "originalSHA256": "2fc85b6202464c8edf1291caf8c3e62115ceed4f2af19781b474376e842c4682",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          2048,
+          1538
+        ],
+        "derivativeDimensions": [
+          1600,
+          1202
+        ],
+        "derivativeBytes": 140370,
+        "derivativeSha256": "a082b7a16ce217b4515e7097d72ca4131b52a2242aeb990a20e361d78f015b57",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a082b7a16ce217b4515e7097d72ca4131b52a2242aeb990a20e361d78f015b57",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a082b7a16ce217b4515e7097d72ca4131b52a2242aeb990a20e361d78f015b57.webp",
+        "sha256": "a082b7a16ce217b4515e7097d72ca4131b52a2242aeb990a20e361d78f015b57",
+        "author": "Jacy Chen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/174114952",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/174114952/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мятлик луговой: Зелёное соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "ru-gbif-2704178",
+      "photoId": 71995193,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2704178",
+        "scientificName": "Poa pratensis",
+        "taxonId": 60307,
+        "photoId": 71995193,
+        "photoSource": "https://www.inaturalist.org/photos/71995193",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/71995193/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/71995193/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Разветвлённое соцветие.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "c4253c4d5a5df243cdf48d02b38d0827814414353addc666540a7b694e6482a6",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "a75cb0e4c8e0f0f6",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2704178",
+        "index": 5,
+        "photoId": 71995193,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 850478,
+        "originalSHA1": "80604a27f4c85835a8473a4dc372c9995f32642f",
+        "originalSHA256": "717894c715ddb6d2bdf5aa03eee79cbbcfb6871bb71d9e99e4d0a686c79524cf",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 181208,
+        "derivativeSha256": "0ceb12c7b984e6f171dc26bf45bec9edca73829fe227c4079d422370389abac1",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "0ceb12c7b984e6f171dc26bf45bec9edca73829fe227c4079d422370389abac1",
+      "dHashDistances": [
+        34,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0ceb12c7b984e6f171dc26bf45bec9edca73829fe227c4079d422370389abac1.webp",
+        "sha256": "0ceb12c7b984e6f171dc26bf45bec9edca73829fe227c4079d422370389abac1",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/71995193",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/71995193/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Мятлик луговой: Разветвлённое соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "ru-gbif-5289756",
+      "photoId": 202633462,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5289756",
+        "scientificName": "Phalaris arundinacea",
+        "taxonId": 63337,
+        "photoId": 202633462,
+        "photoSource": "https://www.inaturalist.org/photos/202633462",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Manuel R Popp, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/202633462/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/202633462/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Группа высоких растений.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c42b0c31bee31cd697a3169e74baa5c1afb47773a60ea3e68c845dbfbf57ab06",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "540c8ca4783867d7",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5289756",
+        "index": 6,
+        "photoId": 202633462,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3070466,
+        "originalSHA1": "463fa375649c46ca00871e934dd6bf42c3091a9a",
+        "originalSHA256": "dda5f43b21417a26513af66fe5d1ba844d269591020eca08f13007f96007a707",
+        "previewDHashDistance": 1,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          960,
+          1280
+        ],
+        "derivativeBytes": 482502,
+        "derivativeSha256": "4b65a75590df46479d95b55d86a27ab5b9d7960815631db8f83de7470fafe8e6",
+        "quality": 88,
+        "edge": 1280
+      },
+      "newSHA256": "4b65a75590df46479d95b55d86a27ab5b9d7960815631db8f83de7470fafe8e6",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/4b65a75590df46479d95b55d86a27ab5b9d7960815631db8f83de7470fafe8e6.webp",
+        "sha256": "4b65a75590df46479d95b55d86a27ab5b9d7960815631db8f83de7470fafe8e6",
+        "author": "Manuel R Popp / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/202633462",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/202633462/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Двукисточник тростниковый: Группа высоких растений.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/0a29595bdbc9ac8ed49e8900f1df48ec650a1e50763ed707592f54ba6265e562.webp",
+            "sha256": "0a29595bdbc9ac8ed49e8900f1df48ec650a1e50763ed707592f54ba6265e562",
+            "author": "Tom Norton / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/526855333",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/526855333/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Двукисточник тростниковый: Светлые соцветия на стеблях.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "ru-gbif-5289756",
+      "photoId": 526855333,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5289756",
+        "scientificName": "Phalaris arundinacea",
+        "taxonId": 63337,
+        "photoId": 526855333,
+        "photoSource": "https://www.inaturalist.org/photos/526855333",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/526855333/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/526855333/original.jpg",
+        "width": 1200,
+        "height": 1600,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "description": "Светлые соцветия на стеблях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "eba5ae8053c2e69bfaaef53a2f4a09c6502ac0adf5796d79c33c4ecb35addedf",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "2464c598a4a5b349",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5289756",
+        "index": 7,
+        "photoId": 526855333,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1736404,
+        "originalSHA1": "7ec4efb5e084703ae1c8467da7522d00b001f8bb",
+        "originalSHA256": "5aadd9aab6d68d9347bde5b125de88accce9d6bf8fa3747077ff008c97b4db47",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeDimensions": [
+          1080,
+          1440
+        ],
+        "derivativeBytes": 493644,
+        "derivativeSha256": "0a29595bdbc9ac8ed49e8900f1df48ec650a1e50763ed707592f54ba6265e562",
+        "quality": 84,
+        "edge": 1440
+      },
+      "newSHA256": "0a29595bdbc9ac8ed49e8900f1df48ec650a1e50763ed707592f54ba6265e562",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0a29595bdbc9ac8ed49e8900f1df48ec650a1e50763ed707592f54ba6265e562.webp",
+        "sha256": "0a29595bdbc9ac8ed49e8900f1df48ec650a1e50763ed707592f54ba6265e562",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/526855333",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/526855333/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Двукисточник тростниковый: Светлые соцветия на стеблях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "ru-gbif-3033836",
+      "photoId": 413514583,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033836",
+        "scientificName": "Delphinium consolida",
+        "taxonId": 1445438,
+        "photoId": 413514583,
+        "photoSource": "https://www.inaturalist.org/photos/413514583",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Katrin Simon, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/413514583/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/413514583/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Цветущее растение целиком.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "82355bb7a727f0a6b68ba004a761a592b4e2ae9409d18d5bd352907321e5d441",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "a6278d2e1e1a0262",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033836",
+        "index": 8,
+        "photoId": 413514583,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1346771,
+        "originalSHA1": "c9a0027a65dc7254dfccbcf9a7b1b0b5bd690056",
+        "originalSHA256": "c30a0cbd8ae8b5c1d051de2826721cf685bd09c8b487ea938b3cf88e165753c3",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 491746,
+        "derivativeSha256": "6bf42b640d1e74608eebd558a0cc7c3078e643d76075a170600c531112aa344a",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "6bf42b640d1e74608eebd558a0cc7c3078e643d76075a170600c531112aa344a",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/6bf42b640d1e74608eebd558a0cc7c3078e643d76075a170600c531112aa344a.webp",
+        "sha256": "6bf42b640d1e74608eebd558a0cc7c3078e643d76075a170600c531112aa344a",
+        "author": "Katrin Simon / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/413514583",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/413514583/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Живокость полевая: Цветущее растение целиком.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/702c9d4ada4ce4536c685cc40a03fb9e12a6c813de95e74ffc3eb8062713ab42.webp",
+            "sha256": "702c9d4ada4ce4536c685cc40a03fb9e12a6c813de95e74ffc3eb8062713ab42",
+            "author": "Andreas Rockstein / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/4578668",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4578668/original.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Живокость полевая: Цветки крупным планом.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "ru-gbif-3033836",
+      "photoId": 4578668,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033836",
+        "scientificName": "Delphinium consolida",
+        "taxonId": 1445438,
+        "photoId": 4578668,
+        "photoSource": "https://www.inaturalist.org/photos/4578668",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Andreas Rockstein, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4578668/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/4578668/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Цветки крупным планом.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "25986fe47e2043608841a7dd3f2ff7049331fb3130fec63f86dc060a24fde02e",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "0c2f2d9cc496e6f4",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033836",
+        "index": 9,
+        "photoId": 4578668,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 504493,
+        "originalSHA1": "dd635128092cb1a167263dd401bb6121f7e19f3d",
+        "originalSHA256": "9df6f9141ce04620c710ac7e73f1d07e9c0c0b9a3068f0499b060b18e9beeab4",
+        "previewDHashDistance": 2,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 170102,
+        "derivativeSha256": "702c9d4ada4ce4536c685cc40a03fb9e12a6c813de95e74ffc3eb8062713ab42",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "702c9d4ada4ce4536c685cc40a03fb9e12a6c813de95e74ffc3eb8062713ab42",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/702c9d4ada4ce4536c685cc40a03fb9e12a6c813de95e74ffc3eb8062713ab42.webp",
+        "sha256": "702c9d4ada4ce4536c685cc40a03fb9e12a6c813de95e74ffc3eb8062713ab42",
+        "author": "Andreas Rockstein / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/4578668",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4578668/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Живокость полевая: Цветки крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "ru-gbif-3063016",
+      "photoId": 622166803,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3063016",
+        "scientificName": "Mercurialis perennis",
+        "taxonId": 126757,
+        "photoId": 622166803,
+        "photoSource": "https://www.inaturalist.org/photos/622166803",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jose Gutierrez Higa, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/622166803/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/622166803/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Стебель и расположение листьев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "3c385c4336c196d28d3e1541f673ec9973259458a833ac037bb042094e8db54e",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "2635b37af2ecd21e",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3063016",
+        "index": 10,
+        "photoId": 622166803,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3373945,
+        "originalSHA1": "0b65d1d09724385df94f48e5f10908ec325162a2",
+        "originalSHA256": "b325d2738a284b27a2b639d81526f7039afa6dd63be2d27f760aedff6c9485a0",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 354580,
+        "derivativeSha256": "4399505ce2792c3b4c9a3414cfac181fcc6ba400322d6011eda06e15baecd205",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4399505ce2792c3b4c9a3414cfac181fcc6ba400322d6011eda06e15baecd205",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/4399505ce2792c3b4c9a3414cfac181fcc6ba400322d6011eda06e15baecd205.webp",
+        "sha256": "4399505ce2792c3b4c9a3414cfac181fcc6ba400322d6011eda06e15baecd205",
+        "author": "Jose Gutierrez Higa / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/622166803",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/622166803/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пролесник многолетний: Стебель и расположение листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/6c1dd119b81fdc64c204cf245fd643719028cb17107039d42b740b2f5c9f2d09.webp",
+            "sha256": "6c1dd119b81fdc64c204cf245fd643719028cb17107039d42b740b2f5c9f2d09",
+            "author": "Lera Miles / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/12622298",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12622298/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Пролесник многолетний: Верхушка побега с листьями.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "ru-gbif-3063016",
+      "photoId": 12622298,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3063016",
+        "scientificName": "Mercurialis perennis",
+        "taxonId": 126757,
+        "photoId": 12622298,
+        "photoSource": "https://www.inaturalist.org/photos/12622298",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Lera Miles, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12622298/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/12622298/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Верхушка побега с листьями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "4269568f9eb1eb752ddf2708ac12047af0258ce04d139967e06aa8e782819917",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "ddbc5c4ce8d6982d",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3063016",
+        "index": 11,
+        "photoId": 12622298,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1148675,
+        "originalSHA1": "6da005b5d92563b52bed1a69bdbdd28c7b5d2f8f",
+        "originalSHA256": "b553c2de72212b57da3a71039988718b3ba7af13f7a48674d4ce0d120a923165",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 330770,
+        "derivativeSha256": "6c1dd119b81fdc64c204cf245fd643719028cb17107039d42b740b2f5c9f2d09",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6c1dd119b81fdc64c204cf245fd643719028cb17107039d42b740b2f5c9f2d09",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6c1dd119b81fdc64c204cf245fd643719028cb17107039d42b740b2f5c9f2d09.webp",
+        "sha256": "6c1dd119b81fdc64c204cf245fd643719028cb17107039d42b740b2f5c9f2d09",
+        "author": "Lera Miles / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/12622298",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12622298/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пролесник многолетний: Верхушка побега с листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 13,
+      "articleId": "ru-gbif-3002003",
+      "photoId": 138972620,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3002003",
+        "scientificName": "Agrimonia pilosa",
+        "taxonId": 55894,
+        "photoId": 138972620,
+        "photoSource": "https://www.inaturalist.org/photos/138972620",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/138972620/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/138972620/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "description": "Листья крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "c2011c0a95d0cfb16ce5669050403a05356e8c65aa08a190f0279ea6494671b4",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "9dafde9e9a1bafe4",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "b59403747ca449b2ae7ea0225deb2ae38639926ad217b7b3bdb0eebd5fc2a554"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3002003",
+        "index": 13,
+        "photoId": 138972620,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 766303,
+        "originalSHA1": "b7109c171a00e274cd5cc46cf488dd47d200e9f6",
+        "originalSHA256": "599a4f320f03a61ba2008a0918ad72a732536eda997c50d31750522d5a9e70b9",
+        "previewDHashDistance": 1,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 355174,
+        "derivativeSha256": "8f306f59f89362f849816eb0bf5939193f579c94b77e70323253bc8ef51502e2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8f306f59f89362f849816eb0bf5939193f579c94b77e70323253bc8ef51502e2",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/8f306f59f89362f849816eb0bf5939193f579c94b77e70323253bc8ef51502e2.webp",
+        "sha256": "8f306f59f89362f849816eb0bf5939193f579c94b77e70323253bc8ef51502e2",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/138972620",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/138972620/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Репейничек волосистый: Листья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review; no locations, source metadata upstream SHA1 unavailable."
+}
