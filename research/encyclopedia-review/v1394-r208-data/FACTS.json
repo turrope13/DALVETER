@@ -1,0 +1,11 @@
+{
+  "revision": 208,
+  "reason": "R205 44/45, exact historic guide photo-only revisions 154/105→204. Both unchanged body/evidence/identity and exact source registries rebound, stale revisions explicitly rejected; no new content, no weakened evidence guard.",
+  "affected": [
+    "guides-field-log-quality",
+    "guides-offline-check"
+  ],
+  "catalogRevision": 208,
+  "photos": 1428,
+  "facts": 1792
+}
