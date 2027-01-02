@@ -1,0 +1,171 @@
+{
+  "revision": 174,
+  "facts": [
+    [
+      "plants-fireweed",
+      "Chamaenerion angustifolium",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Узкие листья расположены по спирали вдоль стебля; розово-пурпурные цветки образуют длинные соцветия, семена снабжены шелковистыми волосками.",
+      "https://www.rhs.org.uk/plants/210071/chamaenerion-angustifolium/details"
+    ],
+    [
+      "plants-fireweed",
+      "Chamaenerion angustifolium",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по справочнику RHS: до 1,5 м.",
+      "https://www.rhs.org.uk/plants/210071/chamaenerion-angustifolium/details"
+    ],
+    [
+      "plants-fireweed",
+      "Chamaenerion angustifolium",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Корневищное многолетнее травянистое растение.",
+      "https://www.rhs.org.uk/plants/210071/chamaenerion-angustifolium/details"
+    ],
+    [
+      "plants-twinflower",
+      "Linnaea borealis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Небольшие блестящие листья, парные поникающие бледно-розовые колокольчатые цветки.",
+      "https://www.rhs.org.uk/plants/10303/linnaea-borealis/details"
+    ],
+    [
+      "plants-twinflower",
+      "Linnaea borealis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику RHS растение около 8 см высотой, побеги могут разрастаться более чем на метр.",
+      "https://www.rhs.org.uk/plants/10303/linnaea-borealis/details"
+    ],
+    [
+      "plants-twinflower",
+      "Linnaea borealis",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Стелющийся кустарничек.",
+      "https://www.rhs.org.uk/plants/10303/linnaea-borealis/details"
+    ],
+    [
+      "plants-field-horsetail",
+      "Equisetum arvense",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Зелёные стебли членистые и ребристые, ветвятся; спороносные колоски на отдельных более коротких буровато-белых побегах.",
+      "https://www.rhs.org.uk/plants/6522/equisetum-arvense/details"
+    ],
+    [
+      "plants-field-horsetail",
+      "Equisetum arvense",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику RHS зелёные побеги достигают около 80 см.",
+      "https://www.rhs.org.uk/plants/6522/equisetum-arvense/details"
+    ],
+    [
+      "plants-field-horsetail",
+      "Equisetum arvense",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Споровое растение с развитой сетью подземных корневищ.",
+      "https://www.rhs.org.uk/plants/6522/equisetum-arvense/details"
+    ],
+    [
+      "plant-rhodiola-rosea",
+      "Rhodiola rosea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Мясистые серо-зелёные листья с зубчатыми краями; мелкие жёлтые звёздчатые цветки собраны на верхушках побегов.",
+      "https://www.rhs.org.uk/plants/14525/rhodiola-rosea/details"
+    ],
+    [
+      "plant-rhodiola-rosea",
+      "Rhodiola rosea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листьев по справочнику RHS — около 4 см.",
+      "https://www.rhs.org.uk/plants/14525/rhodiola-rosea/details"
+    ],
+    [
+      "plant-rhodiola-rosea",
+      "Rhodiola rosea",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Корневищное многолетнее растение.",
+      "https://www.rhs.org.uk/plants/14525/rhodiola-rosea/details"
+    ],
+    [
+      "plant-dwarf-lily",
+      "Lilium pumilum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Узкие тёмно-зелёные листья, небольшие поникающие оранжевые цветки с отогнутыми долями околоцветника.",
+      "https://www.rhs.org.uk/plants/10234/lilium-pumilum-ixc-d/details"
+    ],
+    [
+      "plant-dwarf-lily",
+      "Lilium pumilum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по справочнику RHS — около 60 см.",
+      "https://www.rhs.org.uk/plants/10234/lilium-pumilum-ixc-d/details"
+    ],
+    [
+      "plant-dwarf-lily",
+      "Lilium pumilum",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Луковичное травянистое многолетнее растение.",
+      "https://www.rhs.org.uk/plants/10234/lilium-pumilum-ixc-d/details"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "plants-fireweed",
+      "scientificName": "Chamaenerion angustifolium",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/210071/chamaenerion-angustifolium/details"
+      ]
+    },
+    {
+      "id": "plants-twinflower",
+      "scientificName": "Linnaea borealis",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/10303/linnaea-borealis/details"
+      ]
+    },
+    {
+      "id": "plants-field-horsetail",
+      "scientificName": "Equisetum arvense",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/6522/equisetum-arvense/details"
+      ]
+    },
+    {
+      "id": "plant-rhodiola-rosea",
+      "scientificName": "Rhodiola rosea",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/14525/rhodiola-rosea/details"
+      ]
+    },
+    {
+      "id": "plant-dwarf-lily",
+      "scientificName": "Lilium pumilum",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/10234/lilium-pumilum-ixc-d/details"
+      ]
+    }
+  ],
+  "factsTotal": 1463,
+  "photoRecords": 1254,
+  "exactTuples": 1463,
+  "scope": "15 source-reviewed RHS plant fields on five exact species; morphology, size and growth form only; no medical, edible, harvesting, conservation-status or UK distribution inference"
+}
