@@ -1,0 +1,157 @@
+{
+  "revision": 196,
+  "facts": [
+    [
+      "insects-mourning-cloak",
+      "Nymphalis antiopa",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Тёмные красно-коричневые крылья с жёлтой каймой и рядом синих пятен вдоль тёмной полосы.",
+      "https://entomology.umn.edu/mourning-cloak"
+    ],
+    [
+      "insects-swallowtail",
+      "Papilio machaon",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Светло-жёлтые крылья с чёрными жилками. На задних крыльях заметны длинные хвостики и красное пятно.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/swallowtail"
+    ],
+    [
+      "insects-poplar-hawk",
+      "Laothoe populi",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев 65–90 мм.",
+      "https://mail.naturespot.org.uk/species/poplar-hawk-moth"
+    ],
+    [
+      "insects-poplar-hawk",
+      "Laothoe populi",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "В характерной позе покоя задние крылья выступают вперёд за передние.",
+      "https://mail.naturespot.org.uk/species/poplar-hawk-moth"
+    ],
+    [
+      "insects-garden-chafer",
+      "Phyllopertha horticola",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослого жука около 9 мм.",
+      "https://www.rhs.org.uk/biodiversity/chafer-grubs-in-lawns"
+    ],
+    [
+      "insects-garden-chafer",
+      "Phyllopertha horticola",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Голова и грудь блестящие металлически-зелёные; надкрылья светло-коричневые.",
+      "https://www.rhs.org.uk/biodiversity/chafer-grubs-in-lawns"
+    ],
+    [
+      "insects-rhinoceros-beetle",
+      "Oryctes nasicornis",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела 20–40 мм.",
+      "https://lfu.brandenburg.de/lfu/de/aufgaben/natur/tiere-und-pflanzen/insekten/insektenfunde-melden/nashornkaefer/"
+    ],
+    [
+      "insects-rhinoceros-beetle",
+      "Oryctes nasicornis",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самца на голове выраженный длинный изогнутый рог.",
+      "https://lfu.brandenburg.de/lfu/de/aufgaben/natur/tiere-und-pflanzen/insekten/insektenfunde-melden/nashornkaefer/"
+    ],
+    [
+      "insects-violet-ground",
+      "Carabus violaceus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Края переднеспинки и надкрылий с металлическим фиолетовым, синим или зеленоватым отливом. Надкрылья выглядят почти гладкими.",
+      "https://www.buglife.org.uk/bugs/bug-directory/violet-ground-beetle/"
+    ],
+    [
+      "insects-burying-beetle",
+      "Nicrophorus vespillo",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела 12–22 мм.",
+      "https://mail.naturespot.org.uk/species/nicrophorus-vespillo"
+    ],
+    [
+      "insects-burying-beetle",
+      "Nicrophorus vespillo",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На концах усиков заметны оранжевые булавы. Один этот признак не подтверждает вид.",
+      "https://mail.naturespot.org.uk/species/nicrophorus-vespillo"
+    ],
+    [
+      "insects-aspen-leaf",
+      "Chrysomela populi",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослого жука примерно 8–12 мм.",
+      "https://www.arbofux.de/roter-pappelblattkaefer.html"
+    ],
+    [
+      "insects-aspen-leaf",
+      "Chrysomela populi",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Красные надкрылья с тёмной отметиной на конце шва.",
+      "https://www.arbofux.de/roter-pappelblattkaefer.html"
+    ],
+    [
+      "insects-lily-beetle",
+      "Lilioceris lilii",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослого жука около 8 мм.",
+      "https://www.rhs.org.uk/biodiversity/lily-beetle"
+    ],
+    [
+      "insects-lily-beetle",
+      "Lilioceris lilii",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Надкрылья и грудь ярко-красные, голова и ноги чёрные.",
+      "https://www.rhs.org.uk/biodiversity/lily-beetle"
+    ],
+    [
+      "insects-common-darter",
+      "Sympetrum vulgatum",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела 35–40 мм.",
+      "https://british-dragonflies.org.uk/species/vagrant-darter/"
+    ],
+    [
+      "insects-common-darter",
+      "Sympetrum vulgatum",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У типичной окраски от лба вниз по бокам проходят тёмные полоски.",
+      "https://british-dragonflies.org.uk/species/vagrant-darter/"
+    ]
+  ],
+  "changed": [
+    "insects-aspen-leaf",
+    "insects-burying-beetle",
+    "insects-common-darter",
+    "insects-garden-chafer",
+    "insects-lily-beetle",
+    "insects-mourning-cloak",
+    "insects-poplar-hawk",
+    "insects-rhinoceros-beetle",
+    "insects-swallowtail",
+    "insects-violet-ground"
+  ],
+  "factsTotal": 1685,
+  "photoRecords": 1362,
+  "scope": "17 source-scoped morphology/size fields synthesized from independently reviewed 20 insect candidate observations; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "7d80c52190f5fe382cf4e74a1a71d1ad840ac452711213ffa59407fbe35ff063"
+}
