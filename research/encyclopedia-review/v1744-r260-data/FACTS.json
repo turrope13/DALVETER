@@ -1,0 +1,542 @@
+{
+  "revision": 260,
+  "photos": 1666,
+  "covers": 948,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 303,
+    "2": 112,
+    "1": 533,
+    "0": 60
+  },
+  "photoRecords": [
+    {
+      "articleId": "insects-meadow-brown",
+      "scientificName": "Maniola jurtina",
+      "receipt": {
+        "index": 1,
+        "articleId": "insects-meadow-brown",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "ab2e66ab8f7087be66e979560083176996a5dbb1d6ad425d983fada3c057a17b",
+        "originalSha1": "97e963fe112687356d651797a96b247be188df7f",
+        "originalBytes": 2565522,
+        "pageSha256": "caf95c9cb6f83cc663848522d2fae189ed1c644a3f64d982098a25d2d6ba2dc9",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1306402334",
+        "derivativeSha256": "d5355f9c1ab72e841fb59c8ba55a0965239a9030580422045f8ca5dbed65fbc8",
+        "derivativeBytes": 188010,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "insects-meadow-brown",
+        "scientificName": "Maniola jurtina",
+        "title": "File:Meadow brown in Myrstigen butterfly habitat, Brastad.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meadow_brown_in_Myrstigen_butterfly_habitat,_Brastad.jpg",
+        "pageid": 199300928,
+        "oldid": 1306402334,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Meadow_brown_in_Myrstigen_butterfly_habitat%2C_Brastad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Meadow_brown_in_Myrstigen_butterfly_habitat%2C_Brastad.jpg/960px-Meadow_brown_in_Myrstigen_butterfly_habitat%2C_Brastad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3048,
+        "height": 2032,
+        "size": 2565522,
+        "sha1": "97e963fe112687356d651797a96b247be188df7f",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "W.carter",
+        "description": "Meadow brown ( Maniola jurtina ) on hedge bindweed in Myrstigen butterfly habitat, Brastad, Lysekil Municipality, Sweden."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d5355f9c1ab72e841fb59c8ba55a0965239a9030580422045f8ca5dbed65fbc8.webp",
+        "sha256": "d5355f9c1ab72e841fb59c8ba55a0965239a9030580422045f8ca5dbed65fbc8",
+        "author": "W.carter / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meadow_brown_in_Myrstigen_butterfly_habitat,_Brastad.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Meadow_brown_in_Myrstigen_butterfly_habitat%2C_Brastad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бархатница волоокая: Бабочка на листьях, вид сверху с раскрытыми крыльями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "insects-meadow-brown",
+      "scientificName": "Maniola jurtina",
+      "receipt": {
+        "index": 2,
+        "articleId": "insects-meadow-brown",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "043502fe579ca4ec04642a6c16208b0c87fcaeac00f112e664763f434b5d8a27",
+        "originalSha1": "5d89d3227d75ac7c7da114a18b9bb9114700f925",
+        "originalBytes": 10490206,
+        "pageSha256": "e9cfb77e2894f7f35cc94e3501c9be171c822ea4996a9161b107e2b5d5dc0610",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1179911754",
+        "derivativeSha256": "43986b731b097a2210a71b823285dc1c37d9ad2bf26921fe78ae76619e55c3ab",
+        "derivativeBytes": 432960,
+        "dimensions": [
+          1600,
+          1062
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-2.webp"
+      },
+      "source": {
+        "articleId": "insects-meadow-brown",
+        "scientificName": "Maniola jurtina",
+        "title": "File:Portrait of the Meadow Brown Butterfly, Maniola jurtina.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_the_Meadow_Brown_Butterfly,_Maniola_jurtina.jpg",
+        "pageid": 179561895,
+        "oldid": 1179911754,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Portrait_of_the_Meadow_Brown_Butterfly%2C_Maniola_jurtina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Portrait_of_the_Meadow_Brown_Butterfly%2C_Maniola_jurtina.jpg/960px-Portrait_of_the_Meadow_Brown_Butterfly%2C_Maniola_jurtina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4902,
+        "height": 3254,
+        "size": 10490206,
+        "sha1": "5d89d3227d75ac7c7da114a18b9bb9114700f925",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "MicrocosmicWorld",
+        "description": "The meadow brown (Maniola jurtina) is a widespread satyrine butterfly inhabiting meadows and grasslands across Europe. It plays a key role in pollination and serves as an indicator of habitat quality. Somerset, UK."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/43986b731b097a2210a71b823285dc1c37d9ad2bf26921fe78ae76619e55c3ab.webp",
+        "sha256": "43986b731b097a2210a71b823285dc1c37d9ad2bf26921fe78ae76619e55c3ab",
+        "author": "MicrocosmicWorld / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_the_Meadow_Brown_Butterfly,_Maniola_jurtina.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Portrait_of_the_Meadow_Brown_Butterfly%2C_Maniola_jurtina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бархатница волоокая: Макрофотография головы и глаза, видны волоски и текстура.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35,
+        32
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "insects-lime-hawk",
+      "scientificName": "Mimas tiliae",
+      "receipt": {
+        "index": 5,
+        "articleId": "insects-lime-hawk",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "2c4138bf4d8733812fff1b5bbcd3bb54706592f2bcb721db5002ee5cd8751ac8",
+        "originalSha1": "20ac3dce1d08468ee4095628e0ea051f0ad33175",
+        "originalBytes": 4807554,
+        "pageSha256": "f4b49c632c1df6d3225bfb7d0743cb862b5a3ffb588500206ab911c2aa8a7d72",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1120976777",
+        "derivativeSha256": "e59004f55176560673f6ecdbd3efabed55f983ebdf920676236d513175fba54c",
+        "derivativeBytes": 338942,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "insects-lime-hawk",
+        "scientificName": "Mimas tiliae",
+        "title": "File:Mimas tiliae, Lodz (Poland)08.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mimas_tiliae,_Lodz_(Poland)08.jpg",
+        "pageid": 149532032,
+        "oldid": 1120976777,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Mimas_tiliae%2C_Lodz_%28Poland%2908.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Mimas_tiliae%2C_Lodz_%28Poland%2908.jpg/960px-Mimas_tiliae%2C_Lodz_%28Poland%2908.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3422,
+        "height": 2281,
+        "size": 4807554,
+        "sha1": "20ac3dce1d08468ee4095628e0ea051f0ad33175",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Jerzystrzelecki",
+        "description": "Mimas tiliae Nastrosz lipowiec, Łódź (Polska)"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e59004f55176560673f6ecdbd3efabed55f983ebdf920676236d513175fba54c.webp",
+        "sha256": "e59004f55176560673f6ecdbd3efabed55f983ebdf920676236d513175fba54c",
+        "author": "Jerzystrzelecki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mimas_tiliae,_Lodz_(Poland)08.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Mimas_tiliae%2C_Lodz_%28Poland%2908.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бражник липовый: Бабочка на тёмном фоне, вид сверху и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "insects-emperor-moth",
+      "scientificName": "Saturnia pavonia",
+      "receipt": {
+        "index": 7,
+        "articleId": "insects-emperor-moth",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "4e7aac5dac6b781201edf085995ca22e6310eae3e66f07ecfb2089b2f8b5e6ee",
+        "originalSha1": "baf7e32ef0db54c181d2b82819e2a51af83f9b38",
+        "originalBytes": 2444306,
+        "pageSha256": "ca619098f12ff689af6fc1269904ff73cc8c5507d8b7c8d3350d59b221f2a5e5",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1270046677",
+        "derivativeSha256": "8aac44aa87e367a78ef5104b1dbc95301dabfe8b6d73162976cd342f77ddca7f",
+        "derivativeBytes": 480214,
+        "dimensions": [
+          1600,
+          1086
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-7.webp"
+      },
+      "source": {
+        "articleId": "insects-emperor-moth",
+        "scientificName": "Saturnia pavonia",
+        "title": "File:Emperor Moth (52787682181).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emperor_Moth_(52787682181).jpg",
+        "pageid": 136155133,
+        "oldid": 1270046677,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Emperor_Moth_%2852787682181%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Emperor_Moth_%2852787682181%29.jpg/960px-Emperor_Moth_%2852787682181%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2000,
+        "height": 1357,
+        "size": 2444306,
+        "sha1": "baf7e32ef0db54c181d2b82819e2a51af83f9b38",
+        "mime": "image/jpeg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "author": "Ben Sale from Stevenage, UK",
+        "description": "Saturnia pavonia"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8aac44aa87e367a78ef5104b1dbc95301dabfe8b6d73162976cd342f77ddca7f.webp",
+        "sha256": "8aac44aa87e367a78ef5104b1dbc95301dabfe8b6d73162976cd342f77ddca7f",
+        "author": "Ben Sale from Stevenage, UK / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emperor_Moth_(52787682181).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Emperor_Moth_%2852787682181%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Малый ночной павлиний глаз: Бабочка на траве, раскрытые крылья с глазчатыми пятнами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        25
+      ],
+      "globalNearestDHash": 20
+    },
+    {
+      "articleId": "insects-garden-tiger",
+      "scientificName": "Arctia caja",
+      "receipt": {
+        "index": 9,
+        "articleId": "insects-garden-tiger",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "d388d45ccc6f041e26978f7af32ec498e615763b22c37c2230d9243cf1a0a695",
+        "originalSha1": "de0f6b9c36e83b4ba5f82ae3cfc08a557ae5ee0b",
+        "originalBytes": 2588191,
+        "pageSha256": "e10896ee44973d1946d2893266a6ccd72b0e9617b0bdbebff842d6910de0f32b",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1324988366",
+        "derivativeSha256": "2810bd3e04797a9f413e8786e11203993afac617c7d091a31465089fea053970",
+        "derivativeBytes": 336436,
+        "dimensions": [
+          1110,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-9.webp"
+      },
+      "source": {
+        "articleId": "insects-garden-tiger",
+        "scientificName": "Arctia caja",
+        "title": "File:Arctia caja caja - Saint-Méloir-des-Bois - 2023-08-13 - INPN obs 921594 - 20230813 150427.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctia_caja_caja_-_Saint-M%C3%A9loir-des-Bois_-_2023-08-13_-_INPN_obs_921594_-_20230813_150427.jpg",
+        "pageid": 205444119,
+        "oldid": 1324988366,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Arctia_caja_caja_-_Saint-M%C3%A9loir-des-Bois_-_2023-08-13_-_INPN_obs_921594_-_20230813_150427.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Arctia_caja_caja_-_Saint-M%C3%A9loir-des-Bois_-_2023-08-13_-_INPN_obs_921594_-_20230813_150427.jpg/960px-Arctia_caja_caja_-_Saint-M%C3%A9loir-des-Bois_-_2023-08-13_-_INPN_obs_921594_-_20230813_150427.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1720,
+        "height": 2479,
+        "size": 2588191,
+        "sha1": "de0f6b9c36e83b4ba5f82ae3cfc08a557ae5ee0b",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Pierebean",
+        "description": "Arctia caja caja , Saint-Méloir-des-Bois (France)."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2810bd3e04797a9f413e8786e11203993afac617c7d091a31465089fea053970.webp",
+        "sha256": "2810bd3e04797a9f413e8786e11203993afac617c7d091a31465089fea053970",
+        "author": "Pierebean / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctia_caja_caja_-_Saint-M%C3%A9loir-des-Bois_-_2023-08-13_-_INPN_obs_921594_-_20230813_150427.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Arctia_caja_caja_-_Saint-M%C3%A9loir-des-Bois_-_2023-08-13_-_INPN_obs_921594_-_20230813_150427.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Медведица кайя: Бабочка со сложенными крыльями, вид сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        43
+      ],
+      "globalNearestDHash": 12
+    },
+    {
+      "articleId": "insects-garden-tiger",
+      "scientificName": "Arctia caja",
+      "receipt": {
+        "index": 11,
+        "articleId": "insects-garden-tiger",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "18a993791261b0f54ee53ad72492b7a8e6d726f84053a90cda191821755aecb7",
+        "originalSha1": "c379924f90611d9ca241a8303d9d6106e3936953",
+        "originalBytes": 12158664,
+        "pageSha256": "e3d1e00aef4ff20b40a331f642dd555675c954a4554fa94e0e891700435e4737",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1163007290",
+        "derivativeSha256": "12b081c91c300fd58e98a60bc844073d6e211825eb4b6f4d8f0b84620b4e57b7",
+        "derivativeBytes": 109860,
+        "dimensions": [
+          1600,
+          1131
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-11.webp"
+      },
+      "source": {
+        "articleId": "insects-garden-tiger",
+        "scientificName": "Arctia caja",
+        "title": "File:Brauner Bär (Arctia caja) (54754641354).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brauner_B%C3%A4r_(Arctia_caja)_(54754641354).jpg",
+        "pageid": 181150116,
+        "oldid": 1163007290,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Brauner_B%C3%A4r_%28Arctia_caja%29_%2854754641354%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Brauner_B%C3%A4r_%28Arctia_caja%29_%2854754641354%29.jpg/960px-Brauner_B%C3%A4r_%28Arctia_caja%29_%2854754641354%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7028,
+        "height": 4969,
+        "size": 12158664,
+        "sha1": "c379924f90611d9ca241a8303d9d6106e3936953",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Thomas Heins from Friesenheim, Deutschland",
+        "description": "Arctia caja. Zufälliger Besuch am Abend bei uns auf dem Gartentisch"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/12b081c91c300fd58e98a60bc844073d6e211825eb4b6f4d8f0b84620b4e57b7.webp",
+        "sha256": "12b081c91c300fd58e98a60bc844073d6e211825eb4b6f4d8f0b84620b4e57b7",
+        "author": "Thomas Heins from Friesenheim, Deutschland / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brauner_B%C3%A4r_(Arctia_caja)_(54754641354).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Brauner_B%C3%A4r_%28Arctia_caja%29_%2854754641354%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Медведица кайя: Макрофотография головы и усиков, отражение на гладкой поверхности.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32,
+        25
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "insects-twenty-two-spot",
+      "scientificName": "Psyllobora vigintiduopunctata",
+      "receipt": {
+        "index": 17,
+        "articleId": "insects-twenty-two-spot",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "de7cdbf9f9d47d985725d1474ef3af395a01ea664375cc0dce87323f82c09e10",
+        "originalSha1": "13db0c3ccde1ac1c933006b2889c9f5989133e17",
+        "originalBytes": 495223,
+        "pageSha256": "4acd6f1182b021f0a79bcb867a5a3efc8b5b5226d58f44bc4e0652a2ec8a2355",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1155769246",
+        "derivativeSha256": "59dee9b53f4c71fbae9fe92631b0a14d0537d5ded07d3b7b80deb1e429c651e8",
+        "derivativeBytes": 313990,
+        "dimensions": [
+          1600,
+          1184
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-17.webp"
+      },
+      "source": {
+        "articleId": "insects-twenty-two-spot",
+        "scientificName": "Psyllobora vigintiduopunctata",
+        "title": "File:Psyllobora vigintiduopunctata - Zweiundzwanzigpunkt-Marienkäfer 20060819 (1).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psyllobora_vigintiduopunctata_-_Zweiundzwanzigpunkt-Marienk%C3%A4fer_20060819_(1).jpg",
+        "pageid": 182654899,
+        "oldid": 1155769246,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Psyllobora_vigintiduopunctata_-_Zweiundzwanzigpunkt-Marienk%C3%A4fer_20060819_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Psyllobora_vigintiduopunctata_-_Zweiundzwanzigpunkt-Marienk%C3%A4fer_20060819_%281%29.jpg/960px-Psyllobora_vigintiduopunctata_-_Zweiundzwanzigpunkt-Marienk%C3%A4fer_20060819_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1606,
+        "height": 1188,
+        "size": 495223,
+        "sha1": "13db0c3ccde1ac1c933006b2889c9f5989133e17",
+        "mime": "image/jpeg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "author": "5snake5",
+        "description": "Ein Zweiundzwanzigpunkt-Marienkäfer (Psyllobora vigintiduopunctata)."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/59dee9b53f4c71fbae9fe92631b0a14d0537d5ded07d3b7b80deb1e429c651e8.webp",
+        "sha256": "59dee9b53f4c71fbae9fe92631b0a14d0537d5ded07d3b7b80deb1e429c651e8",
+        "author": "5snake5 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psyllobora_vigintiduopunctata_-_Zweiundzwanzigpunkt-Marienk%C3%A4fer_20060819_(1).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Psyllobora_vigintiduopunctata_-_Zweiundzwanzigpunkt-Marienk%C3%A4fer_20060819_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Двадцатидвухточечная коровка: Жук на листе, вид сбоку и сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "insects-cockchafer",
+      "scientificName": "Melolontha melolontha",
+      "receipt": {
+        "index": 19,
+        "articleId": "insects-cockchafer",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "8bf2c76736d21ba2c77299809efee179346b6dd8ce6496eb40e75fb99f9ce6e1",
+        "originalSha1": "a64c00ad1d299bfb902cd5779b1b21eb13b166f3",
+        "originalBytes": 3487360,
+        "pageSha256": "57a62b2574b1e5126cff07fc113c23993d2f927fa26c05778cd126476738e807",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1327840366",
+        "derivativeSha256": "08fac80f05d3b1e40d375d1b0424b4c44aa6e0c802a58d2f8a8b3ee9d6957252",
+        "derivativeBytes": 272294,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-19.webp"
+      },
+      "source": {
+        "articleId": "insects-cockchafer",
+        "scientificName": "Melolontha melolontha",
+        "title": "File:Maikäfer k.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maik%C3%A4fer_k.jpg",
+        "pageid": 121640802,
+        "oldid": 1327840366,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Maik%C3%A4fer_k.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Maik%C3%A4fer_k.jpg/960px-Maik%C3%A4fer_k.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 3000,
+        "size": 3487360,
+        "sha1": "a64c00ad1d299bfb902cd5779b1b21eb13b166f3",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Michael Linnenbach",
+        "description": "Feldmaikäfer ( Melolontha melolontha ), ♂, Baiertaler Weg"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/08fac80f05d3b1e40d375d1b0424b4c44aa6e0c802a58d2f8a8b3ee9d6957252.webp",
+        "sha256": "08fac80f05d3b1e40d375d1b0424b4c44aa6e0c802a58d2f8a8b3ee9d6957252",
+        "author": "Michael Linnenbach / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maik%C3%A4fer_k.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Maik%C3%A4fer_k.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Майский жук западный: Жук на листе, хорошо виден боковой рисунок тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        39
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "insects-cockchafer",
+      "scientificName": "Melolontha melolontha",
+      "receipt": {
+        "index": 20,
+        "articleId": "insects-cockchafer",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "e05e304f53d989acb23577d34d46deb64426e23b528273b592c783eae824d666",
+        "originalSha1": "eea2ade9db17ebb7143b196a437c2e3fce364d36",
+        "originalBytes": 792791,
+        "pageSha256": "72efa34b6cb2f2fc733b3faebbfb4387ce713ba59fe17969a15359c4bcb5ec9d",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1306411442",
+        "derivativeSha256": "413954b744f7b78ff7def51ce0788c720020699b9e71193401e83617bda1508b",
+        "derivativeBytes": 397346,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-20.webp"
+      },
+      "source": {
+        "articleId": "insects-cockchafer",
+        "scientificName": "Melolontha melolontha",
+        "title": "File:Melolontha melolontha - Dieter Schulten - 654823202.jpeg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melolontha_melolontha_-_Dieter_Schulten_-_654823202.jpeg",
+        "pageid": 193585659,
+        "oldid": 1306411442,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Melolontha_melolontha_-_Dieter_Schulten_-_654823202.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Melolontha_melolontha_-_Dieter_Schulten_-_654823202.jpeg/960px-Melolontha_melolontha_-_Dieter_Schulten_-_654823202.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536,
+        "size": 792791,
+        "sha1": "eea2ade9db17ebb7143b196a437c2e3fce364d36",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Dieter Schulten",
+        "description": "Melolontha melolontha, 79235 Vogtsburg im Kaiserstuhl, Deutschland, 2026-05-03 (iNaturalist)."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/413954b744f7b78ff7def51ce0788c720020699b9e71193401e83617bda1508b.webp",
+        "sha256": "413954b744f7b78ff7def51ce0788c720020699b9e71193401e83617bda1508b",
+        "author": "Dieter Schulten / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melolontha_melolontha_-_Dieter_Schulten_-_654823202.jpeg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Melolontha_melolontha_-_Dieter_Schulten_-_654823202.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Майский жук западный: Жук с раскрытыми надкрыльями, вид со спины.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        29
+      ],
+      "globalNearestDHash": 19
+    }
+  ],
+  "catalogSHA256": "0084e9723317df4314b136da27d1de3454b1f3d48b5314c7276717fa0fc4dfb5",
+  "creditSHA256": "ab727a778bcbfe619018b3bd32caeac469aa999336782bc96bdb5fcdb6d62790",
+  "scope": "Nine genuine Commons photos for six exact insect taxa. Macro details and distinct views; no location inferences. One near hash 12 reviewed against unrelated plant."
+}

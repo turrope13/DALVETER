@@ -1,0 +1,1 @@
+R260: nine genuine Commons insect photographs, six exact taxa, three completed galleries. 1,666 photos/948 covers/303 complete galleries; 2,182 existing facts unchanged, revisions rebound. Original byte, license, author, visual and derivative checks. Local 7/7. No APK, no merge.
