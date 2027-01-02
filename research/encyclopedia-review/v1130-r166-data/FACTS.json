@@ -1,0 +1,179 @@
+{
+  "revision": 166,
+  "facts": [
+    [
+      "birds-coot",
+      "Fulica atra",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 36–40 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/coot"
+    ],
+    [
+      "birds-coot",
+      "Fulica atra",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Пресные озёра, пруды и реки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/coot"
+    ],
+    [
+      "birds-coot",
+      "Fulica atra",
+      "BIRDS",
+      "BIRD_DIET",
+      "Поедает мелких водных беспозвоночных.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/coot"
+    ],
+    [
+      "birds-moorhen",
+      "Gallinula chloropus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Клюв красно-жёлтый, ноги зелёные; спина и крылья тёмно-бурые.",
+      "https://www.rspb.org.uk/birds-and-wildlife/moorhen"
+    ],
+    [
+      "birds-water-rail",
+      "Rallus aquaticus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Верх тела каштаново-бурый с чёрными пестринами; лицо и низ тела серые.",
+      "https://www.rspb.org.uk/birds-and-wildlife/water-rail"
+    ],
+    [
+      "birds-water-rail",
+      "Rallus aquaticus",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Пресноводные водно-болотные угодья.",
+      "https://www.rspb.org.uk/birds-and-wildlife/water-rail"
+    ],
+    [
+      "birds-corncrake",
+      "Crex crex",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Немного крупнее чёрного дрозда.",
+      "https://www.rspb.org.uk/birds-and-wildlife/corncrake"
+    ],
+    [
+      "birds-corncrake",
+      "Crex crex",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Наземный вид, связанный с высокотравьем и тростниковыми зарослями.",
+      "https://www.rspb.org.uk/birds-and-wildlife/corncrake"
+    ],
+    [
+      "birds-spotted-crake",
+      "Porzana porzana",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Размером примерно со скворца.",
+      "https://www.rspb.org.uk/birds-and-wildlife/spotted-crake"
+    ],
+    [
+      "birds-spotted-crake",
+      "Porzana porzana",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых в брачном наряде оливково-бурая грудь в белых крапинах; подхвостье охристое.",
+      "https://www.rspb.org.uk/birds-and-wildlife/spotted-crake"
+    ],
+    [
+      "birds-red-necked-grebe",
+      "Podiceps grisegena",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Массивный тёмный клюв с жёлтым основанием, тёмное темя. В летнем наряде шея и грудь рыжевато-красные.",
+      "https://www.rspb.org.uk/birds-and-wildlife/red-necked-grebe"
+    ],
+    [
+      "birds-slavonian-grebe",
+      "Podiceps auritus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "В зимнем наряде белые участки щёк почти смыкаются позади шеи.",
+      "https://www.rspb.org.uk/birds-and-wildlife/slavonian-grebe"
+    ],
+    [
+      "birds-red-throated-diver",
+      "Gavia stellata",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Клюв слегка направлен вверх, основной тон оперения серо-бурый.",
+      "https://www.rspb.org.uk/birds-and-wildlife/red-throated-diver"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-coot",
+      "scientificName": "Fulica atra",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/coot"
+      ]
+    },
+    {
+      "id": "birds-moorhen",
+      "scientificName": "Gallinula chloropus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/moorhen"
+      ]
+    },
+    {
+      "id": "birds-water-rail",
+      "scientificName": "Rallus aquaticus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/water-rail"
+      ]
+    },
+    {
+      "id": "birds-corncrake",
+      "scientificName": "Crex crex",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/corncrake"
+      ]
+    },
+    {
+      "id": "birds-spotted-crake",
+      "scientificName": "Porzana porzana",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/spotted-crake"
+      ]
+    },
+    {
+      "id": "birds-red-necked-grebe",
+      "scientificName": "Podiceps grisegena",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/red-necked-grebe"
+      ]
+    },
+    {
+      "id": "birds-slavonian-grebe",
+      "scientificName": "Podiceps auritus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/slavonian-grebe"
+      ]
+    },
+    {
+      "id": "birds-red-throated-diver",
+      "scientificName": "Gavia stellata",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/red-throated-diver"
+      ]
+    }
+  ],
+  "factsTotal": 1401,
+  "photoRecords": 1210,
+  "exactTuples": 1401,
+  "scope": "13 independently checked RSPB and Wildlife Trusts descriptive bird fields, grouped from 22 Codex proposals, independently checked coot diet; no UK-specific legal or geographic inference; no exact location, legal, harvest or targeting claims"
+}
