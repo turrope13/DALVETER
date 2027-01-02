@@ -1,0 +1,315 @@
+{
+  "revision": 153,
+  "facts": [
+    [
+      "amphibians-moor-frog",
+      "Rana arvalis",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Влажные луга, болота и заболоченные леса.",
+      "https://www.lfu.bayern.de/natur/sap/arteninformationen/steckbrief/zeige?stbname=Rana+arvalis"
+    ],
+    [
+      "amphibians-pool-frog",
+      "Pelophylax lessonae",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Пойменные леса, а также лиственные и смешанные леса вдали от больших речных пойм.",
+      "https://www.lfu.bayern.de/natur/sap/arteninformationen/steckbrief/zeige?stbname=Pelophylax+lessonae"
+    ],
+    [
+      "amphibians-green-toad",
+      "Bufotes viridis",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Открытые сухие участки с невысокой разреженной растительностью.",
+      "https://www.lfu.bayern.de/natur/sap/arteninformationen/steckbrief/zeige?stbname=Bufotes+viridis"
+    ],
+    [
+      "amphibians-spadefoot",
+      "Pelobates fuscus",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Обычно 6–7 см; изредка до 8 см.",
+      "https://feldherpetologie.de/heimische-amphibien-artensteckbrief/artensteckbrief-knoblauchkrote-pelobates-fuscus/"
+    ],
+    [
+      "amphibians-spadefoot",
+      "Pelobates fuscus",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Коренастое тело, сравнительно гладкая кожа, тёмно-коричневые продолговатые пятна на серовато-бежевом фоне.",
+      "https://feldherpetologie.de/heimische-amphibien-artensteckbrief/artensteckbrief-knoblauchkrote-pelobates-fuscus/"
+    ],
+    [
+      "amphibians-fire-bellied",
+      "Bombina bombina",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Около 4,5–5 см.",
+      "https://berlin.nabu.de/artenwissen/amphibien/die-rotbauchunke"
+    ],
+    [
+      "amphibians-fire-bellied",
+      "Bombina bombina",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Сердцевидные зрачки, спина буроватая или серая; на брюшке чёрно-оранжевый рисунок с белыми точками.",
+      "https://berlin.nabu.de/artenwissen/amphibien/die-rotbauchunke"
+    ],
+    [
+      "amphibians-tree-frog",
+      "Hyla arborea",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Обычно 35–50 мм.",
+      "https://feldherpetologie.de/lurch-reptil-des-jahres/amphib-des-jahres-2008-der-laubfrosch/beschreibung-laubfrosch/"
+    ],
+    [
+      "amphibians-tree-frog",
+      "Hyla arborea",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Беловато-серое зернистое брюшко; тёмная боковая полоса от ноздри через глаз к задней ноге.",
+      "https://feldherpetologie.de/lurch-reptil-des-jahres/amphib-des-jahres-2008-der-laubfrosch/beschreibung-laubfrosch/"
+    ],
+    [
+      "fish-kaluga",
+      "Acipenser dauricus",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Костные щитки расположены вдоль тела в пять рядов. Под рылом находятся плоские усики.",
+      "https://www.fishbase.se/summary/Huso-dauricus.html"
+    ],
+    [
+      "fish-kaluga",
+      "Acipenser dauricus",
+      "FISH",
+      "NATURE_SIZE",
+      "Максимальная опубликованная полная длина — 5,6 м.",
+      "https://www.fishbase.se/summary/Huso-dauricus.html"
+    ],
+    [
+      "fish-kaluga",
+      "Acipenser dauricus",
+      "FISH",
+      "FISH_DIET",
+      "На первом году жизни калуга питается беспозвоночными, затем переходит на молодь рыб.",
+      "https://www.fishbase.se/summary/Huso-dauricus.html"
+    ],
+    [
+      "fish-kaluga",
+      "Acipenser dauricus",
+      "FISH",
+      "FISH_WATER",
+      "Взрослые калуги обитают в реках и озёрах.",
+      "https://www.fishbase.se/summary/Huso-dauricus.html"
+    ],
+    [
+      "amphibians-siberian-salamander",
+      "Salamandrella keyserlingii",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "На нёбе зубы образуют два V-образных ряда.",
+      "https://sayanzapoved.ru/chto-na-obed-u-uglozuba.htm"
+    ],
+    [
+      "amphibians-siberian-salamander",
+      "Salamandrella keyserlingii",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Большую часть жизни проводит на суше вблизи водоёмов.",
+      "https://sayanzapoved.ru/chto-na-obed-u-uglozuba.htm"
+    ],
+    [
+      "amphibians-oriental-fire-bellied",
+      "Bombina orientalis",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Спина варьирует от буровато-серой до ярко-зелёной, кожа бугристая. Брюшко с тёмными пятнами на красно-оранжевом или жёлтом фоне.",
+      "https://animaldiversity.org/accounts/Bombina_orientalis/"
+    ],
+    [
+      "fish-nelma",
+      "Stenodus leucichthys nelma",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Тело вытянутое, серебристое, с крупной чешуёй. Рот широкий, нижняя челюсть выступает вперёд.",
+      "https://waves-vagues.dfo-mpo.gc.ca/Library/261662.pdf"
+    ],
+    [
+      "fish-nelma",
+      "Stenodus leucichthys nelma",
+      "FISH",
+      "NATURE_SIZE",
+      "Длина взрослой нельмы может превышать 1 м.",
+      "https://waves-vagues.dfo-mpo.gc.ca/Library/261662.pdf"
+    ],
+    [
+      "fish-nelma",
+      "Stenodus leucichthys nelma",
+      "FISH",
+      "FISH_DIET",
+      "Взрослая нельма питается преимущественно мелкой рыбой.",
+      "https://waves-vagues.dfo-mpo.gc.ca/Library/261662.pdf"
+    ],
+    [
+      "fish-nelma",
+      "Stenodus leucichthys nelma",
+      "FISH",
+      "FISH_WATER",
+      "Нельма обитает в крупных реках и связанных с ними озёрах.",
+      "https://waves-vagues.dfo-mpo.gc.ca/Library/261662.pdf"
+    ],
+    [
+      "fish-muksun",
+      "Coregonus muksun",
+      "FISH",
+      "NATURE_SIZE",
+      "Максимальная опубликованная стандартная длина — 90 см без хвостового плавника.",
+      "https://www.fishbase.se/summary/Coregonus-muksun.html"
+    ],
+    [
+      "fish-muksun",
+      "Coregonus muksun",
+      "FISH",
+      "FISH_DIET",
+      "Молодь муксуна питается планктоном и донными беспозвоночными.",
+      "https://www.fishbase.se/summary/Coregonus-muksun.html"
+    ],
+    [
+      "fish-muksun",
+      "Coregonus muksun",
+      "FISH",
+      "FISH_WATER",
+      "У муксуна есть речные, озёрные и озёрно-речные популяции.",
+      "https://www.fishbase.se/summary/Coregonus-muksun.html"
+    ],
+    [
+      "fish-masu-salmon-sima",
+      "Oncorhynchus masou",
+      "FISH",
+      "NATURE_SIZE",
+      "Максимальная опубликованная полная длина — 79 см.",
+      "https://www.fishbase.se/summary/Oncorhynchus-masou.html"
+    ],
+    [
+      "fish-masu-salmon-sima",
+      "Oncorhynchus masou",
+      "FISH",
+      "FISH_DIET",
+      "Речная форма питается главным образом насекомыми. В море проходная сима ест мелкую рыбу и ракообразных.",
+      "https://www.fishbase.se/summary/Oncorhynchus-masou.html"
+    ],
+    [
+      "fish-masu-salmon-sima",
+      "Oncorhynchus masou",
+      "FISH",
+      "FISH_WATER",
+      "У симы есть речная и проходная формы. Проходная форма часть жизни проводит в море.",
+      "https://www.fishbase.se/summary/Oncorhynchus-masou.html"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "amphibians-moor-frog",
+      "scientificName": "Rana arvalis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.lfu.bayern.de/natur/sap/arteninformationen/steckbrief/zeige?stbname=Rana+arvalis"
+      ]
+    },
+    {
+      "id": "amphibians-pool-frog",
+      "scientificName": "Pelophylax lessonae",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.lfu.bayern.de/natur/sap/arteninformationen/steckbrief/zeige?stbname=Pelophylax+lessonae"
+      ]
+    },
+    {
+      "id": "amphibians-green-toad",
+      "scientificName": "Bufotes viridis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.lfu.bayern.de/natur/sap/arteninformationen/steckbrief/zeige?stbname=Bufotes+viridis"
+      ]
+    },
+    {
+      "id": "amphibians-spadefoot",
+      "scientificName": "Pelobates fuscus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://feldherpetologie.de/heimische-amphibien-artensteckbrief/artensteckbrief-knoblauchkrote-pelobates-fuscus/"
+      ]
+    },
+    {
+      "id": "amphibians-fire-bellied",
+      "scientificName": "Bombina bombina",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://berlin.nabu.de/artenwissen/amphibien/die-rotbauchunke"
+      ]
+    },
+    {
+      "id": "amphibians-tree-frog",
+      "scientificName": "Hyla arborea",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://feldherpetologie.de/lurch-reptil-des-jahres/amphib-des-jahres-2008-der-laubfrosch/beschreibung-laubfrosch/"
+      ]
+    },
+    {
+      "id": "fish-kaluga",
+      "scientificName": "Acipenser dauricus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.fishbase.se/summary/Huso-dauricus.html"
+      ]
+    },
+    {
+      "id": "amphibians-siberian-salamander",
+      "scientificName": "Salamandrella keyserlingii",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://sayanzapoved.ru/chto-na-obed-u-uglozuba.htm"
+      ]
+    },
+    {
+      "id": "amphibians-oriental-fire-bellied",
+      "scientificName": "Bombina orientalis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Bombina_orientalis/"
+      ]
+    },
+    {
+      "id": "fish-nelma",
+      "scientificName": "Stenodus leucichthys nelma",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://waves-vagues.dfo-mpo.gc.ca/Library/261662.pdf"
+      ]
+    },
+    {
+      "id": "fish-muksun",
+      "scientificName": "Coregonus muksun",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.fishbase.se/summary/Coregonus-muksun.html"
+      ]
+    },
+    {
+      "id": "fish-masu-salmon-sima",
+      "scientificName": "Oncorhynchus masou",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.fishbase.se/summary/Oncorhynchus-masou.html"
+      ]
+    }
+  ],
+  "factsTotal": 1338,
+  "photoRecords": 1158,
+  "exactTuples": 1338,
+  "scope": "26 independently reviewed fields (14 fish and 12 amphibian); exact FishBase species labels, historic DFO subspecies and independent Bavarian environment agency, German herpetological association, NABU, Russian reserve, ADW; no precise local position, reproductive sites, toxin or legal claims; salamander diet deferred pending schema support"
+}
