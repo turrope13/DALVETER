@@ -1,0 +1,760 @@
+{
+  "revision": 209,
+  "classified": 74,
+  "newClasses": {
+    "HERB": 54,
+    "SHRUB": 7,
+    "DWARF_SHRUB": 3,
+    "TREE": 10
+  },
+  "totalFieldsIncludingClassifications": 1866,
+  "distinctSourceFactFieldsBeforeClassification": 1792,
+  "routes": {
+    "trees": 12,
+    "shrubs": 13,
+    "herbs": 56
+  },
+  "sourceBoundClassifications": [
+    {
+      "articleId": "ru-gbif-7313595",
+      "revision": 182,
+      "scientificName": "Asarum europaeum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Стелющийся вечнозелёный травянистый многолетник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/1680/asarum-europaeum/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3121319",
+      "revision": 182,
+      "scientificName": "Artemisia absinthium",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Травянистый многолетник с отмирающей листвой.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/1625/artemisia-absinthium/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-7723078",
+      "revision": 182,
+      "scientificName": "Euonymus verrucosus",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Листопадный кустарник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/32715/euonymus-verrucosus/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "ru-gbif-2888808",
+      "revision": 182,
+      "scientificName": "Knautia arvensis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Травянистый многолетник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/9742/knautia-arvensis/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-9094061",
+      "revision": 182,
+      "scientificName": "Ficaria verna",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Низкорослое клубневое многолетнее травянистое растение.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/337208/ficaria-verna/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5356701",
+      "revision": 182,
+      "scientificName": "Lathyrus pratensis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Цепляющийся и стелющийся травянистый многолетник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/9861/lathyrus-pratensis/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5384616",
+      "revision": 182,
+      "scientificName": "Stellaria graminea",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Корневищный травянистый многолетник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/48842/stellaria-graminea/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3172118",
+      "revision": 182,
+      "scientificName": "Veronica longifolia",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Прямостоячий травянистый многолетник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/18847/veronica-longifolia/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3033266",
+      "revision": 182,
+      "scientificName": "Anemone ranunculoides",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Корневищный травянистый многолетник.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/1256/anemone-ranunculoides/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3083838",
+      "revision": 182,
+      "scientificName": "Chenopodium album",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Однолетнее травянистое растение.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/105499/chenopodium-album/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-fireweed",
+      "revision": 197,
+      "scientificName": "Chamaenerion angustifolium",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Корневищное многолетнее травянистое растение.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/210071/chamaenerion-angustifolium/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-twinflower",
+      "revision": 174,
+      "scientificName": "Linnaea borealis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Стелющийся кустарничек.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/10303/linnaea-borealis/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "DWARF_SHRUB"
+    },
+    {
+      "articleId": "plant-dwarf-lily",
+      "revision": 174,
+      "scientificName": "Lilium pumilum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Луковичное травянистое многолетнее растение.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/10234/lilium-pumilum-ixc-d/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2865100",
+      "revision": 183,
+      "scientificName": "Alisma plantago-aquatica",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Водный травянистый многолетник",
+      "sourceUrl": "https://www.rhs.org.uk/plants/97910/alisma-plantago-aquatica/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2687937",
+      "revision": 183,
+      "scientificName": "Equisetum fluviatile",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Корневищный травянистый многолетник",
+      "sourceUrl": "https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5376075",
+      "revision": 183,
+      "scientificName": "Alliaria petiolata",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Двулетнее травянистое растение",
+      "sourceUrl": "https://www.rhs.org.uk/plants/41250/alliaria-petiolata/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2985865",
+      "revision": 183,
+      "scientificName": "Hylotelephium telephium",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Травянистый многолетник",
+      "sourceUrl": "https://www.rhs.org.uk/plants/159312/hylotelephium-telephium/details",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5331404",
+      "revision": 183,
+      "scientificName": "Echinocystis lobata",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Однолетнее вьющееся травянистое растение",
+      "sourceUrl": "https://hort.extension.wisc.edu/articles/wild-cucumber-echinocystis-lobata/",
+      "checkedOn": "2027-01-02",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-hepatica",
+      "revision": 197,
+      "scientificName": "Hepatica nobilis",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Травянистый многолетник",
+      "sourceUrl": "https://www.rhs.org.uk/plants/8645/hepatica-nobilis/details",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-globeflower",
+      "revision": 128,
+      "scientificName": "Trollius europaeus",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Травянистый многолетник",
+      "sourceUrl": "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-wood-geranium",
+      "revision": 128,
+      "scientificName": "Geranium sylvaticum",
+      "priorKey": "PLANT_LIFE_FORM",
+      "priorValue": "Травянистый многолетник",
+      "sourceUrl": "https://www.rhs.org.uk/plants/97052/geranium-sylvaticum/details",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-8179794",
+      "revision": 94,
+      "scientificName": "Dactylorhiza maculata",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя травянистая орхидея.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/palchatokorennik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5384604",
+      "revision": 95,
+      "scientificName": "Stellaria media",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Однолетняя травянистая звездчатка.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/zvezdchatka",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3046875",
+      "revision": 94,
+      "scientificName": "Sisymbrium loeselii",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Однолетняя трава.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/gulyavnik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3034393",
+      "revision": 104,
+      "scientificName": "Eryngium planum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/sinegolovnik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-7622278",
+      "revision": 94,
+      "scientificName": "Pimpinella saxifraga",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетнее травянистое растение.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/bedrenec",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3002193",
+      "revision": 94,
+      "scientificName": "Rosa acicularis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Листопадный кустарник.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/shipovnik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "plants-honeysuckle",
+      "revision": 93,
+      "scientificName": "Lonicera xylosteum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Кустарник.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost",
+      "checkedOn": "2027-01-01",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "ru-gbif-5375388",
+      "revision": 172,
+      "scientificName": "Capsella bursa-pastoris",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Однолетняя трава; существуют яровые и зимующие формы.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/pastushya-sumka",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5393080",
+      "revision": 88,
+      "scientificName": "Arctium tomentosum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Двулетняя трава с утолщённым стержневым корнем.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/arctium/tomentosum/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2965354",
+      "revision": 88,
+      "scientificName": "Medicago falcata",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Травянистое растение без усиков.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/medicago/falcata/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2974786",
+      "revision": 88,
+      "scientificName": "Vicia sepium",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Трава с подземным корневищем.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/vicia/sepium/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-8377689",
+      "revision": 172,
+      "scientificName": "Primula veris",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с коротким корневищем.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/pervocvet",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5394163",
+      "revision": 137,
+      "scientificName": "Taraxacum officinale",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава со стержневым корнем.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/taraxacum/officinale/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3189866",
+      "revision": 85,
+      "scientificName": "Acer negundo",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Быстрорастущее листопадное дерево.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/acer/negundo/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "ru-gbif-5334186",
+      "revision": 172,
+      "scientificName": "Chelidonium majus",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя прямостоячая трава.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/chistotel",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2926557",
+      "revision": 85,
+      "scientificName": "Glechoma hederacea",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя почвопокровная трава.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/budra",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2975287",
+      "revision": 85,
+      "scientificName": "Vicia cracca",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя лазящая трава.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/vicia/cracca/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-7874883",
+      "revision": 85,
+      "scientificName": "Veronica chamaedrys",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с подземным корневищем.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/veronica/chamaedrys/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-6431455",
+      "revision": 85,
+      "scientificName": "Calamagrostis epigejos",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетний злак.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/calamagrostis/epigejos/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-8011540",
+      "revision": 172,
+      "scientificName": "Potentilla argentea",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя травянистая лапчатка.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/potentilla/argentea/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-5341297",
+      "revision": 85,
+      "scientificName": "Prunella vulgaris",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с ползучим корневищем.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/chernogolovka",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2928390",
+      "revision": 104,
+      "scientificName": "Convolvulus arvensis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Травянистое растение со стелющимися или лазящими побегами.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/convolvulus/arvensis/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3113414",
+      "revision": 82,
+      "scientificName": "Cirsium arvense",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с подземными побегами.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=1557",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-9039392",
+      "revision": 82,
+      "scientificName": "Galium mollugo",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=2555",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2891304",
+      "revision": 77,
+      "scientificName": "Geranium pratense",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетнее травянистое растение.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=2685",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3112801",
+      "revision": 106,
+      "scientificName": "Cirsium vulgare",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Двулетняя трава.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=1579",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-8087525",
+      "revision": 170,
+      "scientificName": "Centaurea scabiosa",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=1390",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-3113745",
+      "revision": 77,
+      "scientificName": "Cirsium heterophyllum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=1569",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2890536",
+      "revision": 130,
+      "scientificName": "Geranium palustre",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава.",
+      "sourceUrl": "https://www.floraweb.de/php/artenhome.php?name-use-id=2681",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "ru-gbif-2882940",
+      "revision": 183,
+      "scientificName": "Vaccinium oxycoccos",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Вечнозелёный низкорослый кустарничек.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/313",
+      "checkedOn": "2027-01-01",
+      "growthClass": "DWARF_SHRUB"
+    },
+    {
+      "articleId": "plants-blackcurrant",
+      "revision": 188,
+      "scientificName": "Ribes nigrum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Кустарник.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/167",
+      "checkedOn": "2027-01-01",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "plants-rowan",
+      "revision": 184,
+      "scientificName": "Sorbus aucuparia",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Дерево с округлой кроной.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/299",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-wild-strawberry",
+      "revision": 188,
+      "scientificName": "Fragaria vesca",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с надземными ползучими побегами.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/85",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-oak",
+      "revision": 165,
+      "scientificName": "Quercus robur",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Крупное дерево, формирующее верхний ярус леса.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/66",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-pine",
+      "revision": 184,
+      "scientificName": "Pinus sylvestris",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Крупное вечнозелёное хвойное дерево.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/172",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "ru-gbif-8073364",
+      "revision": 183,
+      "scientificName": "Vaccinium uliginosum",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Кустарник с неглубокой корневой системой.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/golubika",
+      "checkedOn": "2027-01-01",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "plants-silver-birch",
+      "revision": 165,
+      "scientificName": "Betula pendula",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Листопадное дерево с поникающими ветвями.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/beryoza",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-downy-birch",
+      "revision": 197,
+      "scientificName": "Betula pubescens",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Листопадное дерево с направленными вверх ветвями.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/beryoza",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-juniper",
+      "revision": 184,
+      "scientificName": "Juniperus communis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Вечнозелёный хвойный кустарник.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/mozhzhevelnik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "plants-spruce",
+      "revision": 188,
+      "scientificName": "Picea abies",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Хвойное дерево с прямым стволом.",
+      "sourceUrl": "https://forest.jrc.ec.europa.eu/media/atlas/Picea_abies.pdf#page=1",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-maple",
+      "revision": 184,
+      "scientificName": "Acer platanoides",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Крупное дерево с густой широкой кроной.",
+      "sourceUrl": "https://forest.jrc.ec.europa.eu/media/atlas/Acer_platanoides.pdf#page=1",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-ash",
+      "revision": 197,
+      "scientificName": "Fraxinus excelsior",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Листопадное дерево с открытой округлой кроной.",
+      "sourceUrl": "https://forest.jrc.ec.europa.eu/media/atlas/Fraxinus_excelsior.pdf#page=1",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-lime",
+      "revision": 184,
+      "scientificName": "Tilia cordata",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Листопадное дерево с густой округлой либо пирамидальной кроной.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/lipa",
+      "checkedOn": "2027-01-01",
+      "growthClass": "TREE"
+    },
+    {
+      "articleId": "plants-hazel",
+      "revision": 184,
+      "scientificName": "Corylus avellana",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Кустарник, у которого также развиваются корневые отпрыски.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/leshina",
+      "checkedOn": "2027-01-01",
+      "growthClass": "SHRUB"
+    },
+    {
+      "articleId": "plants-wood-sorrel",
+      "revision": 188,
+      "scientificName": "Oxalis acetosella",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Небольшое многолетнее травянистое растение без выраженного надземного стебля; разрастается корневищем.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/kislica",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-meadowsweet",
+      "revision": 188,
+      "scientificName": "Filipendula ulmaria",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава, которая растёт куртинами.",
+      "sourceUrl": "https://plants.ces.ncsu.edu/plants/filipendula-ulmaria/common-name/european-meadowsweet/",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-bogbean",
+      "revision": 55,
+      "scientificName": "Menyanthes trifoliata",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя болотная трава с быстро разрастающимся толстым корневищем.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/vahta",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-reed",
+      "revision": 197,
+      "scientificName": "Phragmites australis",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетний злак с сильно разветвлёнными подземными побегами.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/trostnik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-marsh-marigold",
+      "revision": 55,
+      "scientificName": "Caltha palustris",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с ветвистыми приподнятыми стеблями.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/kaluzhnica",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-bog-rosemary",
+      "revision": 49,
+      "scientificName": "Andromeda polifolia",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Низкий вечнозелёный кустарничек с побегами, приподнимающимися над землёй.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/podbel",
+      "checkedOn": "2027-01-01",
+      "growthClass": "DWARF_SHRUB"
+    },
+    {
+      "articleId": "plants-coltsfoot",
+      "revision": 55,
+      "scientificName": "Tussilago farfara",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с длинным ветвящимся корневищем, расположенным горизонтально.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/mat-i-macheha",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-may-lily",
+      "revision": 55,
+      "scientificName": "Maianthemum bifolium",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Многолетняя трава с тонким ползучим корневищем, благодаря которому может образовывать плотные группы.",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/majnik",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    },
+    {
+      "articleId": "plants-cloudberry",
+      "revision": 184,
+      "scientificName": "Rubus chamaemorus",
+      "priorKey": "PLANT_GROWTH_FORM",
+      "priorValue": "Низкорослое многолетнее травянистое растение с длинным ползучим корневищем.",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9920050/pdf/#page=2",
+      "checkedOn": "2027-01-01",
+      "growthClass": "HERB"
+    }
+  ],
+  "note": "Canonical class records are explicit metadata derived only from prior exact species-level sourced growth/life form facts. No new article revision, body or source factual claims. Ambiguous forms remain outside specific routes."
+}
